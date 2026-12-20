@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Global Insulin Vial Price Gap</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #244 · Drug Pricing · Derivative (US/CA/IN/GB/DE)</div><h1>Why does the exact same insulin vial cost 10× more in one country than another?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Price per 10 mL vial (USD) vs. $3.60 manufacturing floor</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">International comparison</h3><a class="small" href="calculator.html">Slide annual vials used →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Insulin Price Gap', brandSub: 'COGS Floor vs Retail List Price', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { insulinStats } from './js/model.js';
+const data = await (await fetch('./data/insulin.json')).json();
+const rows=data.countries.map(c=>insulinStats(c,{cogs:data.cogs_usd,vialsYr:data.vials_yr}));
+document.getElementById('thesis').innerHTML = `From a <strong>$3.60 factory floor</strong>, the same vial retails at <strong>$${rows[0].usd.toFixed(2)} in India</strong>, <strong>$${rows[3].usd.toFixed(2)} in Canada</strong>, and <strong>$${rows[5].usd.toFixed(0)} pre-cap US list (${rows[5].multVsCogs.toFixed(0)}× COGS)</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>$3.60</b><span>Est. COGS floor</span></div><div class="kpi good"><b>$${rows[0].usd.toFixed(2)}</b><span>India retail</span></div><div class="kpi warn"><b>$${rows[3].usd.toFixed(2)}</b><span>Canada retail</span></div><div class="kpi bad"><b>$${rows[5].usd.toFixed(0)}</b><span>US list (${rows[5].multVsCogs.toFixed(0)}×)</span></div>`;
+const W=680,H=220,sx=scale(0,115,180,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(3.6),x2:sx(3.6),y1:10,y2:H-16,stroke:COL.teal,'stroke-dasharray':'4,3','stroke-width':2},g);
+rows.forEach((r,i)=>{const y=14+i*33;text(g,172,y+16,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:180,y:y+3,width:Math.max(3,sx(r.usd)-180),height:18,rx:3,fill:r.usd>30?COL.terra:r.usd>10?COL.ochre:COL.teal},g);text(g,sx(r.usd)+6,y+17,`$${r.usd.toFixed(1)} (${r.multVsCogs.toFixed(1)}×)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Country</th><th class="num">USD/vial</th><th class="num">× COGS</th><th class="num">Annual (24)</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">$${r.usd.toFixed(2)}</td><td class="num">${r.multVsCogs.toFixed(1)}×</td><td class="num">$${Math.round(r.annualUsd).toLocaleString()}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

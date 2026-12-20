@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bystander AED Survival Clock</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #246 · Emergency Physics · Original (US/JP/GB/IN)</div><h1>How many survival percentage points vanish each minute before defibrillation?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Shockable-arrest survival (%): no CPR vs. bystander CPR</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Minute-by-minute cliff</h3><a class="small" href="calculator.html">Slide time-to-shock (1–12 min) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'AED Survival Clock', brandSub: 'Minutes to Shock vs Survival %', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { survOdds } from './js/model.js';
+const data = await (await fetch('./data/aed.json')).json();
+const rows=data.cases.map(c=>({...c,noCpr:survOdds(data,c.min).surv,cpr:survOdds(data,c.min,{withCpr:true}).surv}));
+document.getElementById('thesis').innerHTML = `Every minute without shock drops odds ~9 pp: <strong>2-min on-site AED (${rows[0].noCpr}%)</strong> vs <strong>7-min ambulance (${rows[2].noCpr}% no CPR, ${rows[2].cpr}% with CPR)</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[0].noCpr}%</b><span>2-min AED</span></div><div class="kpi warn"><b>${rows[1].noCpr}%</b><span>4-min sprint</span></div><div class="kpi bad"><b>${rows[2].noCpr}%</b><span>7-min EMS (no CPR)</span></div><div class="kpi good"><b>${rows[2].cpr}%</b><span>7-min EMS (+CPR)</span></div>`;
+const W=680,H=190,sx=scale(0,80,205,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*42;text(g,196,y+18,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:205,y:y+2,width:Math.max(3,sx(r.cpr)-205),height:12,rx:2,fill:COL.teal},g);svg('rect',{x:205,y:y+16,width:Math.max(3,sx(r.noCpr)-205),height:12,rx:2,fill:COL.terra},g);text(g,sx(r.cpr)+6,y+13,`${r.cpr}% (+CPR) / ${r.noCpr}%`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Scenario</th><th class="num">Minutes</th><th class="num">No CPR</th><th class="num">With CPR</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.min} min</td><td class="num">${r.noCpr}%</td><td class="num">${r.cpr}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

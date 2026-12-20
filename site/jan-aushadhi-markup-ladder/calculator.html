@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Savings Lab · Pill Markup Ladder</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Household Generic Savings</div><h1>Pick a molecule and strips bought per year</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label for="sel-m">Molecule</label><select id="sel-m"></select></div>
+<div class="ctl"><label>10-tab strips / year <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="12" max="108" step="12" value="36"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>4-tier price ladder (₹ per 10 tablets)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { markupLadder } from './js/model.js';
+renderChrome({ brandMain: 'Pill Markup Ladder', brandSub: 'Cost floor → Brand MRP', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Savings Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/pills.json')).json();
+const sm = document.getElementById('sel-m'), rn = document.getElementById('r-n');
+data.molecules.forEach((m) => { const o = document.createElement('option'); o.value = m.id; o.textContent = m.name; sm.appendChild(o); });
+function render() {
+  const n = +rn.value, m = data.molecules.find((x) => x.id === sm.value) || data.molecules[0];
+  document.getElementById('l-n').textContent = `${n} strips`;
+  history.replaceState(null, '', `?${new URLSearchParams({ mol: m.id, n: String(n) })}`);
+  const r = markupLadder(m, { stripsPerYr: n });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi good"><b>₹${Math.round(r.annualSavingRs).toLocaleString('en-IN')}</b><span>Annual saving vs Brand</span></div><div class="kpi warn"><b>${r.brandVsJa.toFixed(1)}×</b><span>Brand / Jan Aushadhi</span></div><div class="kpi bad"><b>${r.brandMult.toFixed(1)}×</b><span>Brand / Cost floor</span></div><div class="kpi"><b>${r.marketingMarginSharePct.toFixed(0)}%</b><span>Non-molecule margin</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 180, sx = scale(0, r.brand_mrp*1.18, 145, W-55);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Cost Floor', r.cost_floor, COL.sage], ['Jan Aushadhi', r.jan_aushadhi, COL.sage], ['Trade Generic', r.trade_generic, COL.indigo], ['Brand MRP', r.brand_mrp, COL.terra]].forEach(([lbl, v, col], i) => { const y = 16 + i*38; text(s, 138, y+18, lbl, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:145,y:y+4,width:sx(v)-145,height:22,rx:3,fill:col},s); text(s, sx(v)+6, y+19, `₹${v}`, {class:'lbl'}); });
+}
+[sm, rn].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

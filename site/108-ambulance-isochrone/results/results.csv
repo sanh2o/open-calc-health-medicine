@@ -1,0 +1,6 @@
+archetype,radius_km,one_base_km2,coverage_pct,needed_bases,base_gap
+"Dense Urban",4.22,56.1,100.0,26,0
+"Tier-2 City",5.38,90.8,100.0,11,0
+"Rural Plains District",6.84,147.0,100.0,26,0
+"Semi-Arid Sparse",7.56,179.6,56.4,43,19
+"Himalayan / Hill District",3.36,35.5,15.8,140,118

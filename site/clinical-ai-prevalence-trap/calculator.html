@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Clinical AI Prevalence Trap (Bayes)</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Bayes PPV Lab</div><h1>Adjust disease prevalence, sensitivity &amp; specificity</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Disease prevalence (%) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="0.1" max="20" step="0.1" value="0.5"></div>
+<div class="ctl"><label>Specificity (%) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="95" max="99.9" step="0.1" value="99.0"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>True alerts vs. false alarms</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Bayes Prevalence Trap', brandSub: '99% Accurate AI vs False Alarms', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { bayesPpv } from './js/model.js';
+const rp=document.getElementById('r-p'),rs=document.getElementById('r-s');
+function render(){const p=+rp.value,sp=+rs.value/100,r=bayesPpv(p,{sens:0.99,spec:sp});document.getElementById('l-p').textContent=`${p.toFixed(1)}%`;document.getElementById('l-s').textContent=`${(sp*100).toFixed(1)}%`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.ppvPct<50?'bad':'good'}"><b>${r.ppvPct.toFixed(1)}%</b><span>True pos. (PPV)</span></div><div class="kpi bad"><b>${r.fdrPct.toFixed(1)}%</b><span>False alarms</span></div><div class="kpi"><b>${r.tpPer10k.toFixed(1)}</b><span>TP / 10k</span></div><div class="kpi"><b>${r.fpPer10k.toFixed(1)}</b><span>FP / 10k</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=95,sx=scale(0,100,120,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+text(g,112,48,'Alerts split',{'text-anchor':'end','font-size':12});svg('rect',{x:120,y:32,width:Math.max(2,sx(r.ppvPct)-120),height:24,rx:2,fill:COL.teal},g);svg('rect',{x:sx(r.ppvPct),y:32,width:Math.max(0,sx(100)-sx(r.ppvPct)),height:24,rx:2,fill:COL.terra},g);text(g,sx(50),75,`True ${r.ppvPct.toFixed(1)}% · False ${r.fdrPct.toFixed(1)}%`,{'text-anchor':'middle','font-size':11.5});}
+[rp,rs].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

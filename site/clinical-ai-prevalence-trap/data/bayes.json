@@ -1,0 +1,1 @@
+{"schema":"bayes-ppv-v1","sources":{"basis":"Exact Bayes theorem PPV = sens*p / (sens*p + (1-spec)*(1-p)) for 99% sens / 99% spec screening model"},"sens":0.99,"spec":0.99,"prevalences_pct":[0.1,0.5,1.0,5.0,15.0]}

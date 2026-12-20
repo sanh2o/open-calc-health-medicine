@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Active Lab · Doctor Ratio Audit</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Retention Slider</div><h1>Vary active practice rate (net of emigration &amp; attrition)</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Active MBBS share <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="0.55" max="0.95" step="0.05" value="0.80"></div>
+<div class="ctl"><label>Active AYUSH share <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="0.55" max="0.95" step="0.05" value="0.80"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Doctors per 1,000 population</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { computeRatios } from './js/model.js';
+renderChrome({ brandMain: 'Doctor Ratio Audit', brandSub: 'India · 1:1,000 benchmark', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Active Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/doctors.json')).json();
+const rm = document.getElementById('r-m'), ra = document.getElementById('r-a');
+function render() {
+  const m = +rm.value, a = +ra.value;
+  document.getElementById('l-m').textContent = `${Math.round(m*100)}%`; document.getElementById('l-a').textContent = `${Math.round(a*100)}%`;
+  history.replaceState(null, '', `?${new URLSearchParams({ m: String(m), a: String(a) })}`);
+  const rows = computeRatios(data, { mbbsActive: m, ayushActive: a });
+  document.getElementById('calc-kpis').innerHTML = rows.map((r) => `<div class="kpi ${r.meetsWho1000?'good':'bad'}"><b>${r.per1000.toFixed(2)}</b><span>${r.id==='active_mbbs'?'Active MBBS':'1:'+Math.round(r.peoplePerDoc)}</span></div>`).join('');
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 180, sx = scale(0, 1.5, 195, W-50);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  rows.forEach((r, i) => { const y = 16 + i*38; text(s, 188, y+18, r.name.split(' (')[0], {'text-anchor':'end','font-size':10.5}); svg('rect',{x:195,y:y+4,width:sx(r.per1000)-195,height:22,rx:3,fill:r.meetsWho1000?COL.sage:COL.terra},s); text(s, sx(r.per1000)+5, y+19, `${r.per1000.toFixed(2)}`, {class:'lbl'}); });
+}
+[rm, ra].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

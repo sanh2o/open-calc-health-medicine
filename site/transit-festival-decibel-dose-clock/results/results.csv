@@ -1,0 +1,5 @@
+env,dba,niosh_min,osha_min,gap_ratio
+cafe,85,480.0,960.0,2.0
+metro,94,60.0,275.7,4.6
+honk,103,7.5,79.2,10.6
+siren,109,1.9,34.5,18.4

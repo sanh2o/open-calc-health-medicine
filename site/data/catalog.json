@@ -1,0 +1,513 @@
+{
+  "schema": "open-calc-theme-v1",
+  "repo": "sanh2o/open-calc-health-medicine",
+  "theme": "Health & medicine",
+  "title": "Health & Medicine Studies (20)",
+  "count": 20,
+  "studies": [
+    {
+      "num": 155,
+      "slug": "snakebite-time-to-antivenom",
+      "chunk": 6,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Snakebite Time to Antivenom",
+      "question": "Why do so many Indians still die of snakebite?",
+      "hook": "India records ~58,000 snakebite deaths/yr",
+      "key_stat": "India records ~58,000 snakebite deaths/yr. In our illustrative delay curve, stocked direct care (48–94 min) keeps mortality near 3%–5%, while PHC→DH stockout bounce (194 min) and remote delays (290 min) push illustrative fatality risk to ~20%–31% — time and stockouts, not drug chemistry, drive the gap.",
+      "blurb": "Travel time from village to a facility with antivenom (OSM isochrones) vs the treatment window · Sources: Million Death Study, OSM health facilities.",
+      "parent": "HospitalSim",
+      "places": [
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 156,
+      "slug": "108-ambulance-isochrone",
+      "chunk": 6,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "108 Ambulance 20-Min Isochrone",
+      "question": "Can a 108 ambulance actually reach you in 20 minutes?",
+      "hook": "A 20-minute response promise shrinks to a ~3",
+      "key_stat": "A 20-minute response promise shrinks to a ~3.4 km radius in hills (4 min dispatch + 20 km/h winding roads) — covering just 16.0% of a 4,200 km² hill district unless bases jump 6×.",
+      "blurb": "Fleet bases → road-network isochrones → population covered · Sources: OSM, state 108 fleet lists, WorldPop.",
+      "parent": "HospitalSim",
+      "places": [
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 157,
+      "slug": "dialysis-chair-gap",
+      "chunk": 6,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Dialysis Chair Gap",
+      "question": "Are there enough dialysis chairs for India's kidney patients?",
+      "hook": "Serving 450,000 active ESRD patients @ 2",
+      "key_stat": "Serving 450,000 active ESRD patients @ 2.5 sessions/wk (1.125M sessions/wk) with 32,000 machines: at a standard 2 shifts × 6 days, India covers only 34.1% — needing 61.8k extra machines even before counting rural travel distance.",
+      "blurb": "Patients × sessions per week ÷ chair-shifts · Sources: PMNDP data, ESRD estimates.",
+      "parent": "HospitalSim",
+      "places": [
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 158,
+      "slug": "jan-aushadhi-markup-ladder",
+      "chunk": 6,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Jan Aushadhi Markup Ladder",
+      "question": "Where does the price of a pill go between factory and shop?",
+      "hook": "Across 5 chronic molecules (illustrative 10-tablet strip benchmarks), top-brand MRPs sit 3",
+      "key_stat": "Across 5 chronic molecules (illustrative 10-tablet strip benchmarks), top-brand MRPs sit 3.7×–11.6× above Jan Aushadhi and up to 23× the factory cost floor — mostly wholesale/retail trade margin and doctor-facing marketing.",
+      "blurb": "Jan Aushadhi vs trade generic vs brand vs cost floor · Sources: PMBJP price list, NPPA ceiling prices.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 159,
+      "slug": "tb-cascade-leak",
+      "chunk": 6,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "TB Care Cascade Leak Audit",
+      "question": "Where do Indian TB patients drop out of treatment?",
+      "hook": "Out of 100 incident cases, only 35",
+      "key_stat": "Out of 100 incident cases, only 35.3 reach 1-year relapse-free cure. The biggest single leak is NOT medication drop-out — it is reaching diagnostic testing (−28 points).",
+      "blurb": "Cascade: presumed → tested → diagnosed → started → completed · Sources: Ni-kshay / India TB Report.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 160,
+      "slug": "doctor-ratio-audit",
+      "chunk": 6,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Doctor Ratio Audit (India)",
+      "question": "Does India really meet the WHO 1:1000 doctor ratio?",
+      "hook": "Registered MBBS + AYUSH: 1",
+      "key_stat": "Registered MBBS + AYUSH: 1.87M (1.30/1k, 1:769); Active MBBS + AYUSH (80%): 1.50M (1.04/1k, 1:961); Registered MBBS only: 1.31M (0.91/1k, 1:1,101); Active MBBS only (80%): 1.05M (0.73/1k, 1:1,376)",
+      "blurb": "Registered doctors − deceased − emigrated − inactive, with and without AYUSH · Sources: NMC registers, OECD migration data.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 161,
+      "slug": "open-vial-wastage",
+      "chunk": 7,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Open-Vial Vaccine Wastage",
+      "question": "How much vaccine is thrown away because sessions are small?",
+      "hook": "For 6-hour discard vaccines at a 4-child village session, a “cheap” 20-dose vial (₹13/dose) wast",
+      "key_stat": "For 6-hour discard vaccines at a 4-child village session, a “cheap” 20-dose vial (₹13/dose) wastes 80% of its doses, lifting true cost to ₹65.00/immunized child — 2.4× pricier than a 5-dose vial (₹27.50/child).",
+      "blurb": "Vial size vs session attendance distribution · Sources: UIP guidelines, eVIN reports.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 162,
+      "slug": "canada-family-doctor-gap",
+      "chunk": 7,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Canada Family Doctor Gap",
+      "question": "How many family doctors would it take to attach every unattached Canadian?",
+      "hook": "Attaching ~6",
+      "key_stat": "Attaching ~6.2M unattached Canadians at a 1,250-patient panel takes 4,960 net-new FTE family physicians — 3.5 years of entire domestic graduating classes before counting retirements.",
+      "blurb": "Unattached population ÷ panel size, by province · Sources: StatCan CCHS, CIHI physician supply.",
+      "parent": "TeraCanada",
+      "places": [
+        "CA"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 163,
+      "slug": "heatstroke-undercount",
+      "chunk": 7,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Heatstroke Undercount Sensitivity",
+      "question": "How many heat deaths does India's official count miss?",
+      "hook": "Direct medical certification records heatstroke only when core hyperthermia is diagnosed — missi",
+      "key_stat": "Direct medical certification records heatstroke only when core hyperthermia is diagnosed — missing cardiovascular, renal, and respiratory deaths triggered by extreme heat. Across 4×–20× excess-mortality sensitivity bands, an ~1,150/yr certified baseline expands to 4,600–23,000 implied deaths/yr.",
+      "blurb": "NCRB heatstroke deaths vs excess-mortality estimates from heatwaves · Sources: NCRB ADSI, Ahmedabad 2010 studies.",
+      "parent": "IndiaEarthAtlas",
+      "places": [
+        "IN"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 164,
+      "slug": "psa-oxygen-plant-afterlife",
+      "chunk": 7,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "PSA Oxygen Plant Afterlife",
+      "question": "Are the oxygen plants built during COVID still running?",
+      "hook": "A 1,000 LPM COVID-era PSA plant is wildly economical when busy (₹8",
+      "key_stat": "A 1,000 LPM COVID-era PSA plant is wildly economical when busy (₹8.35/m³ at 80% load vs ₹32/m³ LMO). The catch is its ₹6.5 L/yr fixed AMC + power budget: if demand drops to 10% idle standby, fixed maintenance balloons per m³ — explaining why capital-funded plants go dark without recurring O&M lines.",
+      "blurb": "Installed capacity vs reported operational status and maintenance cost · Sources: PM CARES / state dashboards, RTI replies.",
+      "parent": "HospitalSim",
+      "places": [
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 241,
+      "slug": "blood-bank-42day-expiry-cliff",
+      "chunk": 15,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Blood Bank Expiry Cliff",
+      "question": "Why do hospitals throw away rare blood while calling for donations?",
+      "hook": "Demand pooling separates tiny wastage from chronic expiry: common O-pos RBCs (42 d shelf) lose o",
+      "key_stat": "Demand pooling separates tiny wastage from chronic expiry: common O-pos RBCs (42 d shelf) lose only ~0.4%, rare AB-neg RBCs lose 2.5%, and rare 5-day platelets lose 9.3% even while clinics call for fresh donors.",
+      "blurb": "[Derivative] 42-day red-cell / 5-day platelet shelf life × Poisson demand across blood types (O- vs AB+) · Sources: Published blood-service wastage rates (NHSBT, CBS, NACO).",
+      "parent": "HospitalSim",
+      "places": [
+        "IN",
+        "CA",
+        "GB",
+        "ZA"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 242,
+      "slug": "aravind-cataract-assembly-math",
+      "chunk": 15,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Aravind Cataract Assembly Math",
+      "question": "How does one surgeon perform 6× more cataract operations without cutting quality?",
+      "hook": "With the exact same 8-minute surgery, a single-room setup spends 28 min turning over — completin",
+      "key_stat": "With the exact same 8-minute surgery, a single-room setup spends 28 min turning over — completing 11 cases/shift (22% surgeon utilization). Parallel prepped tables cut switch time to 1 min, pushing output to 46 cases/shift (89% utilization, 4.2× higher) with zero surgical rushing.",
+      "blurb": "[Derivative] Parallel-OR changeover elimination: surgeon moves between prepped patients vs single-OR idle time · Sources: Published Aravind workflow studies, WHO cataract rates.",
+      "parent": "HospitalSim",
+      "places": [
+        "IN",
+        "KE",
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 243,
+      "slug": "mri-scanner-wait-queue-canada-uk",
+      "chunk": 15,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Canada &amp; UK MRI Wait Queue",
+      "question": "How many extra MRI scans per hour cut Canada/UK waitlists in half?",
+      "hook": "Running 22 existing scanners on 12×5 weekday shifts (60 h/wk) yields 1980 scans/wk vs 2,500 dema",
+      "key_stat": "Running 22 existing scanners on 12×5 weekday shifts (60 h/wk) yields 1980 scans/wk vs 2,500 demand — the backlog never clears. Moving to 14×6 (84 h/wk) halves the 8,000-scan queue in 14.7 weeks, and 16×7 (112 h/wk) cuts it in 3.3 weeks with zero new MRI machines purchased.",
+      "blurb": "[Derivative] M/M/c backlog model comparing scanner hours/week (12×5 vs 16×7) & machines per million people · Sources: OECD health MRI counts, CIHI/NHS wait-time medians.",
+      "parent": "HospitalSim",
+      "places": [
+        "CA",
+        "GB",
+        "AU"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 244,
+      "slug": "insulin-vial-price-gap-world",
+      "chunk": 15,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Global Insulin Vial Price Gap",
+      "question": "Why does the exact same insulin vial cost 10× more in one country than another?",
+      "hook": "Against an estimated $3",
+      "key_stat": "Against an estimated $3.60 manufacturing COGS floor, retail vials sit at $6.20 in India (1.7×), $7.80 in UK, $12.00 in Canada, $35 est. US net, and $98 pre-cap US list (27× COGS).",
+      "blurb": "[Derivative] Active-ingredient + fill-finish cost floor vs net vs list prices across US, CA, DE, GB, IN · Sources: RAND international drug-price comparisons, published COGS.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "US",
+        "CA",
+        "IN",
+        "GB",
+        "DE"
+      ],
+      "tone": "ochre",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 245,
+      "slug": "clinical-ai-prevalence-trap",
+      "chunk": 15,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Clinical AI Prevalence Trap (Bayes)",
+      "question": "Why does a \"99% accurate\" screening AI get most positive alerts wrong?",
+      "hook": "For a 99% sensitive / 99% specific screening AI, at 0",
+      "key_stat": "For a 99% sensitive / 99% specific screening AI, at 0.1% rare-disease prevalence (10 cases per 10,000), only 9.0% of positive alerts are real (91.0% false alarms!). At 1.0%, it is a 50.0% coin flip; only by 15% prevalence does PPV reach 94.6%.",
+      "blurb": "[Derivative] Bayes' theorem PPV = $\\frac{\\text{sens}\\cdot p}{\\text{sens}\\cdot p + (1-\\text{spec})(1-p)}$ across 0.1%–20% disease prevalence · Sources: Standard diagnostic sensitivity/specificity benchmarks.",
+      "parent": "MedScopeWorkbench",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "plum",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 246,
+      "slug": "bystander-aed-survival-minute-clock",
+      "chunk": 15,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Bystander AED Survival Clock",
+      "question": "How many survival percentage points vanish each minute before defibrillation?",
+      "hook": "Without CPR, survival collapses roughly 9 pp/minute: an on-site 2-minute AED sits near 63%, fall",
+      "key_stat": "Without CPR, survival collapses roughly 9 pp/minute: an on-site 2-minute AED sits near 63%, falling to 18% at a 7-minute ambulance and 2% at 11 minutes. Immediate bystander CPR cuts decay to ~4 pp/min, lifting 7-minute odds to 48%.",
+      "blurb": "[Original] ~7–10%/min decay curve × EMS arrival time vs density of public AEDs (150 m vs 800 m sprint) · Sources: Resuscitation registry summaries, OSM AED tags.",
+      "parent": "HospitalSim",
+      "places": [
+        "US",
+        "JP",
+        "GB",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 247,
+      "slug": "antibiotic-dosage-resistance-window",
+      "chunk": 15,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Antibiotic Mutant Selection Window",
+      "question": "How does under-dosing an antibiotic speed up resistant bacteria?",
+      "hook": "When concentration sits between MIC (1 mg/L) and MPC (6 mg/L), sensitive bugs die while resistan",
+      "key_stat": "When concentration sits between MIC (1 mg/L) and MPC (6 mg/L), sensitive bugs die while resistant mutants thrive. A marginal 5 mg/L peak spends 9.3 of 12 hours (77%) right inside the danger zone with 0 hrs above MPC — whereas 10 mg/L holds 2.9 hrs above MPC.",
+      "blurb": "[Original] Two-population growth/kill ODE (sensitive vs mutant) showing mutant-selection window width · Sources: Published PK/PD MIC & growth-rate ranges.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "bronze",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 248,
+      "slug": "cheap-calorie-affordability-trap",
+      "chunk": 15,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Cheap-Calorie Affordability Trap",
+      "question": "How much more does 2,000 kcal of whole foods cost than ultra-processed food?",
+      "hook": "Per 2,000 kcal, a balanced whole-food diet ($4",
+      "key_stat": "Per 2,000 kcal, a balanced whole-food diet ($4.45, $534/mo for a family of 4) costs 2.41× refined energy-dense staples ($1.85, $222/mo). Staple grain + pulses ($2.95) bridge most of the gap at 1.59×.",
+      "blurb": "[Original] ₹/$/£ per 1,000 kcal across sugar/oil/refined grain vs pulses/veg/fruit/eggs by country · Sources: World Bank ICP food prices, FAO healthy-diet cost briefs.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "US",
+        "IN",
+        "MX",
+        "BR",
+        "GB"
+      ],
+      "tone": "pine",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 249,
+      "slug": "transit-festival-decibel-dose-clock",
+      "chunk": 15,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Decibel Daily Noise-Dose Clock",
+      "question": "How many minutes on a loud metro or festival speaker hit your daily noise limit?",
+      "hook": "Because every +3 dBA doubles sound energy, NIOSH’s safe daily limit collapses from 8 hrs (85 dBA",
+      "key_stat": "Because every +3 dBA doubles sound energy, NIOSH’s safe daily limit collapses from 8 hrs (85 dBA) to 60 min (94 dBA), 7.5 min (103 dBA), and 1.9 min (109 dBA) — while OSHA’s 5 dB rule stays 18× looser at concert front-row levels.",
+      "blurb": "[Original] NIOSH 3 dB exchange rate ($T = 8 \\times 2^{(85-L)/3}$ h) vs OSHA 5 dB rule across 85–110 dB · Sources: NIOSH/WHO safe-listening tables, published transit dB.",
+      "parent": "ExecutableStandards",
+      "places": [
+        "IN",
+        "US",
+        "GB",
+        "JP"
+      ],
+      "tone": "terra",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 250,
+      "slug": "altitude-marathon-drafting-physics",
+      "chunk": 15,
+      "section": "E",
+      "section_name": "Health & medicine",
+      "title": "Marathon Drafting &amp; Altitude Physics",
+      "question": "How many seconds does drafting save—and how much does altitude slow a marathon?",
+      "hook": "For a 2:10 (130 min) runner, Berlin pack drafting (2",
+      "key_stat": "For a 2:10 (130 min) runner, Berlin pack drafting (2.4%) buys −187 s (~3.1 min). By contrast, thin air costs +13.8 min in Nairobi (1,680 m) and +18.3 min in Mexico City (2,240 m) — overwhelming any drafting gain.",
+      "blurb": "[Original] Aerodynamic drag savings (2–4% running power) vs $\\text{VO}_2\\max$ altitude curve (0–2,500 m) · Sources: Published running-aerodynamics & Bassett/Peronnet models.",
+      "parent": "RetroEngineering",
+      "places": [
+        "KE",
+        "US",
+        "GB",
+        "DE"
+      ],
+      "tone": "indigo",
+      "status": "staged",
+      "built_at": "2026-12-20",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    }
+  ]
+}

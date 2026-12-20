@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capacity Lab · Dialysis Chair Gap</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Machine Planner</div><h1>Adjust active machines and weekly session target</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Installed machines (k) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="15" max="120" step="5" value="32"></div>
+<div class="ctl"><label>Sessions/patient/week <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="1.5" max="3.0" step="0.5" value="2.5"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Coverage across shift regimes (%)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { summarizeShifts } from './js/model.js';
+renderChrome({ brandMain: 'Dialysis Chair Gap', brandSub: 'Shift-hour capacity audit', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Capacity Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/dialysis.json')).json();
+const rm = document.getElementById('r-m'), rs = document.getElementById('r-s');
+function render() {
+  const m = +rm.value, s = +rs.value;
+  document.getElementById('l-m').textContent = `${m}k`; document.getElementById('l-s').textContent = `${s.toFixed(1)}/wk`;
+  history.replaceState(null, '', `?${new URLSearchParams({ m: String(m), s: String(s) })}`);
+  const rows = summarizeShifts(data, { machinesK: m, sessionsWk: s });
+  document.getElementById('calc-kpis').innerHTML = rows.map((r) => `<div class="kpi ${r.coveragePct>=80?'good':(r.coveragePct<40?'bad':'warn')}"><b>${r.coveragePct.toFixed(0)}%</b><span>${r.shifts_day}s×${r.days_wk}d</span></div>`).join('');
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 180, sx = scale(0, 110, 185, W-50);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  rows.forEach((r, i) => { const y = 16 + i*38; text(g, 178, y+18, r.name.split(' (')[0], {'text-anchor':'end','font-size':11.5}); svg('rect',{x:185,y:y+4,width:Math.max(2,sx(r.coveragePct)-185),height:22,rx:3,fill:r.coveragePct>=80?COL.sage:(r.coveragePct<40?COL.terra:COL.indigo)},g); text(g, sx(r.coveragePct)+5, y+19, `${r.coveragePct.toFixed(0)}%`, {class:'lbl'}); });
+}
+[rm, rs].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

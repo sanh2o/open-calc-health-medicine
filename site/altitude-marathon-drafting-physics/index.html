@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marathon Drafting &amp; Altitude Physics</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #250 · Human Performance · Original (KE/US/GB/DE)</div><h1>How many seconds does drafting save—and how much does altitude slow a marathon?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Net finish-time shift (seconds vs. 130 min sea-level solo baseline)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Course comparison</h3><a class="small" href="calculator.html">Slide elevation &amp; drafting % →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Marathon Physics', brandSub: 'Pack Drafting vs Thin Air', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { raceTime } from './js/model.js';
+const data = await (await fetch('./data/marathon.json')).json();
+const rows=data.courses.map(c=>({...c,...raceTime(data,c.elev_m,{draftPct:c.draft_pct})}));
+document.getElementById('thesis').innerHTML = `Pack drafting buys <strong>−${Math.round(rows[0].draftSaveSec)} s</strong> on a 2:10 marathon. Altitude costs <strong>+${(rows[2].altPenaltySec/60).toFixed(1)} min in Nairobi</strong> and <strong>+${(rows[3].altPenaltySec/60).toFixed(1)} min in Mexico City</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${Math.round(rows[0].netSec)} s</b><span>Berlin w/ drafting</span></div><div class="kpi"><b>${Math.round(rows[1].netSec)} s</b><span>Boston net</span></div><div class="kpi warn"><b>+${(rows[2].netSec/60).toFixed(1)} m</b><span>Nairobi net</span></div><div class="kpi bad"><b>+${(rows[3].netSec/60).toFixed(1)} m</b><span>Mexico City net</span></div>`;
+const W=680,H=190,sx=scale(-250,1100,185,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(0),x2:sx(0),y1:10,y2:H-16,stroke:COL.indigo,'stroke-dasharray':'4,3','stroke-width':2},g);
+rows.forEach((r,i)=>{const y=16+i*40,x0=Math.min(sx(0),sx(r.netSec)),w=Math.max(3,Math.abs(sx(r.netSec)-sx(0)));text(g,176,y+17,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:x0,y:y+3,width:w,height:20,rx:3,fill:r.netSec<0?COL.teal:COL.terra},g);text(g,sx(r.netSec)+(r.netSec<0?-6:6),y+18,`${r.netSec>=0?'+':''}${Math.round(r.netSec)} s`,{'text-anchor':r.netSec<0?'end':'start',class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Course</th><th class="num">Elev.</th><th class="num">Alt +s</th><th class="num">Draft −s</th><th class="num">Finish</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.elevM} m</td><td class="num">+${Math.round(r.altPenaltySec)} s</td><td class="num">−${Math.round(r.draftSaveSec)} s</td><td class="num">${r.finishMin.toFixed(1)} m</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

@@ -1,0 +1,6 @@
+molecule,cost_floor,jan_aushadhi,trade_generic,brand_mrp,brand_vs_ja,annual_save_rs
+"Metformin 500 mg (10s)",4.2,6.5,14,24,3.7,630
+"Atorvastatin 10 mg (10s)",5,8.5,38,72,8.5,2286
+"Telmisartan 40 mg (10s)",7.5,13,58,115,8.8,3672
+"Pantoprazole 40 mg (10s)",6,10.5,49,108,10.3,3510
+"Rosuvastatin 10 mg (10s)",8,16,85,185,11.6,6084

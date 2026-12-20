@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plug-Leak Lab · TB Cascade</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Policy Lever</div><h1>Fix testing access vs. treatment completion</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Testing access boost <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="0" max="0.25" step="0.01" value="0.10"></div>
+<div class="ctl"><label>Completion boost <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="0" max="0.17" step="0.01" value="0.05"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Final relapse-free cure vs. baseline (%)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { runCascade } from './js/model.js';
+renderChrome({ brandMain: 'TB Care Cascade Leak', brandSub: '100 cases → relapse-free cure', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Plug-Leak Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/cascade.json')).json();
+const rt = document.getElementById('r-t'), rc = document.getElementById('r-c');
+function render() {
+  const tb = +rt.value, cb = +rc.value;
+  document.getElementById('l-t').textContent = `+${Math.round(tb*100)} pp`; document.getElementById('l-c').textContent = `+${Math.round(cb*100)} pp`;
+  history.replaceState(null, '', `?${new URLSearchParams({ tb: String(tb), cb: String(cb) })}`);
+  const base = runCascade(data.stages), up = runCascade(data.stages, { testBoost: tb, completeBoost: cb });
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi"><b>${base.finalCurePct.toFixed(1)}%</b><span>Baseline cure</span></div><div class="kpi good"><b>${up.finalCurePct.toFixed(1)}%</b><span>New cure rate</span></div><div class="kpi good"><b>+${(up.finalCurePct-base.finalCurePct).toFixed(1)} pp</b><span>Extra patients cured</span></div><div class="kpi warn"><b>${up.rows[3].after.toFixed(1)}%</b><span>Start treatment</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 120, sx = scale(0, 75, 145, W-55);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Baseline', base.finalCurePct, COL.terra], ['With boosts', up.finalCurePct, COL.sage]].forEach(([lbl, v, col], i) => { const y = 18 + i*42; text(s, 138, y+18, lbl, {'text-anchor':'end','font-size':11.5}); svg('rect',{x:145,y:y+4,width:sx(v)-145,height:22,rx:3,fill:col},s); text(s, sx(v)+6, y+19, `${v.toFixed(1)}%`, {class:'lbl'}); });
+}
+[rt, rc].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delay Lab · Snakebite Time</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap"><section class="hero" style="padding-bottom:0"><div class="kicker">Interactive Access Simulator</div><h1>Test ambulance speed and pre-hospital delay</h1></section>
+<div class="calc"><aside class="card side">
+<div class="ctl"><label>Transport speed mult. <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0.5" max="1.8" step="0.1" value="1.0"></div>
+<div class="ctl"><label>Extra delay before depart (min) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0" max="120" step="10" value="0"></div>
+</aside><section><div class="kpis" id="calc-kpis" style="margin-bottom:16px"></div><div class="card panel"><h3>Effective time to antivenom (min)</h3><div id="chart-c"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, renderChrome } from './js/kit.js';
+import { summarizePathways } from './js/model.js';
+renderChrome({ brandMain: 'Snakebite Antivenom Time', brandSub: 'Distance vs. 120m window', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Delay Lab'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+const data = await (await fetch('./data/snakebite.json')).json();
+const rs = document.getElementById('r-s'), rd = document.getElementById('r-d');
+function render() {
+  const sf = +rs.value, ed = +rd.value;
+  document.getElementById('l-s').textContent = `${sf.toFixed(1)}×`; document.getElementById('l-d').textContent = `+${ed} min`;
+  history.replaceState(null, '', `?${new URLSearchParams({ sf: String(sf), ed: String(ed) })}`);
+  const rows = summarizePathways(data.pathways, { speedFactor: sf, extraDelayMin: ed });
+  const okCount = rows.filter((r) => r.withinWindow).length;
+  document.getElementById('calc-kpis').innerHTML = `<div class="kpi ${okCount>=2?'good':'bad'}"><b>${okCount}/4</b><span>Within 120m window</span></div><div class="kpi"><b>${Math.round(rows[1].effTotalMin)}m</b><span>Rural CHC</span></div><div class="kpi warn"><b>${Math.round(rows[2].effTotalMin)}m</b><span>PHC→DH referral</span></div><div class="kpi bad"><b>${rows[2].caseFatalityPct.toFixed(0)}%*</b><span>Referral CFR*</span></div>`;
+  const host = clear(document.getElementById('chart-c')), W = 560, H = 180, sx = scale(0, Math.max(200, ...rows.map((r) => r.effTotalMin))*1.12, 185, W-55);
+  const s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  rows.forEach((r, i) => { const y = 16 + i*38; text(s, 178, y+18, r.name.split(' (')[0], {'text-anchor':'end','font-size':11}); svg('rect',{x:185,y:y+4,width:sx(r.effTotalMin)-185,height:22,rx:3,fill:r.withinWindow?COL.sage:COL.terra},s); text(s, sx(r.effTotalMin)+6, y+19, `${Math.round(r.effTotalMin)}m`, {class:'lbl'}); });
+}
+[rs, rd].forEach((el) => el.addEventListener('input', render));
+render();
+</script></body></html>

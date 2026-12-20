@@ -1,0 +1,5 @@
+case,min,surv_no_cpr_pct,surv_cpr_pct
+aed_150,2,63,68
+aed_400,4,45,60
+ems_city,7,18,48
+ems_jam,11,2,32

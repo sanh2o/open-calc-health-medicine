@@ -1,0 +1,5 @@
+pathway,eff_min,overtime_min,within_120m,cfr_pct
+"Urban / Town (Direct DH)",48,0,true,3.1
+"Rural → CHC (ASV stocked)",94,0,true,5.6
+"Rural → PHC → DH Referral",194,74,false,20.0
+"Remote + 2 h Non-Med Delay",290,170,false,30.9

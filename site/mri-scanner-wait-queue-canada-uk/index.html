@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canada &amp; UK MRI Wait Queue</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #243 · Imaging Access · Derivative (CA/GB/AU)</div><h1>How many extra MRI hours per week cut Canada/UK waitlists in half?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Weekly scan capacity vs. 2,500 scans/wk demand (22 existing scanners)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Shift comparison</h3><a class="small" href="calculator.html">Slide hours/week &amp; scanners →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'MRI Wait Queue', brandSub: 'Hours/Week vs New Machines', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { mriClearance } from './js/model.js';
+const data = await (await fetch('./data/mri.json')).json();
+const rows=data.schedules.map(s=>({...s,...mriClearance(data,s.hrs_wk)}));
+document.getElementById('thesis').innerHTML = `At <strong>60 h/wk</strong>, 22 scanners only deliver <strong>${Math.round(rows[0].capWk)} scans/wk vs 2,500 demand (∞ wait)</strong>. Shifting to <strong>84 h/wk</strong> halves an 8,000-scan backlog in <strong>${rows[1].wksToHalve.toFixed(1)} wks</strong> — <strong>112 h/wk</strong> in <strong>${rows[2].wksToHalve.toFixed(1)} wks</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>∞ wks</b><span>60 h/wk (12×5)</span></div><div class="kpi warn"><b>${rows[1].wksToHalve.toFixed(1)} wks</b><span>Halve queue @ 84 h</span></div><div class="kpi good"><b>${rows[2].wksToHalve.toFixed(1)} wks</b><span>Halve queue @ 112 h</span></div><div class="kpi"><b>2,500</b><span>Demand scans / wk</span></div>`;
+const W=680,H=165,sx=scale(0,4100,205,W-70),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(2500),x2:sx(2500),y1:10,y2:H-16,stroke:COL.terra,'stroke-dasharray':'4,3','stroke-width':2},g);
+rows.forEach((r,i)=>{const y=18+i*44;text(g,196,y+18,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:205,y:y+4,width:Math.max(3,sx(r.capWk)-205),height:22,rx:3,fill:r.netWk>0?COL.teal:COL.terra},g);text(g,sx(r.capWk)+6,y+19,`${Math.round(r.capWk).toLocaleString()}/wk`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Schedule</th><th class="num">Cap/wk</th><th class="num">Net/wk</th><th class="num">Halve 8k</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${Math.round(r.capWk).toLocaleString()}</td><td class="num">${r.netWk>=0?'+':''}${Math.round(r.netWk)}</td><td class="num">${Number.isFinite(r.wksToHalve)?r.wksToHalve.toFixed(1)+' wks':'Never'}</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

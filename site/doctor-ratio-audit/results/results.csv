@@ -1,0 +1,5 @@
+definition,count_k,per_1000,people_per_doc,meets_1_1000
+"Headline: Registered MBBS + AYUSH",1873,1.301,769,true
+"Active MBBS + AYUSH (80% rule)",1498,1.041,961,true
+"Registered MBBS only",1308,0.908,1101,false
+"Active MBBS only (80% rule)",1046,0.727,1376,false

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Marathon Drafting &amp; Altitude Physics</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Race Physics Lab</div><h1>Adjust elevation (m) &amp; pack drafting %</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Course elevation (m) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="0" max="2500" step="50" value="1000"></div>
+<div class="ctl"><label>Pack drafting save (%) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0" max="3.5" step="0.1" value="2.0"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Altitude penalty vs. drafting gain (seconds)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Marathon Physics', brandSub: 'Pack Drafting vs Thin Air', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { raceTime } from './js/model.js';
+const data = await (await fetch('./data/marathon.json')).json();
+const re=document.getElementById('r-e'),rd=document.getElementById('r-d');
+function render(){const el=+re.value,dr=+rd.value,r=raceTime(data,el,{draftPct:dr});document.getElementById('l-e').textContent=`${el} m`;document.getElementById('l-d').textContent=`${dr.toFixed(1)}%`;
+document.getElementById('ck').innerHTML=`<div class="kpi bad"><b>+${Math.round(r.altPenaltySec)} s</b><span>Altitude penalty</span></div><div class="kpi good"><b>−${Math.round(r.draftSaveSec)} s</b><span>Drafting saving</span></div><div class="kpi ${r.netSec>0?'warn':'good'}"><b>${r.netSec>=0?'+':''}${Math.round(r.netSec)} s</b><span>Net vs sea-level</span></div><div class="kpi"><b>${r.finishMin.toFixed(1)} m</b><span>Finish time</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,Math.max(300,r.altPenaltySec)*1.15,140,W-60),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['Alt penalty',r.altPenaltySec,COL.terra],['Draft gain',r.draftSaveSec,COL.teal]].forEach(([l,v,c],i)=>{const y=20+i*44;text(g,132,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:140,y:y+4,width:Math.max(3,sx(v)-140),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${Math.round(v)} s`,{class:'lbl'});});}
+[re,rd].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

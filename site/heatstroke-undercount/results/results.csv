@@ -1,0 +1,5 @@
+band,mult,implied_deaths,missed_deaths,capture_pct
+"Direct certified heatstroke (1×)",1,1150,0,100.0
+"Conservative excess-death (4×)",4,4600,3450,25.0
+"Midpoint excess-mortality (10×)",10,11500,10350,10.0
+"High-bound urban+rural (20×)",20,23000,21850,5.0

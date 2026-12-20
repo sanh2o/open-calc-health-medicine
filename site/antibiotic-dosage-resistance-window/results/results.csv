@@ -1,0 +1,4 @@
+dose,c0_mg_l,hrs_above_mpc,hrs_in_msw,window_pct
+sub,2,0.00,4.00,33.3
+mid,5,0.00,9.30,77.5
+std,10,2.90,9.10,75.8

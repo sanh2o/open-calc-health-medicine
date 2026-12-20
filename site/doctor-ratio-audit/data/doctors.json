@@ -1,0 +1,1 @@
+{"schema":"doctor-ratio-audit-v1","sources":{"basis":"Illustrative NMC/AYUSH denominator audit for 1.44B population: 1.30M registered allopathic doctors minus deceased/emigrated/inactive (80% active benchmark) \u00b1 0.56M AYUSH practitioners"},"population_m":1440,"registered_mbbs_k":1308,"registered_ayush_k":565,"mbbs_active_factor":0.8,"ayush_active_factor":0.8}

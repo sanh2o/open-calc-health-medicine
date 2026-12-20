@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Decibel Daily Noise-Dose Clock</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #249 · Hearing Safety · Original (IN/US/GB/JP)</div><h1>How many minutes on a loud metro or festival speaker hit your daily noise limit?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Safe daily minutes: NIOSH 3 dB (strict energy) vs. OSHA 5 dB</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Environment table</h3><a class="small" href="calculator.html">Slide dBA level (85–112) →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Decibel Dose Clock', brandSub: 'NIOSH 3 dB vs OSHA 5 dB', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { safeMinutes } from './js/model.js';
+const data = await (await fetch('./data/decibel.json')).json();
+const rows=data.envs.map(e=>({...e,...safeMinutes(e.dba)}));
+document.getElementById('thesis').innerHTML = `Under <strong>NIOSH 3 dB physics</strong>, a daily limit drops from <strong>480 min (85 dBA)</strong> to <strong>${rows[1].nioshMin.toFixed(0)} min (94 dBA)</strong>, <strong>${rows[2].nioshMin.toFixed(1)} min (103 dBA)</strong>, and <strong>${rows[3].nioshMin.toFixed(1)} min (109 dBA)</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>480 min</b><span>85 dBA (NIOSH)</span></div><div class="kpi warn"><b>${rows[1].nioshMin.toFixed(0)} min</b><span>94 dBA metro</span></div><div class="kpi bad"><b>${rows[2].nioshMin.toFixed(1)} min</b><span>103 dBA festival</span></div><div class="kpi bad"><b>${rows[3].nioshMin.toFixed(1)} min</b><span>109 dBA concert</span></div>`;
+const W=680,H=190,sx=scale(0,520,195,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*42;text(g,186,y+18,`${r.name} (${r.dba})`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:195,y:y+2,width:Math.max(2,sx(Math.min(500,r.oshaMin))-195),height:12,rx:2,fill:COL.indigo},g);svg('rect',{x:195,y:y+16,width:Math.max(2,sx(r.nioshMin)-195),height:12,rx:2,fill:COL.terra},g);text(g,sx(Math.min(500,r.oshaMin))+6,y+13,`OSHA ${r.oshaMin.toFixed(0)}m / NIOSH ${r.nioshMin.toFixed(1)}m`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Environment</th><th class="num">dBA</th><th class="num">NIOSH (3 dB)</th><th class="num">OSHA (5 dB)</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.dba}</td><td class="num">${r.nioshMin.toFixed(1)} min</td><td class="num">${r.oshaMin.toFixed(1)} min</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

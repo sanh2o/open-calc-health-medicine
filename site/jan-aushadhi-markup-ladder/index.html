@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jan Aushadhi Markup Ladder</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #158 · Generic Drug Pricing</div><h1>Where does the price of a pill go between factory and shop?</h1><p class="thesis">Same active molecule, same 10-tablet strip: on chronic statins and BP drugs, <strong>branded MRPs sit 8×–11.6× above Jan Aushadhi</strong> and <strong>up to 23× the factory cost floor</strong> — revealing how marketing &amp; distribution dominate the bill.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Brand MRP vs. Jan Aushadhi price multiple (×)</h3><div id="chart-p"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">5 chronic molecule markup ladder (₹ / 10 tablets)</h3><a class="small" href="calculator.html">Calculate annual family saving →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summarizeMolecules } from './js/model.js';
+renderChrome({ brandMain: 'Pill Markup Ladder', brandSub: 'Cost floor → Brand MRP', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Savings Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative chronic-drug strips</span><span>MIT License</span>' });
+const data = await (await fetch('./data/pills.json')).json();
+const rows = summarizeMolecules(data.molecules);
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi good"><b>1.5–2.0×</b><span>Jan Aushadhi / factory</span></div><div class="kpi bad"><b>${rows[4].brandMult.toFixed(1)}×</b><span>Rosuvastatin brand / floor</span></div><div class="kpi warn"><b>${rows[4].brandVsJa.toFixed(1)}×</b><span>Brand vs. Jan Aushadhi</span></div><div class="kpi good"><b>₹${Math.round(rows[4].annualSavingRs).toLocaleString('en-IN')}</b><span>Annual saving (1 drug)</span></div>`;
+const W = 680, H = 220, sx = scale(0, 14, 200, W-65), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-p'));
+rows.forEach((r, i) => { const y = 18 + i*38; text(s, 192, y+18, r.name, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:200,y:y+4,width:sx(r.brandVsJa)-200,height:21,rx:3,fill:r.brandVsJa>8?COL.terra:COL.indigo},s); text(s, sx(r.brandVsJa)+6, y+18, `${r.brandVsJa.toFixed(1)}× (₹${r.jan_aushadhi} vs ₹${r.brand_mrp})`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>Annual saving: ₹${Math.round(r.annualSavingRs).toLocaleString('en-IN')}`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Molecule</th><th class="num">Floor</th><th class="num">JA</th><th class="num">Trade Gen</th><th class="num">Brand</th><th class="num">Yr Save</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">₹${r.cost_floor}</td><td class="num">₹${r.jan_aushadhi}</td><td class="num">₹${r.trade_generic}</td><td class="num">₹${r.brand_mrp}</td><td class="num">₹${Math.round(r.annualSavingRs).toLocaleString('en-IN')}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

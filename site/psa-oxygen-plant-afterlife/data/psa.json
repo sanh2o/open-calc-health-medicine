@@ -1,0 +1,1 @@
+{"schema":"psa-oxygen-plant-afterlife-v1","sources":{"basis":"Illustrative lifecycle opex model for a 1,000 LPM (60 Nm3/h) hospital PSA oxygen generator vs liquid medical oxygen (LMO) cylinders/tankers"},"plant_lpm":1000,"capex_lakh":95.0,"annual_amc_lakh":6.5,"power_kw":48,"tariff_rs":8.5,"lmo_rs_per_m3":32.0,"utilizations":[0.1,0.25,0.4,0.6,0.8,1.0]}

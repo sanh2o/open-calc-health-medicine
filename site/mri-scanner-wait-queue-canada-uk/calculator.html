@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Canada &amp; UK MRI Wait Queue</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Shift-Extension Lab</div><h1>Adjust weekly scanner hours &amp; demand</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Hours / week / scanner <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="50" max="120" step="2" value="84"></div>
+<div class="ctl"><label>Scanners deployed <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="16" max="36" step="1" value="22"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Weekly scan supply vs. 2,500 demand</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'MRI Wait Queue', brandSub: 'Hours/Week vs New Machines', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { mriClearance } from './js/model.js';
+const data = await (await fetch('./data/mri.json')).json();
+const rh=document.getElementById('r-h'),rs=document.getElementById('r-s');
+function render(){const hw=+rh.value,sc=+rs.value,r=mriClearance(data,hw,{scanners:sc});document.getElementById('l-h').textContent=`${hw} h/wk`;document.getElementById('l-s').textContent=`${sc} units`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.netWk>0?'good':'bad'}"><b>${Math.round(r.capWk).toLocaleString()}</b><span>Scans / wk</span></div><div class="kpi ${r.netWk>0?'good':'bad'}"><b>${r.netWk>=0?'+':''}${Math.round(r.netWk)}</b><span>Net vs demand</span></div><div class="kpi"><b>${Number.isFinite(r.wksToHalve)?r.wksToHalve.toFixed(1)+' wks':'∞'}</b><span>Halve 8k queue</span></div><div class="kpi"><b>${r.utilPct.toFixed(0)}%</b><span>Util. %</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,Math.max(3000,r.capWk)*1.15,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+svg('line',{x1:sx(2500),x2:sx(2500),y1:10,y2:75,stroke:COL.terra,'stroke-dasharray':'4,3','stroke-width':2},g);
+text(g,122,48,'Supply/wk',{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:32,width:Math.max(3,sx(r.capWk)-130),height:24,rx:3,fill:r.netWk>0?COL.teal:COL.terra},g);text(g,sx(r.capWk)+6,49,`${Math.round(r.capWk)}`,{class:'lbl'});}
+[rh,rs].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

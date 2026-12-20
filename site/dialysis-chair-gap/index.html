@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dialysis Chair Gap</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #157 · Healthcare Capacity</div><h1>Are there enough dialysis chairs for India’s kidney patients?</h1><p class="thesis">For an illustrative <strong>450,000-patient ESRD cohort (1.125M sessions/week)</strong>, running 32,000 machines at <strong>2 shifts × 6 days covers just 34.1% of weekly need</strong> — a shortfall of <strong>~62,000 machines</strong> unless clinics run round-the-clock shifts.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Share of weekly dialysis sessions covered by 32k machines (%)</h3><div id="chart-d"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Shift intensity vs. machine gap</h3><a class="small" href="calculator.html">Simulate cohort &amp; machines →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summarizeShifts } from './js/model.js';
+renderChrome({ brandMain: 'Dialysis Chair Gap', brandSub: 'Shift-hour capacity audit', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Capacity Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative ESRD shift model</span><span>MIT License</span>' });
+const data = await (await fetch('./data/dialysis.json')).json();
+const rows = summarizeShifts(data);
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi bad"><b>${rows[0].coveragePct.toFixed(0)}%</b><span>1 shift × 6 d coverage</span></div><div class="kpi warn"><b>${rows[1].coveragePct.toFixed(1)}%</b><span>2 shifts × 6 d coverage</span></div><div class="kpi"><b>+${rows[1].shortfallK.toFixed(0)}k</b><span>Machines short (2-shift)</span></div><div class="kpi good"><b>${rows[3].coveragePct.toFixed(1)}%</b><span>3 shifts × 7 d ceiling</span></div>`;
+const W = 680, H = 195, sx = scale(0, 100, 210, W-65), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-d'));
+rows.forEach((r, i) => { const y = 20 + i*40; text(s, 202, y+18, r.name, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:210,y:y+4,width:sx(r.coveragePct)-210,height:22,rx:3,fill:r.coveragePct<40?COL.terra:(r.coveragePct>55?COL.sage:COL.indigo)},s); text(s, sx(r.coveragePct)+6, y+19, `${r.coveragePct.toFixed(1)}% (+${r.shortfallK.toFixed(0)}k short)`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>Needed: ${r.neededMachinesK.toFixed(1)}k machines`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Regime</th><th class="num">Supply/wk</th><th class="num">Coverage</th><th class="num">Shortfall</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">${Math.round(r.supplySessionsWk/1000)}k</td><td class="num">${r.coveragePct.toFixed(1)}%</td><td class="num">+${r.shortfallK.toFixed(1)}k</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

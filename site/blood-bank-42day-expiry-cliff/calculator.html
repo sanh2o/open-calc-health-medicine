@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Blood Bank Expiry Cliff</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Expiry &amp; Shortage Lab</div><h1>Adjust shelf life &amp; ABO pool fragmentation</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Shelf life (days) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="3" max="42" step="1" value="5"></div>
+<div class="ctl"><label>Daily demand (units) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0.5" max="20" step="0.5" value="2"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>Estimated expiry rate (%)</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Blood Expiry Cliff', brandSub: 'Shelf Life &amp; ABO Fragmentation', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { expiryRate } from './js/model.js';
+const rs=document.getElementById('r-s'),rd=document.getElementById('r-d');
+function render(){const s=+rs.value,dm=+rd.value,r=expiryRate({shelf_days:s,demand_day:dm,buffer_days:Math.min(7,s)});document.getElementById('l-s').textContent=`${s} d`;document.getElementById('l-d').textContent=`${dm}/d`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.wastePct>12?'bad':r.wastePct>5?'warn':'good'}"><b>${r.wastePct.toFixed(1)}%</b><span>Est. expiry</span></div><div class="kpi"><b>${r.cv.toFixed(2)}</b><span>Demand CV</span></div><div class="kpi"><b>${r.stockTarget.toFixed(1)}</b><span>Buffer units</span></div><div class="kpi"><b>${s} d</b><span>Shelf life</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=90,sx=scale(0,50,130,W-55),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+text(g,122,48,'Expiry %',{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:32,width:Math.max(3,sx(r.wastePct)-130),height:24,rx:3,fill:r.wastePct>12?COL.terra:COL.teal},g);text(g,sx(r.wastePct)+6,49,`${r.wastePct.toFixed(1)}%`,{class:'lbl'});}
+[rs,rd].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

@@ -1,0 +1,4 @@
+schedule,hrs_wk,cap_wk,util_pct,wks_to_halve
+std,60,1980,126.3,never
+ext,84,2772,90.2,14.7
+full,112,3696,67.6,3.3

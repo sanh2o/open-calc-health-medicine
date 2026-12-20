@@ -1,0 +1,5 @@
+product,shelf_days,demand_day,est_waste_pct
+rbc_o,42,18,0.4
+rbc_ab,42,0.4,2.5
+plt_o,5,6,2.1
+plt_rare,5,0.6,9.3

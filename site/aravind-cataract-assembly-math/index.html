@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aravind Cataract Assembly Math</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #242 · Clinical Ops · Derivative (IN/KE/GLOBAL)</div><h1>How does one surgeon perform 6× more cataract operations without cutting quality?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Cases completed per 7-hour shift (identical 8-min surgical time!)</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Workflow comparison</h3><a class="small" href="calculator.html">Slide turnover minutes →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Aravind OR Math', brandSub: 'Eliminating Changeover Idle Time', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { orThroughput } from './js/model.js';
+const data = await (await fetch('./data/aravind.json')).json();
+const rows=data.modes.map(m=>orThroughput(m,{shiftMin:data.shift_min}));
+document.getElementById('thesis').innerHTML = `Same <strong>8-min surgery</strong>: single OR yields <strong>${rows[0].casesPerShift} cases/shift (${rows[0].surgeonUtilPct.toFixed(0)}% active)</strong>. Parallel tables cut switchover to <strong>1 min</strong> → <strong>${rows[2].casesPerShift} cases/shift (${(rows[2].casesPerShift/rows[0].casesPerShift).toFixed(1)}×)</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${rows[0].casesPerShift}</b><span>Single OR / shift</span></div><div class="kpi warn"><b>${rows[1].casesPerShift}</b><span>Dual OR / shift</span></div><div class="kpi good"><b>${rows[2].casesPerShift}</b><span>Parallel team / shift</span></div><div class="kpi good"><b>${rows[2].surgeonUtilPct.toFixed(0)}%</b><span>Surgeon active %</span></div>`;
+const W=680,H=165,sx=scale(0,55,220,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=18+i*44;text(g,212,y+18,r.name,{'text-anchor':'end','font-size':11.5});svg('rect',{x:220,y:y+4,width:Math.max(3,sx(r.casesPerShift)-220),height:22,rx:3,fill:i===2?COL.teal:i===1?COL.ochre:COL.terra},g);text(g,sx(r.casesPerShift)+6,y+19,`${r.casesPerShift} cases (${r.surgeonUtilPct.toFixed(0)}% util.)`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Workflow</th><th class="num">Surgery</th><th class="num">Switch</th><th class="num">Cases/shift</th><th class="num">Util. %</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.name}</td><td class="num">${r.surg_min} m</td><td class="num">${r.switch_min} m</td><td class="num">${r.casesPerShift}</td><td class="num">${r.surgeonUtilPct.toFixed(0)}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clinical AI Prevalence Trap (Bayes)</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #245 · Medical AI · Derivative (GLOBAL)</div><h1>Why does a “99% accurate” screening AI get most positive alerts wrong?</h1><p class="thesis" id="thesis">Computing baseline...</p></section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>True-positive share (PPV %) of a 99%-accurate AI by disease prevalence</h3><div id="chart"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Per-10,000-patient confusion matrix</h3><a class="small" href="calculator.html">Slide prevalence &amp; specificity →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Bayes Prevalence Trap', brandSub: '99% Accurate AI vs False Alarms', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Illustrative open-data parameters</span><span>MIT License</span>' });
+import { bayesPpv } from './js/model.js';
+const data = await (await fetch('./data/bayes.json')).json();
+const rows=data.prevalences_pct.map(p=>bayesPpv(p,{sens:data.sens,spec:data.spec}));
+document.getElementById('thesis').innerHTML = `At <strong>0.1% rare prevalence</strong>, a <strong>99% sensitive / 99% specific AI</strong> produces <strong>${rows[0].fdrPct.toFixed(1)}% false alarms</strong> (PPV only <strong>${rows[0].ppvPct.toFixed(1)}%</strong>). At 1.0% it is a <strong>coin flip (${rows[2].ppvPct.toFixed(1)}%)</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${rows[0].ppvPct.toFixed(1)}%</b><span>PPV @ 0.1% prev.</span></div><div class="kpi warn"><b>${rows[2].ppvPct.toFixed(1)}%</b><span>PPV @ 1.0% prev.</span></div><div class="kpi good"><b>${rows[3].ppvPct.toFixed(1)}%</b><span>PPV @ 5.0% prev.</span></div><div class="kpi good"><b>${rows[4].ppvPct.toFixed(1)}%</b><span>PPV @ 15% prev.</span></div>`;
+const W=680,H=205,sx=scale(0,108,115,W-65),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+rows.forEach((r,i)=>{const y=14+i*36;text(g,107,y+17,`${r.prevPct}% prev.`,{'text-anchor':'end','font-size':11.5});svg('rect',{x:115,y:y+3,width:Math.max(3,sx(r.ppvPct)-115),height:20,rx:3,fill:r.ppvPct<50?COL.terra:r.ppvPct<85?COL.ochre:COL.teal},g);text(g,sx(r.ppvPct)+6,y+18,`${r.ppvPct.toFixed(1)}% true positive`,{class:'lbl'});});
+document.getElementById('tbl').innerHTML=`<thead><tr><th>Prevalence</th><th class="num">TP / 10k</th><th class="num">FP / 10k</th><th class="num">PPV %</th><th class="num">False Alarm %</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.prevPct}%</td><td class="num">${r.tpPer10k.toFixed(1)}</td><td class="num">${r.fpPer10k.toFixed(1)}</td><td class="num">${r.ppvPct.toFixed(1)}%</td><td class="num">${r.fdrPct.toFixed(1)}%</td></tr>`).join('')+`</tbody>`;
+</script></body></html>

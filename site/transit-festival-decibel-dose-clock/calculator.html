@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculator · Decibel Daily Noise-Dose Clock</title><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero" style="padding-bottom:0"><div class="kicker">Safe-Listening Lab</div><h1>Adjust sound level (dBA) &amp; standard</h1></section>
+<div class="calc"><aside class="card side"><div class="ctl"><label>Sound level (dBA) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="85" max="112" step="1" value="100"></div>
+<div class="ctl"><label>Earplug reduction (dB) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="0" max="20" step="2" value="0"></div></aside><section><div class="kpis" id="ck" style="margin-bottom:16px"></div><div class="card panel"><h3>NIOSH vs. OSHA allowed minutes</h3><div id="cc"></div></div></section></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, clear, hover, renderChrome } from './js/kit.js';
+renderChrome({ brandMain: 'Decibel Dose Clock', brandSub: 'NIOSH 3 dB vs OSHA 5 dB', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Calculator'],['meth','methods.html','Methods']], active: 'calc', footerHtml: '<span>MIT License</span><span>Zero-LLM math</span>' });
+import { safeMinutes } from './js/model.js';
+const rd=document.getElementById('r-d'),rp=document.getElementById('r-p');
+function render(){const dba=+rd.value,nr=+rp.value,eff=Math.max(85,dba-nr),r=safeMinutes(eff);document.getElementById('l-d').textContent=`${dba} dBA`;document.getElementById('l-p').textContent=`−${nr} dB`;
+document.getElementById('ck').innerHTML=`<div class="kpi ${r.nioshMin<15?'bad':'good'}"><b>${r.nioshMin.toFixed(1)} min</b><span>NIOSH limit</span></div><div class="kpi warn"><b>${r.oshaMin.toFixed(0)} min</b><span>OSHA limit</span></div><div class="kpi"><b>${eff} dBA</b><span>Effective at ear</span></div><div class="kpi"><b>${r.gapRatio.toFixed(1)}×</b><span>OSHA / NIOSH</span></div>`;
+const h=clear(document.getElementById('cc')),W=560,H=120,sx=scale(0,Math.max(60,Math.min(500,r.oshaMin))*1.15,130,W-60),g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},h);
+[['NIOSH 3 dB',r.nioshMin,COL.terra],['OSHA 5 dB',Math.min(500,r.oshaMin),COL.indigo]].forEach(([l,v,c],i)=>{const y=20+i*44;text(g,122,y+18,l,{'text-anchor':'end','font-size':12});svg('rect',{x:130,y:y+4,width:Math.max(3,sx(v)-130),height:22,rx:3,fill:c},g);text(g,sx(v)+6,y+19,`${v.toFixed(1)} min`,{class:'lbl'});});}
+[rd,rp].forEach(e=>e.addEventListener('input',render));render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => el.addEventListener('input', sync));
+})();
+</script></body></html>

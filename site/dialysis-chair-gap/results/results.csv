@@ -1,0 +1,5 @@
+regime,supply_wk,demand_wk,coverage_pct,needed_k,shortfall_k
+"1 shift/day (Public bottleneck)",192000,1125000,17.1,187.5,155.5
+"2 shifts/day (Standard)",384000,1125000,34.1,93.8,61.8
+"3 shifts/day (Max utilization)",576000,1125000,51.2,62.5,30.5
+"3 shifts × 7 days (Noon+night)",672000,1125000,59.7,53.6,21.6

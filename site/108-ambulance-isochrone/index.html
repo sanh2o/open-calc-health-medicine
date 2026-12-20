@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>108 Ambulance 20-Min Isochrone</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #156 · Emergency Dispatch Geometry</div><h1>Can a 108 ambulance actually reach you in 20 minutes?</h1><p class="thesis">Subtract 4–6 minutes of call dispatch and winding road detours: <strong>each ambulance covers only 36 km² in the hills vs. 200 km² on plains</strong>. Reaching 100% of a hill district in 20 minutes requires <strong>more than 6× the typical fleet</strong>.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Geometric 20-minute area coverage by district archetype (%)</h3><div id="chart-a"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Radius &amp; fleet requirement table</h3><a class="small" href="calculator.html">Simulate target time &amp; uptime →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { summarizeArchetypes } from './js/model.js';
+renderChrome({ brandMain: '108 Ambulance Reach', brandSub: '20-min geometric isochrone', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Fleet Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>Geometric coverage ceiling model</span><span>MIT License</span>' });
+const data = await (await fetch('./data/fleet.json')).json();
+const rows = summarizeArchetypes(data.archetypes);
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi good"><b>${rows[0].coveragePct.toFixed(0)}%</b><span>Dense urban (idealized)</span></div><div class="kpi"><b>${rows[2].radiusKm.toFixed(1)} km</b><span>Rural plains radius</span></div><div class="kpi bad"><b>${rows[4].coveragePct.toFixed(1)}%</b><span>Hill district coverage</span></div><div class="kpi warn"><b>+${rows[4].baseGap}</b><span>Extra hill bases needed</span></div>`;
+const W = 680, H = 220, sx = scale(0, 115, 195, W-65), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-a'));
+rows.forEach((r, i) => { const y = 18 + i*38; text(s, 188, y+18, r.name, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:195,y:y+4,width:sx(r.coveragePct)-195,height:21,rx:3,fill:r.coveragePct>=80?COL.sage:(r.coveragePct<40?COL.terra:COL.indigo)},s); text(s, sx(r.coveragePct)+6, y+18, `${r.coveragePct.toFixed(1)}% (r=${r.radiusKm.toFixed(1)} km)`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>Bases: ${r.bases} · Needed: ${r.neededBases}`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Archetype</th><th class="num">Radius</th><th class="num">Coverage</th><th class="num">Needed</th><th class="num">Gap</th></tr></thead><tbody>` + rows.map((r) => `<tr><td>${r.name}</td><td class="num">${r.radiusKm.toFixed(1)} km</td><td class="num">${r.coveragePct.toFixed(1)}%</td><td class="num">${r.neededBases}</td><td class="num">+${r.baseGap}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

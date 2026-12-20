@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canada Family Doctor Gap</title><meta property="og:image" content="og-card.png"><link rel="stylesheet" href="css/site.css"></head>
+<body><header class="mast"><div class="in"></div></header><main class="wrap">
+<section class="hero"><div class="kicker">Tier 3 Audit · #162 · Primary Care Arithmetic</div><h1>How many family doctors would attach every unattached Canadian?</h1><p class="thesis">At a <strong>1,250-patient panel</strong>, attaching <strong>~6.2M unattached Canadians</strong> takes <strong>~4,960 net-new FTE family physicians</strong> — roughly <strong>3.5 years of domestic family-medicine residency output</strong> with zero retirements or attrition.</p></section>
+<div class="kpis" id="hero-kpis"></div>
+<div class="card panel" style="margin:16px 0"><h3>Net-new FTE family physicians needed by region (1,250 panel)</h3><div id="chart-ca"></div></div>
+<div class="card panel"><div class="sec-h"><h3 style="margin:0">Regional unattached patient load</h3><a class="small" href="calculator.html">Simulate team-based panel size →</a></div><div class="tbl"><table id="tbl"></table></div></div>
+</main><footer><div class="in"></div></footer><script type="module">
+import { COL, svg, text, scale, hover, renderChrome } from './js/kit.js';
+import { doctorGap } from './js/model.js';
+renderChrome({ brandMain: 'Canada Doctor Gap', brandSub: '6 regions · 1,250 panel', repo: 'https://github.com/sanh2o/open-calc-health-medicine', tabs: [['home','index.html','Overview'],['calc','calculator.html','Panel Lab'],['meth','methods.html','Methods']], active: 'home', footerHtml: '<span>OurCare / StatCan-style benchmarks</span><span>MIT License</span>' });
+const data = await (await fetch('./data/provinces.json')).json();
+const g = doctorGap(data.provinces, { panelSize: data.default_panel });
+document.getElementById('hero-kpis').innerHTML = `<div class="kpi bad"><b>${g.totalUnattachedM.toFixed(1)}M</b><span>Unattached Canadians</span></div><div class="kpi bad"><b>${Math.round(g.totalFte).toLocaleString()}</b><span>FTE physicians needed</span></div><div class="kpi warn"><b>${g.netGradYears.toFixed(1)} yrs</b><span>Of 1,400/yr net grads</span></div><div class="kpi"><b>1,250</b><span>Patients per FTE panel</span></div>`;
+const W = 680, H = 225, sx = scale(0, 2100, 145, W-65), s = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart-ca'));
+g.rows.forEach((r, i) => { const y = 16 + i*34; text(s, 138, y+17, r.name, {'text-anchor':'end','font-size':11.5}); const b = svg('rect',{x:145,y:y+3,width:sx(r.fteNeeded)-145,height:20,rx:3,fill:r.unattachedPct>16?COL.terra:COL.indigo},s); text(s, sx(r.fteNeeded)+6, y+17, `${Math.round(r.fteNeeded).toLocaleString()} FTE (${r.unattachedPct.toFixed(1)}%)`, {class:'lbl'}); hover(b, `<b>${r.name}</b><br>${r.unattached_k.toLocaleString()}k unattached`); });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Region</th><th class="num">Unattached</th><th class="num">% Pop.</th><th class="num">FTE Needed</th></tr></thead><tbody>` + g.rows.map((r) => `<tr><td>${r.name}</td><td class="num">${(r.unattached_k/1000).toFixed(2)}M</td><td class="num">${r.unattachedPct.toFixed(1)}%</td><td class="num">${Math.round(r.fteNeeded).toLocaleString()}</td></tr>`).join('') + `</tbody>`;
+</script></body></html>

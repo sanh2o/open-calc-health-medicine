@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 688,
+    "slug": "circadian-jet-lag-east-vs-west-recovery",
+    "title": "Why Flying East Wrecks You Worse Than Flying West",
+    "question": "Same 8 time zones, same plane seat — why does flying east leave you zombie-eyed for ~8 days while flying west resets in ~5?",
+    "parent": "MedicineAtlas",
+    "section": "AW",
+    "section_name": "Strange biology, perception, memory & human brain math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN",
+      "JP"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "routes": [
+    {
+      "name": "London → NYC",
+      "zones": 5
+    },
+    {
+      "name": "Tokyo → SF",
+      "zones": 7
+    },
+    {
+      "name": "NYC → Tokyo",
+      "zones": 10
+    },
+    {
+      "name": "Delhi → London",
+      "zones": 5.5
+    },
+    {
+      "name": "SF → Paris",
+      "zones": 9
+    },
+    {
+      "name": "LA → Sydney",
+      "zones": 6
+    }
+  ]
+}

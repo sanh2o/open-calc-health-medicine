@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "num": 776,
+    "slug": "flea-resilin-spring-100g-jump-acceleration",
+    "title": "Flea Jump Math: Pulling 250 g With Elastic Springs",
+    "question": "A 2 mm flea rockets 20 cm straight up — 100× its own height! How many g’s does it pull, and why can’t muscles do it directly?",
+    "parent": "ScienceLedger",
+    "section": "BF",
+    "section_name": "Animal Biomechanics, Superpowers & Nature’s Extremes",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "jumpers": [
+    {
+      "name": "Human",
+      "h_m": 0.5,
+      "s_m": 0.4
+    },
+    {
+      "name": "Kangaroo",
+      "h_m": 2.0,
+      "s_m": 0.6
+    },
+    {
+      "name": "Bullfrog",
+      "h_m": 1.0,
+      "s_m": 0.12
+    },
+    {
+      "name": "Grasshopper",
+      "h_m": 0.6,
+      "s_m": 0.025
+    },
+    {
+      "name": "Flea",
+      "h_m": 0.2,
+      "s_m": 0.0008
+    },
+    {
+      "name": "Froghopper",
+      "h_m": 0.7,
+      "s_m": 0.0017
+    }
+  ]
+}

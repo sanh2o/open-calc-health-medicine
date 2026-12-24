@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "num": 567,
+    "slug": "hydration-sweat-rate-sodium-loss-math",
+    "title": "Sweat Sodium Loss & Cramp Ledger",
+    "question": "If you sweat 1.5 L/hr in humid heat and only chug plain water, how fast do you run down sodium?",
+    "parent": "MedicineAtlas",
+    "section": "AK",
+    "section_name": "Quirky human body, ergonomics, food & endurance math",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sweat_l_hr": 1.5,
+  "hours": 3.0,
+  "profiles": [
+    {
+      "label": "Low-salt sweater",
+      "mg_l": 450
+    },
+    {
+      "label": "Average sweater",
+      "mg_l": 900
+    },
+    {
+      "label": "Salty sweater",
+      "mg_l": 1350
+    },
+    {
+      "label": "Extreme chalk-hat",
+      "mg_l": 1800
+    }
+  ]
+}

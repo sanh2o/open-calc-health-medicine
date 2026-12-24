@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why 60-Foot Giants Snap: Bone Scaling Math</title>
+<meta name="description" content="If you scaled a human straight up by 10× into an 18-meter movie giant, why would its own shinbones shatter standing still?">
+<meta property="og:title" content="Why 60-Foot Giants Snap: Bone Scaling Math">
+<meta property="og:description" content="If you scaled a human straight up by 10× into an 18-meter movie giant, why would its own shinbones shatter standing still?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #687 · Strange biology, perception, memory &amp; human brain math · PowerLawAtlas · GLOBAL</div>
+  <h1>If you scaled a human straight up by 10× into an 18-meter movie giant, why would its own shinbones shatter standing still?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Relative static bone stress (1.0× = human) if scaled isometrically</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">To hold constant bone stress σ, leg diameter must thicken as d ∝ L^1.5 (McMahon elastic similarity).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Isometric stress multiplier vs required leg thickness factor</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Look at real mammals: a tiny shrew has toothpick legs, a deer is slender, and an elephant looks like four tree trunks holding a house!</p><p>Human cortical bone safety factor in normal walking is ~3–5× — scale a human past ~4–5× (~7–9 m tall) and every step risks catastrophic fracture.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Engineers hit this identical wall scaling bridges, aircraft wings, and 3D-printed parts: geometry that holds at 10 cm fails at 10 m.</li><li>Aquatic giants (blue whales) bypass bone compression using water buoyancy!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { isoStressRatio, reqLegFactor, weightFactor } from './js/model.js';
+renderChrome({"brandMain": "σ = W / A ∝ L", "brandSub": "Giant Bone Law", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scales.map(s => ({ s, h: s * 1.75, w: weightFactor(s), st: isoStressRatio(s), leg: reqLegFactor(s) }));
+document.getElementById('thesis').innerHTML = `Scale a human <strong>10× taller (${fmt.n(rows[5].h, 1)} m)</strong> and weight explodes <strong>1,000×</strong> while bones thicken only 100× — spiking stress <strong>10×</strong> unless legs swell <strong>${fmt.n(rows[5].leg, 1)}× wider</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>1.0×</b><span>Human (1.75 m)</span></div><div class="kpi warn"><b>3.0×</b><span>Stress @ 5.3 m</span></div><div class="kpi bad"><b>10.0×</b><span>Stress @ 17.5 m</span></div><div class="kpi bad"><b>${fmt.n(rows[5].leg, 1)}×</b><span>Leg Ø needed</span></div>`;
+const W = 680, H = 205, sx = scale(0, 10.5, 56, W - 26), sy = scale(0, 35, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.s)},${sy(r.leg)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.s)},${sy(r.st)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.3 }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Scale s</th><th class="n">Height (m)</th><th class="n">Weight ×</th><th class="n">Iso Stress ×</th><th class="n">Req Leg Ø ×</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.s}×</td><td class="n">${fmt.n(r.h, 2)}</td><td class="n">${fmt.n(r.w, 1)}×</td><td class="n">${fmt.n(r.st, 1)}×</td><td class="n">${fmt.n(r.leg, 1)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

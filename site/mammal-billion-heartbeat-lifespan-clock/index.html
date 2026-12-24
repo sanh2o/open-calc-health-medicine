@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The Billion-Heartbeat Law: Why Humans Are Outliers</title>
+<meta name="description" content="A mouse lives 2 years at 600 bpm; an elephant lives 65 years at 28 bpm — why do BOTH spend almost the exact same ~1 billion heartbeats?">
+<meta property="og:title" content="The Billion-Heartbeat Law: Why Humans Are Outliers">
+<meta property="og:description" content="A mouse lives 2 years at 600 bpm; an elephant lives 65 years at 28 bpm — why do BOTH spend almost the exact same ~1 billion heartbeats?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #772 · Animal Biomechanics, Superpowers &amp; Nature’s Extremes · MedicineAtlas · GLOBAL</div>
+  <h1>A mouse lives 2 years at 600 bpm; an elephant lives 65 years at 28 bpm — why do BOTH spend almost the exact same ~1 billion heartbeats?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Estimated lifetime heartbeats (billions) across mammalian species</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Representative resting heart rates &amp; typical wild/captive lifespans (Levine 1997 / West et al. allometry).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Mammal species: resting BPM, lifespan (yr) &amp; lifetime beats (billions)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Humans broke biology&#x27;s allometric heartbeat ceiling using clean water, antibiotics, soap, and emergency medicine — tripling our beat budget past ~2.9 billion!</p><p>Notice mass cancels beautifully: M^(−0.25) × M^(+0.25) = M⁰ = constant!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>At 60 bpm, a human heart beats ~31.5 million times/year (~86,400 beats/day).</li><li>Lowering resting pulse from 75 → 60 bpm saves ~7.9 million beats every single year!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { lifetimeBeatsB } from './js/model.js';
+renderChrome({"brandMain": "HR·T ≈ 1.2B", "brandSub": "Heartbeat Clock", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.species.map(s => ({ ...s, b: lifetimeBeatsB(s.bpm, s.yr) }));
+document.getElementById('thesis').innerHTML = `Mouse (<strong>${fmt.n(rows[0].b, 2)}B</strong>), dog (<strong>${fmt.n(rows[1].b, 2)}B</strong>), and elephant (<strong>${fmt.n(rows[4].b, 2)}B</strong>) all hover near ~1 billion — modern humans smash past <strong>${fmt.n(rows[5].b, 2)} BILLION beats!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${fmt.n(rows[0].b, 2)} B</b><span>Mouse (580 bpm)</span></div><div class="kpi"><b>${fmt.n(rows[4].b, 2)} B</b><span>Elephant (30 bpm)</span></div><div class="kpi warn"><b>${fmt.n(rows[2].b, 2)} B</b><span>Cat (150 bpm)</span></div><div class="kpi good"><b>${fmt.n(rows[5].b, 2)} B</b><span>Human (outlier!)</span></div>`;
+const W = 680, H = 225, sx = scale(0, 3.3, 130, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: sx(1.0), y1: 12, x2: sx(1.0), y2: 205, stroke: COL.muted, 'stroke-dasharray': '5 3', 'stroke-width': 1.6 }, g);
+rows.forEach((r, i) => {
+  const y = 20 + i * 32;
+  text(g, 122, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10.2 });
+  svg('rect', { x: 130, y, width: sx(r.b) - 130, height: 22, rx: 3, fill: i === 5 ? COL.sage : COL.teal }, g);
+  text(g, sx(r.b) + 6, y + 15, `${fmt.n(r.b, 2)} B`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Species</th><th class="n">BPM</th><th class="n">Years</th><th class="n">Billion Beats</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.bpm}</td><td class="n">${r.yr}</td><td class="n">${fmt.n(r.b, 2)} B</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

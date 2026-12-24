@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 779,
+    "slug": "peregrine-falcon-stoop-dive-terminal-mach",
+    "title": "Peregrine Falcon Dive: How Tucking Hits 380 km/h",
+    "question": "A crow glides calmly near 60 km/h — how does a tiny 0.85 kg peregrine falcon smash 320–390 km/h in a vertical stoop?",
+    "parent": "ScienceLedger",
+    "section": "BF",
+    "section_name": "Animal Biomechanics, Superpowers & Nature’s Extremes",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cdas": [
+    0.0012,
+    0.0015,
+    0.0025,
+    0.005,
+    0.01,
+    0.015
+  ]
+}

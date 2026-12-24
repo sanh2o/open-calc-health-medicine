@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Human I/O Bandwidth: Type vs Speak vs Read</title>
+<meta name="description" content="Enter document word count and your typing speed (WPM)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #565 · Quirky human body, ergonomics, food &amp; endurance math</div>
+  <h1>Enter document word count and your typing speed (WPM)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Word count (k words) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="1" max="100" step="1" value="10"></div>
+<div class="ctl"><label>Your typing WPM <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="25" max="130" step="5" value="65"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Hours needed: thumb vs your typing vs speech vs reading</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { hoursForWords } from './js/model.js';
+renderChrome({"brandMain": "39 bit/s wall", "brandSub": "Human I/O Audit", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rw = document.getElementById('r-w'), rt = document.getElementById('r-t');
+function render() {
+  const words = +rw.value * 1000, wpm = +rt.value;
+  const hTh = hoursForWords(words, 36), hTy = hoursForWords(words, wpm), hSp = hoursForWords(words, 150), hRd = hoursForWords(words, 250);
+  document.getElementById('l-w').textContent = `${rw.value}k words`;
+  document.getElementById('l-t').textContent = `${wpm} WPM`;
+  document.getElementById('ck').innerHTML = `<div class="kpi bad"><b>${fmt.n(hTh * 60, 0)} m</b><span>Thumb (36)</span></div><div class="kpi warn"><b>${fmt.n(hTy * 60, 0)} m</b><span>Your typing</span></div><div class="kpi good"><b>${fmt.n(hSp * 60, 0)} m</b><span>Speech (150)</span></div><div class="kpi good"><b>${fmt.n(hRd * 60, 0)} m</b><span>Reading (250)</span></div>`;
+  document.getElementById('cc-note').textContent = `Dictating saves ${fmt.n((hTy - hSp) * 60, 0)} minutes over typing ${rw.value}k words!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 180, sx = scale(0, hTh * 1.15, 110, W - 40);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Reading', hRd, COL.sage], ['Speech', hSp, COL.teal], ['Your typing', hTy, COL.ochre], ['Thumb', hTh, COL.terra]].forEach(([lbl, v, col], i) => {
+    const y = 24 + i * 36;
+    text(g, 102, y + 15, lbl, { 'text-anchor': 'end', 'font-size': 10.5 });
+    svg('rect', { x: 110, y, width: Math.max(4, sx(v) - 110), height: 22, rx: 3, fill: col }, g);
+    text(g, sx(v) + 6, y + 15, `${fmt.n(v * 60, 0)} min`, { 'font-size': 9.8, fill: COL.ink });
+  });
+}
+[rw, rt].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

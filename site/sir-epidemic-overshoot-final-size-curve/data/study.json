@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 689,
+    "slug": "sir-epidemic-overshoot-final-size-curve",
+    "title": "Epidemic Overshoot: Why Outbreaks Blast Past Herd Immunity",
+    "question": "If herd immunity kicks in at 1 − 1/R₀ (50% for R₀ = 2), why does an unmitigated outbreak actually infect 80% before stopping?",
+    "parent": "PlaceboAtlas",
+    "section": "AW",
+    "section_name": "Strange biology, perception, memory & human brain math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "r0s": [
+    1.0,
+    1.25,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    4.0,
+    6.0
+  ]
+}

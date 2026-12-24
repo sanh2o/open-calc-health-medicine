@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 775,
+    "slug": "cheetah-sprint-overheating-thermal-runaway",
+    "title": "Cheetah Sprint Limit: Why 100 km/h Lasts 30 Seconds",
+    "question": "A cheetah accelerates faster than a sports car — why must it abort the chase within ~25–30 seconds even on cool grass?",
+    "parent": "ScienceLedger",
+    "section": "BF",
+    "section_name": "Animal Biomechanics, Superpowers & Nature’s Extremes",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "watts_kg": [
+    60,
+    100,
+    150,
+    200,
+    250,
+    320
+  ]
+}

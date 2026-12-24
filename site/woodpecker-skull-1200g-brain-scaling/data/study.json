@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 774,
+    "slug": "woodpecker-skull-1200g-brain-scaling",
+    "title": "Woodpecker 1,200 g Brain Math: Why Size Saves It",
+    "question": "A woodpecker slams tree bark at 1,200 g — 12× a human concussion — 20 times a second! Why doesn’t its brain turn to soup?",
+    "parent": "ScienceLedger",
+    "section": "BF",
+    "section_name": "Animal Biomechanics, Superpowers & Nature’s Extremes",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "species": [
+    {
+      "name": "Mouse",
+      "mm": 10
+    },
+    {
+      "name": "Woodpecker",
+      "mm": 15
+    },
+    {
+      "name": "Cat",
+      "mm": 40
+    },
+    {
+      "name": "Human",
+      "mm": 110
+    },
+    {
+      "name": "Horse",
+      "mm": 170
+    },
+    {
+      "name": "Blue Whale",
+      "mm": 350
+    }
+  ]
+}

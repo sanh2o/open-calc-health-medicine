@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 683,
+    "slug": "fitts-law-touchscreen-button-target-time",
+    "title": "Fitts’s Law: Why Screen Edges Feel Infinitely Big",
+    "question": "Why can you slam a mouse into the top-left Apple/Windows corner in a blink yet fumble endlessly on a tiny 8 px close button?",
+    "parent": "Meta",
+    "section": "AW",
+    "section_name": "Strange biology, perception, memory & human brain math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "widths_px": [
+    8,
+    16,
+    24,
+    40,
+    64,
+    120
+  ]
+}

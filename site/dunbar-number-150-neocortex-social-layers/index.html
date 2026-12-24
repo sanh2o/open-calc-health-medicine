@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Dunbar’s Layers: The 3× Fractal of Social Circles</title>
+<meta name="description" content="Why does your phone hold 1,000 contacts yet you genuinely check on only ~5 closest people and ~15 good friends?">
+<meta property="og:title" content="Dunbar’s Layers: The 3× Fractal of Social Circles">
+<meta property="og:description" content="Why does your phone hold 1,000 contacts yet you genuinely check on only ~5 closest people and ~15 good friends?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #685 · Strange biology, perception, memory &amp; human brain math · KnowledgeAtlas · GLOBAL</div>
+  <h1>Why does your phone hold 1,000 contacts yet you genuinely check on only ~5 closest people and ~15 good friends?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Dunbar social rings (log scale) &amp; weekly attention minutes per ring</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard Dunbar / Hill &amp; Dunbar (2003) ring sizes with illustrative 40 h/month social budget split.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Cumulative social layers &amp; implied time per relationship</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Even when social media blows away mailing costs, your day STILL has 24 hours — so followers scale infinitely while true reciprocal ties stall near ~150.</p><p>Military companies, Neolithic villages, and tight-knit engineering orgs repeatedly split around ~150–200 people before needing formal hierarchy!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Treat your top 5 and next 10 (15 ring) intentionally: reserve most recurring lunches, calls, and energy inside those inner two circles.</li><li>When a startup crosses ~150 humans, informal tribal trust stops working — write down clear ownership and handbooks.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { minsPerPerson } from './js/model.js';
+renderChrome({"brandMain": "5 → 15 → 50 → 150", "brandSub": "Dunbar Layers", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const B = 40;
+const rows = data.layers.map(l => ({ ...l, min: minsPerPerson(B * l.share, l.size) }));
+document.getElementById('thesis').innerHTML = `Split <strong>40 social hours/month</strong> across Dunbar’s rings and each inner-5 friend gets <strong>${fmt.n(rows[0].min, 0)} min/mo</strong> — while each of 500 acquaintances gets just <strong>${fmt.n(rows[4].min, 1)} min/mo</strong> (14 seconds)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].min, 0)} min</b><span>Top 5 / mo</span></div><div class="kpi good"><b>${fmt.n(rows[1].min, 0)} min</b><span>15 ring / mo</span></div><div class="kpi warn"><b>${fmt.n(rows[3].min, 1)} min</b><span>150 ring / mo</span></div><div class="kpi bad"><b>${fmt.n(rows[4].min, 2)} min</b><span>500 ring / mo</span></div>`;
+const W = 680, H = 205, sx = scale(0, 520, 145, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 35;
+  text(g, 138, y + 16, r.name, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 145, y, width: Math.max(6, sx(r.size) - 145), height: 22, rx: 3, fill: i < 2 ? COL.sage : i === 3 ? COL.teal : COL.ochre }, g);
+  text(g, sx(r.size) + 6, y + 16, `${r.size} ppl (${fmt.n(r.min, 1)} m/mo)`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Ring</th><th class="n">Size</th><th class="n">Budget %</th><th class="n">Min / Person / Mo</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.size}</td><td class="n">${fmt.pct(r.share, 0)}</td><td class="n">${fmt.n(r.min, 1)} min</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

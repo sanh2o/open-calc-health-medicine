@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · 90-Minute Sleep Cycles: Why Waking Early Feels Better</title>
+<meta name="description" content="Dial target sleep duration, cycle length, and bedtime">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #681 · Strange biology, perception, memory &amp; human brain math</div>
+  <h1>Dial target sleep duration, cycle length, and bedtime</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Bedtime hour (24h) <span class="v" id="l-b"></span></label><input id="r-b" type="range" min="20" max="26" step="0.5" value="23"></div>
+<div class="ctl"><label>Cycle length (min) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="75" max="110" step="5" value="90"></div>
+<div class="ctl"><label>Cycles to sleep <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="3" max="7" step="1" value="5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Ultradian inertia wave across your chosen night</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { wakeMin, sleepInertiaScore, fmtClock } from './js/model.js';
+renderChrome({"brandMain": "T = n · 90 + 15m", "brandSub": "Ultradian Clock", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rb = document.getElementById('r-b'), rc = document.getElementById('r-c'), rn = document.getElementById('r-n');
+function render() {
+  const bh = +rb.value, bm = (bh % 24) * 60, c = +rc.value, n = +rn.value;
+  const wk = fmtClock(wakeMin(bm, n, c, 15)), totalH = (n * c) / 60;
+  document.getElementById('l-b').textContent = fmtClock(bm);
+  document.getElementById('l-c').textContent = `${c} min`;
+  document.getElementById('l-n').textContent = `${n} cycles`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${wk}</b><span>Target wake</span></div><div class="kpi"><b>${fmt.n(totalH, 1)} h</b><span>Sleep time</span></div><div class="kpi warn"><b>${fmt.n(totalH + 0.25, 2)} h</b><span>In bed (+15m)</span></div><div class="kpi"><b>${fmt.n(sleepInertiaScore(n * c + 30, c), 2)}</b><span>+30m grog risk</span></div>`;
+  document.getElementById('cc-note').textContent = `Waking 30 min off a ${c}-min boundary bumps inertia to ${fmt.n(sleepInertiaScore(n * c + 30, c), 2)} (1.0 = deepest).`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 180, maxT = n * c, sx = scale(0, maxT, 44, W - 20), sy = scale(-0.1, 1.15, 24, 154);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let t = 0; t <= maxT; t += 5) pts.push(`${t === 0 ? 'M' : 'L'}${sx(t)},${sy(sleepInertiaScore(t, c))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.sage, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(maxT), cy: sy(0), r: 6, fill: COL.teal, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rb, rc, rn].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

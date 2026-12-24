@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 773,
+    "slug": "hummingbird-hover-metabolism-human-soda-cans",
+    "title": "Hummingbird Burn Rate: 1,250 Soda Cans Per Human Day",
+    "question": "Scale a hovering hummingbird’s insane metabolism straight up to a 70 kg human — how many cans of cola must you chug daily to survive?",
+    "parent": "ScienceLedger",
+    "section": "BF",
+    "section_name": "Animal Biomechanics, Superpowers & Nature’s Extremes",
+    "places": [
+      "GLOBAL",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "animals": [
+    {
+      "name": "Elephant",
+      "rate": 11
+    },
+    {
+      "name": "Human (rest)",
+      "rate": 28
+    },
+    {
+      "name": "Dog",
+      "rate": 65
+    },
+    {
+      "name": "Mouse",
+      "rate": 200
+    },
+    {
+      "name": "Shrew",
+      "rate": 1200
+    },
+    {
+      "name": "Hummingbird",
+      "rate": 2570
+    }
+  ]
+}

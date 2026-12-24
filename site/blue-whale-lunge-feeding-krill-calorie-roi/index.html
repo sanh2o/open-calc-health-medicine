@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Blue Whale Lunge Math: The 100× Krill Payoff</title>
+<meta name="description" content="Opening a bus-sized mouth underwater hits monstrous drag — how dense must a krill swarm be before a blue whale turns a calorie profit?">
+<meta property="og:title" content="Blue Whale Lunge Math: The 100× Krill Payoff">
+<meta property="og:description" content="Opening a bus-sized mouth underwater hits monstrous drag — how dense must a krill swarm be before a blue whale turns a calorie profit?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #778 · Animal Biomechanics, Superpowers &amp; Nature’s Extremes · HydroAuditSeries · GLOBAL</div>
+  <h1>Opening a bus-sized mouth underwater hits monstrous drag — how dense must a krill swarm be before a blue whale turns a calorie profit?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Energy return ratio (E_captured / E_spent) vs krill swarm density (kg/m³)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard assimilated krill energy ≈ 4.3 MJ/kg (~80% assimilation × 5.4 MJ/kg); lunge drag cost ≈ 4.0 MJ (Goldbogen et al. 2011).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Krill swarm density → kg swallowed, MJ captured &amp; energy ROI</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Blue whales aren&#x27;t vacuuming random ocean water — they dive 150 m strictly after ultra-dense krill clouds, skipping sparse water to avoid bankrupting their oxygen budget!</p><p>That giant 100× calorie jackpot is literally how the largest animal in Earth&#x27;s entire 4-billion-year history pays its bills.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Breakeven krill density is tiny (~0.013 kg/m³ = 13 g per cubic meter!) — yet real feeding dives target &gt; 0.3–1.0 kg/m³!</li><li>Shipping noise that scatters swarms from 1.0 → 0.1 kg/m³ slices whale energy ROI straight down 10×!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { lungeGainMJ, lungeROI } from './js/model.js';
+renderChrome({"brandMain": "V·ρ·e / E_drag", "brandSub": "Whale Lunge ROI", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.densities.map(d => ({ d, kg: d * 70, mj: lungeGainMJ(d), roi: lungeROI(d) }));
+document.getElementById('thesis').innerHTML = `In sparse water (<strong>0.01 kg/m³</strong>), a whale burns <strong>4.0 MJ</strong> to catch just <strong>${fmt.n(rows[0].mj, 1)} MJ (ROI ${fmt.n(rows[0].roi, 2)}×!)</strong> — plunge into a dense <strong>1.5 kg/m³ swarm</strong> and one gulp yields <strong>${fmt.n(rows[5].mj, 0)} MJ (${fmt.n(rows[5].roi, 0)}×!)</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(rows[0].roi, 2)}×</b><span>0.01 kg/m³ (loss)</span></div><div class="kpi warn"><b>${fmt.n(rows[2].roi, 0)}×</b><span>0.15 kg/m³</span></div><div class="kpi good"><b>${fmt.n(rows[5].roi, 0)}×</b><span>1.5 kg/m³ swarm</span></div><div class="kpi good"><b>${fmt.n(rows[6].mj, 0)} MJ</b><span>2.5 kg/m³ gulp</span></div>`;
+const W = 680, H = 205, sx = scale(0, 2.6, 56, W - 26), sy = scale(0, 200, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(1), x2: W - 26, y2: sy(1), stroke: COL.terra, 'stroke-dasharray': '5 3', 'stroke-width': 1.6 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.d)},${sy(r.roi)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.d), cy: sy(r.roi), r: 5, fill: r.roi < 1 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Krill kg/m³</th><th class="n">Catch (kg)</th><th class="n">Energy (MJ)</th><th class="n">ROI ×</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.d}</td><td class="n">${fmt.n(r.kg, 1)}</td><td class="n">${fmt.n(r.mj, 1)}</td><td class="n">${fmt.n(r.roi, 1)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

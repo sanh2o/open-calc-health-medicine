@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "num": 561,
+    "slug": "marathons-2-hour-drafting-aerodynamic-save",
+    "title": "Sub-2-Hour Marathon Drafting Math",
+    "question": "How many seconds did Kipchoge’s V-formation pacers shave purely by blocking air at 21.1 km/h?",
+    "parent": "MedicineAtlas",
+    "section": "AK",
+    "section_name": "Quirky human body, ergonomics, food & endurance math",
+    "places": [
+      "GLOBAL",
+      "KE"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "base_v_ms": 5.86,
+  "formations": [
+    {
+      "label": "Solo (0% shield)",
+      "cut": 0.0
+    },
+    {
+      "label": "1 pacer ahead (30%)",
+      "cut": 0.3
+    },
+    {
+      "label": "3-runner line (50%)",
+      "cut": 0.5
+    },
+    {
+      "label": "Full V-wedge (70%)",
+      "cut": 0.7
+    }
+  ]
+}

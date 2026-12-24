@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 685,
+    "slug": "dunbar-number-150-neocortex-social-layers",
+    "title": "Dunbar’s Layers: The 3× Fractal of Social Circles",
+    "question": "Why does your phone hold 1,000 contacts yet you genuinely check on only ~5 closest people and ~15 good friends?",
+    "parent": "KnowledgeAtlas",
+    "section": "AW",
+    "section_name": "Strange biology, perception, memory & human brain math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "layers": [
+    {
+      "name": "Support clique",
+      "size": 5,
+      "share": 0.4
+    },
+    {
+      "name": "Sympathy group",
+      "size": 15,
+      "share": 0.25
+    },
+    {
+      "name": "Good friends",
+      "size": 50,
+      "share": 0.2
+    },
+    {
+      "name": "Dunbar ring",
+      "size": 150,
+      "share": 0.1
+    },
+    {
+      "name": "Acquaintances",
+      "size": 500,
+      "share": 0.05
+    }
+  ]
+}

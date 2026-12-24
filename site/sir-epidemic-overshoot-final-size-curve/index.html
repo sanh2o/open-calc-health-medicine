@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Epidemic Overshoot: Why Outbreaks Blast Past Herd Immunity</title>
+<meta name="description" content="If herd immunity kicks in at 1 − 1/R₀ (50% for R₀ = 2), why does an unmitigated outbreak actually infect 80% before stopping?">
+<meta property="og:title" content="Epidemic Overshoot: Why Outbreaks Blast Past Herd Immunity">
+<meta property="og:description" content="If herd immunity kicks in at 1 − 1/R₀ (50% for R₀ = 2), why does an unmitigated outbreak actually infect 80% before stopping?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #689 · Strange biology, perception, memory &amp; human brain math · PlaceboAtlas · GLOBAL</div>
+  <h1>If herd immunity kicks in at 1 − 1/R₀ (50% for R₀ = 2), why does an unmitigated outbreak actually infect 80% before stopping?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>SIR final infected share (%) vs herd-immunity peak threshold by R₀</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Homogeneous well-mixed population with zero behavior change or vaccination.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Herd threshold vs exact final infected share &amp; overshoot</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Think of a speeding car crossing the crest of a hill: reaching herd immunity only means the gas pedal lifts off — inertia carries you way past the top!</p><p>Overshoot peaks hardest around R₀ ≈ 1.8–2.5 (~29–30% extra population infected beyond herd immunity!).</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Even partial interventions (masks, ventilation) shrink R₀ and dramatically cut overshoot during the peak descent.</li><li>Vaccination avoids overshoot entirely because you cross 1 − 1/R₀ without active infectious momentum.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { herdThreshold, sirFinalSize, sirOvershoot } from './js/model.js';
+renderChrome({"brandMain": "1−s = 1−e^(−R₀·z)", "brandSub": "SIR Overshoot", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.r0s.map(r => ({ r, h: herdThreshold(r), z: sirFinalSize(r), o: sirOvershoot(r) }));
+document.getElementById('thesis').innerHTML = `At <strong>R₀ = 2.0</strong>, infections peak at <strong>50.0%</strong> immune — yet momentum slams final size all the way to <strong>${fmt.pct(rows[3].z, 1)}</strong> (<strong>+${fmt.pct(rows[3].o, 1)} overshoot</strong>)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>50.0%</b><span>Herd peak (R₀=2)</span></div><div class="kpi bad"><b>${fmt.pct(rows[3].z, 1)}</b><span>Final size (R₀=2)</span></div><div class="kpi bad"><b>+${fmt.pct(rows[3].o, 1)}</b><span>Overshoot @ R₀=2</span></div><div class="kpi bad"><b>${fmt.pct(rows[5].z, 1)}</b><span>Final size (R₀=3)</span></div>`;
+const W = 680, H = 205, sx = scale(0.9, 6.2, 56, W - 26), sy = scale(0, 1.05, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.r)},${sy(r.z)}`).join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.r)},${sy(r.h)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.3, 'stroke-dasharray': '5 3' }, g);
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">R₀</th><th class="n">Herd Peak</th><th class="n">Final Size</th><th class="n">Overshoot</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.r.toFixed(2)}</td><td class="n">${fmt.pct(r.h, 1)}</td><td class="n">${fmt.pct(r.z, 1)}</td><td class="n">+${fmt.pct(r.o, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

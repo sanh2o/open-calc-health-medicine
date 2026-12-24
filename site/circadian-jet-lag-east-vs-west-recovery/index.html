@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Flying East Wrecks You Worse Than Flying West</title>
+<meta name="description" content="Same 8 time zones, same plane seat — why does flying east leave you zombie-eyed for ~8 days while flying west resets in ~5?">
+<meta property="og:title" content="Why Flying East Wrecks You Worse Than Flying West">
+<meta property="og:description" content="Same 8 time zones, same plane seat — why does flying east leave you zombie-eyed for ~8 days while flying west resets in ~5?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #688 · Strange biology, perception, memory &amp; human brain math · MedicineAtlas · GLOBAL · US · EU · IN · JP</div>
+  <h1>Same 8 time zones, same plane seat — why does flying east leave you zombie-eyed for ~8 days while flying west resets in ~5?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Estimated days to re-entrain circadian clock by time zones crossed</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard sleep-medicine heuristic: ~1.0 day per zone eastbound vs ~0.67 days per zone westbound.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Typical recovery days for major long-haul corridors</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Westbound travel delays bedtime (stretching a day longer), matching your intrinsic 24.2 h rhythm — eastbound forces you to fall asleep hours early!</p><p>Past ~9–10 hours east, some travelers paradoxically feel better treating it as a shorter westbound shift via morning bright light.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Eastbound: seek bright morning light at destination and avoid late-evening glare. Westbound: catch late-afternoon sun to push bedtime later.</li><li>Low-dose melatonin (timed to destination evening) narrows the eastbound penalty by ~1–2 days in clinical trials.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { jetLagDays, eastPenaltyDays } from './js/model.js';
+renderChrome({"brandMain": "24.2h > 24.0h", "brandSub": "Jet-Lag Clock", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.routes.map(r => ({ ...r, e: jetLagDays(r.zones, 'east'), w: jetLagDays(r.zones, 'west'), p: eastPenaltyDays(r.zones) }));
+document.getElementById('thesis').innerHTML = `Crossing <strong>9 time zones (SF ↔ Paris)</strong> costs <strong>${fmt.n(jetLagDays(9, 'east'), 1)} days eastbound</strong> vs only <strong>${fmt.n(jetLagDays(9, 'west'), 1)} days westbound</strong> — an extra <strong>+${fmt.n(eastPenaltyDays(9), 1)} days</strong> fighting your 24.2 h brain clock!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>24.18 h</b><span>Brain clock period</span></div><div class="kpi good"><b>1.5 tz/d</b><span>West delay rate</span></div><div class="kpi bad"><b>1.0 tz/d</b><span>East advance rate</span></div><div class="kpi warn"><b>+${fmt.n(eastPenaltyDays(9), 1)} d</b><span>9-tz east penalty</span></div>`;
+const W = 680, H = 225, sx = scale(0, 11, 130, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 18 + i * 33;
+  text(g, 122, y + 16, r.name, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 130, y, width: sx(r.e) - 130, height: 11, rx: 2, fill: COL.terra }, g);
+  svg('rect', { x: 130, y: y + 12, width: sx(r.w) - 130, height: 11, rx: 2, fill: COL.teal }, g);
+  text(g, sx(r.e) + 6, y + 10, `${fmt.n(r.e, 1)}d E`, { 'font-size': 8.8, fill: COL.terra });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Corridor</th><th class="n">Zones</th><th class="n">East (d)</th><th class="n">West (d)</th><th class="n">Penalty</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.zones}</td><td class="n">${fmt.n(r.e, 1)}</td><td class="n">${fmt.n(r.w, 1)}</td><td class="n">+${fmt.n(r.p, 1)} d</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

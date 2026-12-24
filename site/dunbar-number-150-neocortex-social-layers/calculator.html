@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Dunbar’s Layers: The 3× Fractal of Social Circles</title>
+<meta name="description" content="Dial your monthly social hours and ring multiplier">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #685 · Strange biology, perception, memory &amp; human brain math</div>
+  <h1>Dial your monthly social hours and ring multiplier</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Social hours / month <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="10" max="100" step="5" value="40"></div>
+<div class="ctl"><label>Geometric multiplier <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="2" max="4" step="0.2" value="3"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Predicted ring sizes L₀ → L₄</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ringSize, minsPerPerson } from './js/model.js';
+renderChrome({"brandMain": "5 → 15 → 50 → 150", "brandSub": "Dunbar Layers", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rh = document.getElementById('r-h'), rm = document.getElementById('r-m');
+function render() {
+  const h = +rh.value, m = +rm.value, sizes = [0, 1, 2, 3, 4].map(k => Math.round(ringSize(k, 5, m)));
+  document.getElementById('l-h').textContent = `${h} h/mo`;
+  document.getElementById('l-m').textContent = `${m.toFixed(1)}×`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${sizes[0]} / ${sizes[1]}</b><span>Inner / Sympathy</span></div><div class="kpi"><b>${sizes[2]} / ${sizes[3]}</b><span>Friends / Dunbar</span></div><div class="kpi warn"><b>${fmt.n(minsPerPerson(h * 0.4, sizes[0]), 0)} min</b><span>Per inner-5 / mo</span></div><div class="kpi"><b>${fmt.n(minsPerPerson(h, sizes[3]), 1)} min</b><span>If split ÷ L₃</span></div>`;
+  document.getElementById('cc-note').textContent = `A tiny shift in multiplier (2.5× → 3.5×) balloons the 4th ring from ${Math.round(ringSize(3, 5, 2.5))} → ${Math.round(ringSize(3, 5, 3.5))} people!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 180, maxL = Math.max(sizes[4], 200), sx = scale(0, 4, 48, W - 36), sy = scale(0, maxL * 1.1, 152, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  sizes.forEach((sz, i) => svg('rect', { x: sx(i) - 18, y: sy(sz), width: 36, height: Math.max(4, 152 - sy(sz)), rx: 3, fill: i === 3 ? COL.teal : COL.sage }, g));
+}
+[rh, rm].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

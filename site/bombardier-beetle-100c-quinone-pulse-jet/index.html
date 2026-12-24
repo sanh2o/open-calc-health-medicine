@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Bombardier Beetle: Flashing Water to 100 °C in Milliseconds</title>
+<meta name="description" content="How does a tiny bug synthesize boiling 100 °C toxic steam right inside its abdomen without cooking itself alive?">
+<meta property="og:title" content="Bombardier Beetle: Flashing Water to 100 °C in Milliseconds">
+<meta property="og:description" content="How does a tiny bug synthesize boiling 100 °C toxic steam right inside its abdomen without cooking itself alive?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #780 · Animal Biomechanics, Superpowers &amp; Nature’s Extremes · ScienceLedger · GLOBAL</div>
+  <h1>How does a tiny bug synthesize boiling 100 °C toxic steam right inside its abdomen without cooking itself alive?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Predicted spray temperature (°C) clamped at 100 °C boiling plateau vs H₂O₂ wt%</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Simplified aqueous reaction stoichiometry (H₂O₂ + hydroquinone → benzoquinone + 2H₂O, ΔH ≈ 203 kJ/mol H₂O₂; c_w = 4.184 kJ/kg·K).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Reactant wt% → heat released (kJ/kg) &amp; temperature jump from 25 °C</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Why doesn&#x27;t the beetle blow itself up? A tiny inlet valve snaps shut under steam pressure, fires one boiling droplet out the nozzle, drops pressure, refills, and repeats **~500 times per second** — literally a biological V-1 pulse jet!</p><p>Engineers studied the beetle&#x27;s dual-chamber nozzle to design micro-pulse-jet thrusters and instant-reheat sprays.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Exact same adiabatic heat formula (`ΔT = q / c_w`) explains why diluting concentrated peroxide/acid <em>slowly</em> prevents flash boiling.</li><li>Above ~5.3 wt% stoichiometrically matched H₂O₂, heat crosses 314 kJ/kg — flashing water right at the 100 °C boiling ceiling!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { rxnHeatKJkg, sprayTempC, boilFracPct } from './js/model.js';
+renderChrome({"brandMain": "ΔT = q_rxn / c_w", "brandSub": "Beetle Boiling", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.wt_pcts.map(w => ({ w, q: rxnHeatKJkg(w), t: sprayTempC(w), st: boilFracPct(w) }));
+document.getElementById('thesis').innerHTML = `Just <strong>5.3 wt% matched H₂O₂</strong> crosses the <strong>314 kJ/kg</strong> boiling barrier! At <strong>12 wt%</strong>, spray clamps at <strong>100 °C</strong> and flashes <strong>${fmt.n(rows[5].st, 1)}% straight to steam!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].t, 0)} °C</b><span>1% reactant</span></div><div class="kpi warn"><b>${fmt.n(rows[3].t, 1)} °C</b><span>5% reactant</span></div><div class="kpi bad"><b>100 °C</b><span>8%+ boiling wall</span></div><div class="kpi bad"><b>${fmt.n(rows[6].st, 0)}%</b><span>Steam @ 20%</span></div>`;
+const W = 680, H = 205, sx = scale(0, 21, 56, W - 26), sy = scale(20, 108, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 56, y1: sy(100), x2: W - 26, y2: sy(100), stroke: COL.terra, 'stroke-dasharray': '5 3', 'stroke-width': 1.8 }, g);
+svg('path', { d: rows.map((r, i) => `${i === 0 ? 'M' : 'L'}${sx(r.w)},${sy(r.t)}`).join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.w), cy: sy(r.t), r: 5, fill: r.t >= 100 ? COL.terra : COL.sage }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">H₂O₂ wt%</th><th class="n">q (kJ/kg)</th><th class="n">Spray °C</th><th class="n">Steam Flash %</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.w}%</td><td class="n">${fmt.n(r.q, 0)}</td><td class="n">${fmt.n(r.t, 1)} °C</td><td class="n">${fmt.n(r.st, 1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

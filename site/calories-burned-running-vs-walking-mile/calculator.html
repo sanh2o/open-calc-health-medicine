@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Running vs Walking 1 km: Calorie Myth</title>
+<meta name="description" content="Dial body mass (kg) and distance (km)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #562 · Quirky human body, ergonomics, food &amp; endurance math</div>
+  <h1>Dial body mass (kg) and distance (km)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Body mass (kg) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="45" max="120" step="5" value="70"></div>
+<div class="ctl"><label>Distance (km) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="1" max="21" step="1" value="5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Total kcal for fixed distance: walk vs jog vs run</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { kcalPerKm } from './js/model.js';
+renderChrome({"brandMain": "≈1 kcal/kg·km", "brandSub": "Stride Cost", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rm = document.getElementById('r-m'), rd = document.getElementById('r-d');
+function render() {
+  const m = +rm.value, d = +rd.value;
+  const wk = kcalPerKm(m, 0.72) * d, jg = kcalPerKm(m, 0.98) * d, rn = kcalPerKm(m, 1.04) * d;
+  document.getElementById('l-m').textContent = `${m} kg`;
+  document.getElementById('l-d').textContent = `${d} km`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(wk, 0)}</b><span>Brisk walk kcal</span></div><div class="kpi warn"><b>${fmt.n(jg, 0)}</b><span>Easy jog kcal</span></div><div class="kpi bad"><b>${fmt.n(rn, 0)}</b><span>Tempo run kcal</span></div><div class="kpi"><b>${fmt.pct(wk / rn, 0)}</b><span>Walk share of run</span></div>`;
+  document.getElementById('cc-note').textContent = `Walking ${d} km still captures ~${fmt.pct(wk / rn, 0)} of running's calorie burn!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 165, sx = scale(0, rn * 1.15, 110, W - 40);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  [['Walk', wk, COL.sage], ['Jog', jg, COL.ochre], ['Run', rn, COL.terra]].forEach(([lbl, v, col], i) => {
+    const y = 26 + i * 40;
+    text(g, 102, y + 16, lbl, { 'text-anchor': 'end', 'font-size': 10.5 });
+    svg('rect', { x: 110, y, width: sx(v) - 110, height: 22, rx: 3, fill: col }, g);
+    text(g, sx(v) + 6, y + 15, `${fmt.n(v, 0)} kcal`, { 'font-size': 10, fill: COL.ink });
+  });
+}
+[rm, rd].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

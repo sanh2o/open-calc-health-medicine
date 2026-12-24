@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 780,
+    "slug": "bombardier-beetle-100c-quinone-pulse-jet",
+    "title": "Bombardier Beetle: Flashing Water to 100 °C in Milliseconds",
+    "question": "How does a tiny bug synthesize boiling 100 °C toxic steam right inside its abdomen without cooking itself alive?",
+    "parent": "ScienceLedger",
+    "section": "BF",
+    "section_name": "Animal Biomechanics, Superpowers & Nature’s Extremes",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "wt_pcts": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    12,
+    20
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "num": 687,
+    "slug": "allometric-bone-strength-why-giants-snap",
+    "title": "Why 60-Foot Giants Snap: Bone Scaling Math",
+    "question": "If you scaled a human straight up by 10× into an 18-meter movie giant, why would its own shinbones shatter standing still?",
+    "parent": "PowerLawAtlas",
+    "section": "AW",
+    "section_name": "Strange biology, perception, memory & human brain math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scales": [
+    0.5,
+    1,
+    2,
+    3,
+    5,
+    10
+  ]
+}

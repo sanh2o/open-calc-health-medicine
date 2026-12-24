@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "num": 564,
+    "slug": "human-blink-total-hours-eyes-closed",
+    "title": "Lifetime Blinking: Years With Eyes Shut",
+    "question": "If you blink 15 times every minute for 80 years, how many full MONTHS do you spend in total darkness while awake?",
+    "parent": "MedicineAtlas",
+    "section": "AK",
+    "section_name": "Quirky human body, ergonomics, food & endurance math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ages": [
+    10,
+    20,
+    40,
+    60,
+    80
+  ]
+}

@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Bombardier Beetle: Flashing Water to 100 °C in Milliseconds</title>
+<meta name="description" content="Slide effective H₂O₂ concentration (wt%)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #780 · Animal Biomechanics, Superpowers &amp; Nature’s Extremes</div>
+  <h1>Slide effective H₂O₂ concentration (wt%)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Reactant H₂O₂ (wt%) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="1" max="25" step="1" value="10"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Temperature climb + steam flash plateau at 100 °C</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { rxnHeatKJkg, sprayTempC, boilFracPct } from './js/model.js';
+renderChrome({"brandMain": "ΔT = q_rxn / c_w", "brandSub": "Beetle Boiling", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rw = document.getElementById('r-w');
+function render() {
+  const w = +rw.value, q = rxnHeatKJkg(w), t = sprayTempC(w), st = boilFracPct(w);
+  document.getElementById('l-w').textContent = `${w} wt%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${t >= 100 ? 'bad' : 'warn'}"><b>${fmt.n(t, 1)} °C</b><span>Spray temp</span></div><div class="kpi bad"><b>${fmt.n(st, 1)}%</b><span>Flash steam</span></div><div class="kpi"><b>${fmt.n(q, 0)} kJ/kg</b><span>Exotherm q</span></div><div class="kpi"><b>~500 Hz</b><span>Pulse-jet rate</span></div>`;
+  document.getElementById('cc-note').textContent = st > 0 ? `Boiling steam flash slams the beetle's chamber valve shut — powering its 500 Hz spray!` : `Still liquid warm — boost concentration past ~5.3% to hit 100 °C boiling!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0, 25, 48, W - 24), sy = scale(20, 108, 148, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let x = 0; x <= 25; x += 1) pts.push(`${x === 0 ? 'M' : 'L'}${sx(x)},${sy(sprayTempC(x))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(w), cy: sy(t), r: 6, fill: COL.teal, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rw].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

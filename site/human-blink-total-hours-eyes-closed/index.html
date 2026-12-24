@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Lifetime Blinking: Years With Eyes Shut</title>
+<meta name="description" content="If you blink 15 times every minute for 80 years, how many full MONTHS do you spend in total darkness while awake?">
+<meta property="og:title" content="Lifetime Blinking: Years With Eyes Shut">
+<meta property="og:description" content="If you blink 15 times every minute for 80 years, how many full MONTHS do you spend in total darkness while awake?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #564 · Quirky human body, ergonomics, food &amp; endurance math · MedicineAtlas · GLOBAL</div>
+  <h1>If you blink 15 times every minute for 80 years, how many full MONTHS do you spend in total darkness while awake?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Cumulative waking months spent blinking (by age)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard physiological averages: ~15 blinks/min resting (drops to ~5/min on screens!), ~150 ms duration.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Cumulative blink count &amp; darkness time over a lifetime</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Your brain stitches 14,400 mini-blackouts every single day into a seamless movie so you never notice spending nearly TWO full waking years staring at the inside of your eyelids!</p><p>Stare at a glowing phone screen and blink rate crashes from ~15 down to ~5–7/min — the exact math behind digital dry-eye fatigue.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Follow the 20-20-20 screen rule (every 20 min, blink consciously and look 20 ft away for 20 s) to fix dry eyes.</li><li>Small daily habits compound across 29,200 days just like 150 ms blinks compound into 2.0 years!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { blinkStats } from './js/model.js';
+renderChrome({"brandMain": "15 blinks/min", "brandSub": "Blink-Time Clock", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.ages.map(a => ({ a, ...blinkStats(a) }));
+document.getElementById('thesis').innerHTML = `At <strong>15 blinks/min</strong> (150 ms each, 16 waking hours/day), you close your eyes <strong>14,400 times daily</strong> — racking up <strong>36 minutes/day</strong>, or exact <strong>${fmt.n(rows[4].darkYr, 1)} FULL YEARS</strong> in blinking darkness across an 80-year life!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>14,400/d</b><span>Blinks per day</span></div><div class="kpi warn"><b>36 min/d</b><span>Daily blink time</span></div><div class="kpi good"><b>${fmt.n(rows[4].blinks / 1e6, 0)}M</b><span>80-yr total blinks</span></div><div class="kpi bad"><b>${fmt.n(rows[4].darkYr, 2)} yr</b><span>80-yr eyes closed</span></div>`;
+const W = 680, H = 205, sx = scale(0, 85, 56, W - 26), sy = scale(0, 26, 175, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('path', { d: `M${sx(0)},${sy(0)} L${sx(80)},${sy(rows[4].darkYr * 12)}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+rows.forEach(r => svg('circle', { cx: sx(r.a), cy: sy(r.darkYr * 12), r: 5, fill: COL.terra }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Age</th><th class="n">Total Blinks</th><th class="n">Months Shut</th><th class="n">Years Shut</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.a} yr</td><td class="n">${fmt.n(r.blinks / 1e6, 1)}M</td><td class="n">${fmt.n(r.darkYr * 12, 1)}</td><td class="n">${fmt.n(r.darkYr, 2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

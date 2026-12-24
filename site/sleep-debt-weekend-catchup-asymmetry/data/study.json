@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "num": 566,
+    "slug": "sleep-debt-weekend-catchup-asymmetry",
+    "title": "Sleep-Debt Weekend Catch-Up Math",
+    "question": "If you sleep 6.5 hours Mon–Fri and 'sleep in' 10 hours Sat–Sun, did you actually pay off your debt?",
+    "parent": "HospitalSim",
+    "section": "AK",
+    "section_name": "Quirky human body, ergonomics, food & endurance math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "target_h": 8.0,
+  "wknd_h": 10.0,
+  "wk_opts": [
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5,
+    8.0
+  ]
+}

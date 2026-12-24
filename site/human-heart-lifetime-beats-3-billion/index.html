@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Lifetime Heartbeats: 3 Billion Clock</title>
+<meta name="description" content="How many times does a 70 BPM human heart beat in 80 years — and how much blood does it pump?">
+<meta property="og:title" content="Lifetime Heartbeats: 3 Billion Clock">
+<meta property="og:description" content="How many times does a 70 BPM human heart beat in 80 years — and how much blood does it pump?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #569 · Quirky human body, ergonomics, food &amp; endurance math · HospitalSim · GLOBAL</div>
+  <h1>How many times does a 70 BPM human heart beat in 80 years — and how much blood does it pump?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Billions of heartbeats across an 80-year life by resting BPM</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard physiological averages: 70 mL stroke volume/beat; Olympic pool = 2.5 million liters.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">80-year cardiac workload across resting heart rates</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Mammals from tiny shrews (800 BPM, 2 yr) to blue whales (10 BPM, 90 yr) famously cluster around ~1 billion lifetime beats — modern humans stretched past ~3 billion thanks to hygiene, vaccines, and cardiology!</p><p>Dropping resting HR from 75 → 60 BPM trims over 630 MILLION beats across an 80-year life.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Cardio fitness drops resting heart rate 10–15 BPM — quietly saving hundreds of millions of contractions.</li><li>Compare mammal longevity scaling in Kleiber&#x27;s 3/4 metabolic law (#399).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { heartStats } from './js/model.js';
+renderChrome({"brandMain": "≈ 3B beats", "brandSub": "Heartbeat Clock", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.bpms.map(b => ({ b, ...heartStats(b, data.years) }));
+document.getElementById('thesis').innerHTML = `At <strong>70 BPM</strong>, your heart beats <strong>100,800 times daily</strong> — clocking <strong>${fmt.n(rows[2].billions, 2)} billion beats</strong> and pumping <strong>${fmt.n(rows[2].pools, 0)} Olympic swimming pools</strong> of blood across 80 years!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].billions, 2)}B</b><span>50 BPM (athlete)</span></div><div class="kpi good"><b>${fmt.n(rows[1].billions, 2)}B</b><span>60 BPM</span></div><div class="kpi warn"><b>${fmt.n(rows[2].billions, 2)}B</b><span>70 BPM average</span></div><div class="kpi bad"><b>${fmt.n(rows[4].billions, 2)}B</b><span>90 BPM resting</span></div>`;
+const W = 680, H = 205, sx = scale(0, 4.1, 110, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 33;
+  text(g, 102, y + 14, `${r.b} BPM`, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 110, y, width: sx(r.billions) - 110, height: 22, rx: 3, fill: r.b <= 60 ? COL.sage : r.b <= 70 ? COL.ochre : COL.terra }, g);
+  text(g, sx(r.billions) + 6, y + 15, `${fmt.n(r.billions, 2)}B (${fmt.n(r.pools, 0)} pools)`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Resting BPM</th><th class="n">80-yr Beats</th><th class="n">Million Liters</th><th class="n">Olympic Pools</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.b} BPM</td><td class="n">${fmt.n(r.billions, 2)}B</td><td class="n">${fmt.n(r.liters / 1e6, 0)} ML</td><td class="n">${fmt.n(r.pools, 0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>90-Minute Sleep Cycles: Why Waking Early Feels Better</title>
+<meta name="description" content="Why can 7.5 hours of sleep leave you bouncing out of bed while 8.0 hours makes you feel hit by a truck?">
+<meta property="og:title" content="90-Minute Sleep Cycles: Why Waking Early Feels Better">
+<meta property="og:description" content="Why can 7.5 hours of sleep leave you bouncing out of bed while 8.0 hours makes you feel hit by a truck?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #681 · Strange biology, perception, memory &amp; human brain math · MedicineAtlas · GLOBAL</div>
+  <h1>Why can 7.5 hours of sleep leave you bouncing out of bed while 8.0 hours makes you feel hit by a truck?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Simulated sleep depth across 6 × 90-minute ultradian cycles</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative cosine ultradian depth model; real nights shift from deep N3 early to longer REM stages late.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Optimal wake-up times after 15 min sleep latency (90 min cycle)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Sleep inertia isn&#x27;t a shortage of total minutes — it&#x27;s waking directly out of deep slow-wave delta sleep or dense REM before the brain finishes its handover.</p><p>Real cycle lengths vary from person to person (~80–110 min) and lengthen slightly across the night, so 90 min is a practical midpoint, not a rigid stopwatch.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Count backward in 90-minute blocks from your wake time, plus ~15 minutes to fall asleep: 4 cycles = 6 h, 5 = 7.5 h, 6 = 9 h.</li><li>Consistently getting 5–6 full cycles beats trying to &#x27;catch up&#x27; with a single fragmented 8-hour alarm battle.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { wakeMin, sleepInertiaScore, fmtClock } from './js/model.js';
+renderChrome({"brandMain": "T = n · 90 + 15m", "brandSub": "Ultradian Clock", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const bed = 23 * 60;
+const rows = data.cycles.map(n => ({ n, hrs: n * 1.5, wake: fmtClock(wakeMin(bed, n, 90, 15)), mins: n * 90 }));
+document.getElementById('thesis').innerHTML = `From a <strong>23:00 bedtime</strong> (+15 min onset), <strong>5 full cycles (7.5 h)</strong> ends cleanly at <strong>${rows[2].wake}</strong> (inertia <strong>0.00</strong>) — whereas <strong>8.0 h (480 min)</strong> lands mid-cycle (inertia <strong>${fmt.n(sleepInertiaScore(480, 90), 2)}</strong>)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rows[1].wake}</b><span>4 cycles (6.0 h)</span></div><div class="kpi good"><b>${rows[2].wake}</b><span>5 cycles (7.5 h)</span></div><div class="kpi warn"><b>${fmt.n(sleepInertiaScore(480, 90), 2)}</b><span>Inertia @ 8.0 h</span></div><div class="kpi good"><b>${rows[3].wake}</b><span>6 cycles (9.0 h)</span></div>`;
+const W = 680, H = 205, sx = scale(0, 540, 52, W - 24), sy = scale(-0.08, 1.12, 30, 175);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+const pts = []; for (let t = 0; t <= 540; t += 6) pts.push(`${t === 0 ? 'M' : 'L'}${sx(t)},${sy(sleepInertiaScore(t, 90))}`);
+svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.sage, 'stroke-width': 2.5 }, g);
+[450, 480].forEach((t, i) => svg('circle', { cx: sx(t), cy: sy(sleepInertiaScore(t, 90)), r: 5.5, fill: i === 0 ? COL.teal : COL.terra }, g));
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Cycles</th><th class="n">Sleep (h)</th><th class="n">Minutes</th><th class="n">Wake (23:00 bed)</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.n}</td><td class="n">${fmt.n(r.hrs, 1)} h</td><td class="n">${r.mins} min</td><td class="n">${r.wake}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

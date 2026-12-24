@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "num": 562,
+    "slug": "calories-burned-running-vs-walking-mile",
+    "title": "Running vs Walking 1 km: Calorie Myth",
+    "question": "Does running 5 km burn twice as many calories as walking 5 km — or nearly the same?",
+    "parent": "MedicineAtlas",
+    "section": "AK",
+    "section_name": "Quirky human body, ergonomics, food & endurance math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "mass_kg": 70,
+  "gaits": [
+    {
+      "label": "Slow stroll (3.5 km/h)",
+      "k_km": 0.65,
+      "kmh": 3.5
+    },
+    {
+      "label": "Brisk walk (5.5 km/h)",
+      "k_km": 0.72,
+      "kmh": 5.5
+    },
+    {
+      "label": "Easy jog (8.5 km/h)",
+      "k_km": 0.98,
+      "kmh": 8.5
+    },
+    {
+      "label": "Tempo run (12.0 km/h)",
+      "k_km": 1.04,
+      "kmh": 12.0
+    }
+  ]
+}

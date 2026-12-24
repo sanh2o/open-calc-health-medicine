@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Electric Eel Battery: Wiring 4,000 Cells in Series</title>
+<meta name="description" content="Each single living nerve cell outputs a tiny 0.15 V — how does an Amazon electric eel blast a 600–860 V stun pulse underwater?">
+<meta property="og:title" content="Electric Eel Battery: Wiring 4,000 Cells in Series">
+<meta property="og:description" content="Each single living nerve cell outputs a tiny 0.15 V — how does an Amazon electric eel blast a 600–860 V stun pulse underwater?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #777 · Animal Biomechanics, Superpowers &amp; Nature’s Extremes · ScienceLedger · GLOBAL</div>
+  <h1>Each single living nerve cell outputs a tiny 0.15 V — how does an Amazon electric eel blast a 600–860 V stun pulse underwater?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Open-circuit voltage (V) &amp; freshwater shock current (A) vs cells in series</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Each electrocyte fires +0.15 V peak across paired membranes (Catania 2014 / Volta’s 1800 inspiration!).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Series electrocyte stacks from tiny weak-electric fish to 860 V Electrophorus</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Alessandro Volta literally modeled the very first human battery (1800 Voltaic Pile!) directly off electric-fish stacks!</p><p>Why doesn&#x27;t the eel electrocute itself? Fat/connective insulation wraps its nervous system AND pulses fire for just 2 ms — shocking prey without cooking its own heart.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Exact same battery-pack rule powers EVs: cells in <strong>series</strong> multiply voltage (400 V / 800 V), cells in <strong>parallel</strong> multiply current (amps)!</li><li>Freshwater resists electricity strongly (~500–1,000 Ω) so eels need high voltage; saltwater rays invert the design (low ~50 V, huge ~50 A!).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { eelVolts, eelAmps, eelPowerW } from './js/model.js';
+renderChrome({"brandMain": "V = N_s · 0.15 V", "brandSub": "Eel Voltage", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.stacks.map(s => ({ ...s, v: eelVolts(s.ns), a: eelAmps(s.ns), w: eelPowerW(s.ns) }));
+document.getElementById('thesis').innerHTML = `Wire <strong>4,000 living 0.15 V cells</strong> in series and you get exact <strong>600 V (${fmt.n(rows[3].w, 0)} W pulse!)</strong> — record <em>Electrophorus voltai</em> stacks <strong>5,733 cells for ${fmt.n(rows[5].v, 0)} V!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(rows[0].v, 0)} V</b><span>Nav fish (100)</span></div><div class="kpi warn"><b>${fmt.n(rows[3].v, 0)} V</b><span>Adult (4,000)</span></div><div class="kpi bad"><b>${fmt.n(rows[5].v, 0)} V</b><span>Max E. voltai</span></div><div class="kpi bad"><b>${fmt.n(rows[5].w, 0)} W</b><span>Peak pulse</span></div>`;
+const W = 680, H = 225, sx = scale(0, 950, 145, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 32;
+  text(g, 138, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10 });
+  svg('rect', { x: 145, y, width: sx(r.v) - 145, height: 22, rx: 3, fill: r.v < 200 ? COL.sage : r.v < 650 ? COL.ochre : COL.terra }, g);
+  text(g, sx(r.v) + 6, y + 15, `${fmt.n(r.v, 0)} V`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Fish</th><th class="n">Series Cells</th><th class="n">Volts</th><th class="n">Amps</th><th class="n">Watts</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.ns.toLocaleString()}</td><td class="n">${fmt.n(r.v, 0)} V</td><td class="n">${fmt.n(r.a, 2)} A</td><td class="n">${fmt.n(r.w, 0)} W</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

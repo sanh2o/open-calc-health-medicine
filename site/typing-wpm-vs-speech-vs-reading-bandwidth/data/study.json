@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 565,
+    "slug": "typing-wpm-vs-speech-vs-reading-bandwidth",
+    "title": "Human I/O Bandwidth: Type vs Speak vs Read",
+    "question": "Why does human output feel painfully slow next to reading — and is speech really faster than typing?",
+    "parent": "BharataBhashaAtlas",
+    "section": "AK",
+    "section_name": "Quirky human body, ergonomics, food & endurance math",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "book_words": 60000,
+  "channels": [
+    {
+      "label": "Handwriting (pen)",
+      "wpm": 22
+    },
+    {
+      "label": "Phone thumb typing",
+      "wpm": 36
+    },
+    {
+      "label": "Average laptop typing",
+      "wpm": 65
+    },
+    {
+      "label": "Fast touch-typist",
+      "wpm": 100
+    },
+    {
+      "label": "Natural speech",
+      "wpm": 150
+    },
+    {
+      "label": "Silent reading",
+      "wpm": 250
+    }
+  ]
+}

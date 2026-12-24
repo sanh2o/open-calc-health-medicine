@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Fitts’s Law: Why Screen Edges Feel Infinitely Big</title>
+<meta name="description" content="Dial pointer distance D (px) and button width W (px)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #683 · Strange biology, perception, memory &amp; human brain math</div>
+  <h1>Dial pointer distance D (px) and button width W (px)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Distance D (px) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="40" max="1200" step="20" value="400"></div>
+<div class="ctl"><label>Target width W (px) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="8" max="200" step="4" value="40"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Pointing time (ms) vs width W (px)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { fittsID, fittsMs } from './js/model.js';
+renderChrome({"brandMain": "T = a + b·log₂(D/W+1)", "brandSub": "Fitts’s Law", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd = document.getElementById('r-d'), rw = document.getElementById('r-w');
+function render() {
+  const d = +rd.value, w = +rw.value, id = fittsID(d, w), ms = fittsMs(d, w);
+  document.getElementById('l-d').textContent = `${d} px`;
+  document.getElementById('l-w').textContent = `${w} px`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${ms > 800 ? 'bad' : ms > 550 ? 'warn' : 'good'}"><b>${fmt.n(ms, 0)} ms</b><span>Click time</span></div><div class="kpi"><b>${fmt.n(id, 2)} bits</b><span>Difficulty ID</span></div><div class="kpi"><b>${fmt.n(d / w, 1)}×</b><span>D / W ratio</span></div><div class="kpi good"><b>${fmt.n(1000 / (ms / 1000 * 1000), 2)}/s</b><span>Max rate</span></div>`;
+  document.getElementById('cc-note').textContent = `Scale-invariant: doubling BOTH D and W yields the exact same ${fmt.n(ms, 0)} ms!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 180, sx = scale(8, 200, 48, W - 24), sy = scale(200, Math.max(900, fittsMs(d, 8) * 1.05), 152, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const pts = []; for (let k = 8; k <= 200; k += 8) pts.push(`${k === 8 ? 'M' : 'L'}${sx(k)},${sy(fittsMs(d, k))}`);
+  svg('path', { d: pts.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(w), cy: sy(ms), r: 6, fill: COL.terra, stroke: '#F2EFE8', 'stroke-width': 2 }, g);
+}
+[rd, rw].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

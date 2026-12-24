@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "num": 778,
+    "slug": "blue-whale-lunge-feeding-krill-calorie-roi",
+    "title": "Blue Whale Lunge Math: The 100× Krill Payoff",
+    "question": "Opening a bus-sized mouth underwater hits monstrous drag — how dense must a krill swarm be before a blue whale turns a calorie profit?",
+    "parent": "HydroAuditSeries",
+    "section": "BF",
+    "section_name": "Animal Biomechanics, Superpowers & Nature’s Extremes",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "densities": [
+    0.01,
+    0.05,
+    0.15,
+    0.5,
+    1.0,
+    1.5,
+    2.5
+  ]
+}

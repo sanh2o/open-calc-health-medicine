@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sleep-Debt Weekend Catch-Up Math</title>
+<meta name="description" content="If you sleep 6.5 hours Mon–Fri and &#x27;sleep in&#x27; 10 hours Sat–Sun, did you actually pay off your debt?">
+<meta property="og:title" content="Sleep-Debt Weekend Catch-Up Math">
+<meta property="og:description" content="If you sleep 6.5 hours Mon–Fri and &#x27;sleep in&#x27; 10 hours Sat–Sun, did you actually pay off your debt?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #566 · Quirky human body, ergonomics, food &amp; endurance math · HospitalSim · GLOBAL · US · JP · IN</div>
+  <h1>If you sleep 6.5 hours Mon–Fri and &#x27;sleep in&#x27; 10 hours Sat–Sun, did you actually pay off your debt?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Net weekly sleep balance (hours) across weekday bedtimes</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Assumes 8.0 h/night physiological target and realistic weekend recovery cap (+2 h/night max illustrative).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Weekday sleep debt vs +4 h weekend catch-up</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Five days of shaving just 90 minutes feels painless — until you tally the ledger: 7.5 missing hours is literally an ENTIRE missed night of sleep every single week!</p><p>You can&#x27;t cram 7.5 hours of missed maintenance into two Sunday mornings without blowing up circadian rhythm (&#x27;social jet lag&#x27;).</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Adding just 30–45 minutes on weeknights beats sleeping in 2 hours on Sunday every time.</li><li>Treat sleep debt like high-interest debt — never let weekly deficit exceed ~3 hours.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { weeklySleepNet, monthlyDeficit } from './js/model.js';
+renderChrome({"brandMain": "−1.5×5 vs +2×2", "brandSub": "Sleep Debt Clock", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.wk_opts.map(w => ({ w, net: weeklySleepNet(w, data.wknd_h, data.target_h), mo: monthlyDeficit(w, data.wknd_h, data.target_h) }));
+document.getElementById('thesis').innerHTML = `Sleep <strong>6.5 h Mon–Fri</strong> and heroically sleep in <strong>10 h Sat–Sun</strong>: you still finish the week <strong>${fmt.n(rows[2].net, 1)} hours behind</strong> — bleeding <strong>${fmt.n(Math.abs(rows[2].mo), 0)} hours</strong> every month!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>−8.5 h/wk</b><span>5.5 h weeknights</span></div><div class="kpi warn"><b>−3.5 h/wk</b><span>6.5 h weeknights</span></div><div class="kpi good"><b>0.0 h</b><span>Break-even: 7.2 h</span></div><div class="kpi good"><b>+4.0 h</b><span>8.0 h weeknights</span></div>`;
+const W = 680, H = 215, sx = scale(-10, 5, 130, W - 45), z = sx(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: z, x2: z, y1: 16, y2: 196, stroke: COL.ink, 'stroke-dasharray': '3,3' }, g);
+rows.forEach((r, i) => {
+  const y = 26 + i * 28, x = Math.min(z, sx(r.net)), w = Math.max(3, Math.abs(sx(r.net) - z));
+  text(g, 122, y + 13, `${r.w.toFixed(1)} h/nt`, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x, y, width: w, height: 18, rx: 3, fill: r.net < -2 ? COL.terra : r.net < 0 ? COL.ochre : COL.sage }, g);
+  text(g, Math.max(z, sx(r.net)) + 6, y + 13, `${r.net >= 0 ? '+' : ''}${fmt.n(r.net, 1)} h`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Weeknight Sleep</th><th class="n">Mon–Fri Debt</th><th class="n">Weekly Net (10h wknd)</th><th class="n">Monthly Deficit</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.w.toFixed(1)} h</td><td class="n">${fmt.n(5 * (r.w - 8), 1)} h</td><td class="n">${r.net >= 0 ? '+' : ''}${fmt.n(r.net, 1)} h</td><td class="n">${fmt.n(r.mo, 1)} h</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

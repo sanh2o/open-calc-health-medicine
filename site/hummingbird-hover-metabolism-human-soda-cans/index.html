@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Hummingbird Burn Rate: 1,250 Soda Cans Per Human Day</title>
+<meta name="description" content="Scale a hovering hummingbird’s insane metabolism straight up to a 70 kg human — how many cans of cola must you chug daily to survive?">
+<meta property="og:title" content="Hummingbird Burn Rate: 1,250 Soda Cans Per Human Day">
+<meta property="og:description" content="Scale a hovering hummingbird’s insane metabolism straight up to a 70 kg human — how many cans of cola must you chug daily to survive?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #773 · Animal Biomechanics, Superpowers &amp; Nature’s Extremes · ScienceLedger · GLOBAL · US</div>
+  <h1>Scale a hovering hummingbird’s insane metabolism straight up to a 70 kg human — how many cans of cola must you chug daily to survive?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Daily energy burned if scaled linearly to 70 kg (kcal/day, log₁₀)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative literature mass-specific rates: ruby-throated hummingbird ~2,570, shrew ~1,200, mouse ~200, human ~28 kcal/kg/day.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Mass-specific metabolism &amp; 70 kg human-equivalent soda cans/day</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Hummingbirds run so dangerously close to starvation every single night that they shut down into &#x27;torpor&#x27; — dropping body temperature from 40 °C down to ~18 °C just to survive until sunrise!</p><p>Why doesn&#x27;t a real human ever burn 180,000 kcal/day? Kleiber’s law: mass-specific heat scales as M^(−0.25), shrinking fast as animals grow huge!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Compare animal fuel rates per kg (`kcal/kg/day`) — never raw daily calories — to grasp true metabolic intensity!</li><li>One 355 mL regular soda holds ~140 kcal (~39 g sugar).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { equivKcal, sodaCans } from './js/model.js';
+renderChrome({"brandMain": "2,500 kcal / kg·day", "brandSub": "Hover Burn", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.animals.map(a => { const k = equivKcal(a.rate, 70); return { ...a, k, cans: sodaCans(k) }; });
+document.getElementById('thesis').innerHTML = `Scaled linearly to <strong>70 kg</strong>, a <strong>hummingbird</strong> burns <strong>${fmt.n(rows[5].k / 1000, 0)}k kcal/day</strong> — literally <strong>${fmt.n(rows[5].cans, 0)} cans of cola</strong> (<strong>${fmt.n(rows[5].k / rows[1].k, 0)}×</strong> a resting human!)`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>14 cans</b><span>Human eq (70 kg)</span></div><div class="kpi warn"><b>${fmt.n(rows[3].cans, 0)} cans</b><span>Mouse scale</span></div><div class="kpi bad"><b>${fmt.n(rows[4].cans, 0)} cans</b><span>Shrew scale</span></div><div class="kpi bad"><b>${fmt.n(rows[5].cans, 0)} cans</b><span>Hummingbird!</span></div>`;
+const W = 680, H = 225, sx = scale(2.5, 5.5, 115, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 32;
+  text(g, 108, y + 15, r.name, { 'text-anchor': 'end', 'font-size': 10.2 });
+  svg('rect', { x: 115, y, width: sx(Math.log10(r.k)) - 115, height: 22, rx: 3, fill: i < 2 ? COL.sage : i < 4 ? COL.ochre : COL.terra }, g);
+  text(g, sx(Math.log10(r.k)) + 6, y + 15, `${fmt.n(r.cans, 0)} cans/d`, { 'font-size': 9.6, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Animal</th><th class="n">kcal / kg·d</th><th class="n">70 kg kcal/d</th><th class="n">Soda Cans/d</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.name}</td><td class="n">${r.rate}</td><td class="n">${r.k.toLocaleString()}</td><td class="n">${fmt.n(r.cans, 0)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

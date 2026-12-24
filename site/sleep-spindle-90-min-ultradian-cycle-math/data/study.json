@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "num": 681,
+    "slug": "sleep-spindle-90-min-ultradian-cycle-math",
+    "title": "90-Minute Sleep Cycles: Why Waking Early Feels Better",
+    "question": "Why can 7.5 hours of sleep leave you bouncing out of bed while 8.0 hours makes you feel hit by a truck?",
+    "parent": "MedicineAtlas",
+    "section": "AW",
+    "section_name": "Strange biology, perception, memory & human brain math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cycles": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

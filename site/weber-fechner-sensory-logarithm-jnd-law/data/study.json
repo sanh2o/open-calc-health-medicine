@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 682,
+    "slug": "weber-fechner-sensory-logarithm-jnd-law",
+    "title": "Weber–Fechner Law: Why Senses Are Logarithmic",
+    "question": "Why does 1 extra candle light up a dark cave dramatically yet vanish completely next to a 100-candle chandelier?",
+    "parent": "MedicineAtlas",
+    "section": "AW",
+    "section_name": "Strange biology, perception, memory & human brain math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "senses": [
+    {
+      "name": "Electric shock",
+      "k": 0.013
+    },
+    {
+      "name": "Hefted weight",
+      "k": 0.02
+    },
+    {
+      "name": "Line length",
+      "k": 0.029
+    },
+    {
+      "name": "Sound loudness",
+      "k": 0.048
+    },
+    {
+      "name": "Light brightness",
+      "k": 0.079
+    },
+    {
+      "name": "Saltiness taste",
+      "k": 0.083
+    }
+  ]
+}

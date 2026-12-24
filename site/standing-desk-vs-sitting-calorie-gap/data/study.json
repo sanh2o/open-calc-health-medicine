@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "num": 568,
+    "slug": "standing-desk-vs-sitting-calorie-gap",
+    "title": "Standing Desk Calorie-Burn Reality",
+    "question": "If you switch from sitting to standing 6 hours/day, how much fat do you ACTUALLY burn in a month?",
+    "parent": "FacilityAtlas",
+    "section": "AK",
+    "section_name": "Quirky human body, ergonomics, food & endurance math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "workdays_yr": 250,
+  "options": [
+    {
+      "label": "Stand 2 h / day",
+      "kcal_day": 18
+    },
+    {
+      "label": "Stand 6 h / day",
+      "kcal_day": 54
+    },
+    {
+      "label": "Walk 15 min / day",
+      "kcal_day": 68
+    },
+    {
+      "label": "Walk 30 min / day",
+      "kcal_day": 135
+    },
+    {
+      "label": "Under-desk pedal 1 h",
+      "kcal_day": 210
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "num": 690,
+    "slug": "eye-angular-resolution-retina-4k-distance",
+    "title": "Retina Resolution: When Does 4K Look Identical to 1080p?",
+    "question": "Sitting 3 meters from a 55-inch TV, can healthy 20/20 eyes actually tell 4K apart from 1080p?",
+    "parent": "StudioVisual",
+    "section": "AW",
+    "section_name": "Strange biology, perception, memory & human brain math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "res": [
+    {
+      "name": "1080p",
+      "px_w": 1920
+    },
+    {
+      "name": "1440p",
+      "px_w": 2560
+    },
+    {
+      "name": "4K UHD",
+      "px_w": 3840
+    },
+    {
+      "name": "5K",
+      "px_w": 5120
+    },
+    {
+      "name": "8K UHD",
+      "px_w": 7680
+    }
+  ]
+}

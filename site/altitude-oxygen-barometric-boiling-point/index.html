@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Altitude Oxygen &amp; Boiling-Point Wall</title>
+<meta name="description" content="Why does tea refuse to brew hot on Mt. Everest while hikers gasp at just 33% of sea-level oxygen?">
+<meta property="og:title" content="Altitude Oxygen &amp; Boiling-Point Wall">
+<meta property="og:description" content="Why does tea refuse to brew hot on Mt. Everest while hikers gasp at just 33% of sea-level oxygen?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #570 · Quirky human body, ergonomics, food &amp; endurance math · IndiaGeoHarness · IN · US · GLOBAL</div>
+  <h1>Why does tea refuse to brew hot on Mt. Everest while hikers gasp at just 33% of sea-level oxygen?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Effective oxygen (% sea level) &amp; boiling point (°C) vs altitude</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard ISA troposphere formula P = P₀·(1 − 2.25577×10⁻⁵ h)^5.25588; water boils far below 100 °C in thin air.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Oxygen fraction &amp; boiling point at famous elevations</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>You can&#x27;t cook a hard-boiled egg in an open pot on Everest — water boils away into steam around 69 °C before egg proteins ever coagulate!</p><p>Meanwhile, every breath stays exact 20.95% oxygen by <em>fraction</em> — it&#x27;s the plummeting total air pressure that starves your lungs.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Use a pressure cooker anywhere above 2,000 m (Ladakh, Shimla, Denver, Cusco) to restore 100+ °C boiling.</li><li>Remember the scale height: every ~5,500 m cuts atmospheric pressure roughly in half!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { pressureRatio, boilTempC } from './js/model.js';
+renderChrome({"brandMain": "P(h)∝e^(−h/H)", "brandSub": "Altitude Lapse", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.sites.map(s => ({ ...s, pct: pressureRatio(s.m), bp: boilTempC(s.m) }));
+document.getElementById('thesis').innerHTML = `Climb from Mumbai to <strong>Leh (3,500 m)</strong> and oxygen drops to <strong>${fmt.pct(rows[3].pct, 0)}</strong> while water boils at <strong>${fmt.n(rows[3].bp, 1)} °C</strong>. On <strong>Everest (8,849 m)</strong>, oxygen crashes to <strong>${fmt.pct(rows[5].pct, 0)}</strong> and water boils at barely <strong>${fmt.n(rows[5].bp, 1)} °C!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>100% / 100°</b><span>Sea level</span></div><div class="kpi"><b>${fmt.pct(rows[1].pct, 0)} / ${fmt.n(rows[1].bp, 0)}°</b><span>1.6 km city</span></div><div class="kpi warn"><b>${fmt.pct(rows[3].pct, 0)} / ${fmt.n(rows[3].bp, 0)}°</b><span>Leh (3.5 km)</span></div><div class="kpi bad"><b>${fmt.pct(rows[5].pct, 0)} / ${fmt.n(rows[5].bp, 0)}°</b><span>Everest (8.85 km)</span></div>`;
+const W = 680, H = 220, sx = scale(0, 9200, 56, W - 26), sy = scale(25, 105, 184, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+const p1 = [], p2 = []; for (let h = 0; h <= 9000; h += 300) { p1.push(`${h === 0 ? 'M' : 'L'}${sx(h)},${sy(pressureRatio(h) * 100)}`); p2.push(`${h === 0 ? 'M' : 'L'}${sx(h)},${sy(boilTempC(h))}`); }
+svg('path', { d: p1.join(' '), fill: 'none', stroke: COL.terra, 'stroke-width': 2.5 }, g);
+svg('path', { d: p2.join(' '), fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+text(g, W - 30, sy(boilTempC(8849)) - 6, 'Boil °C', { 'text-anchor': 'end', fill: COL.teal, 'font-size': 9.8 });
+text(g, W - 30, sy(pressureRatio(8849) * 100) + 12, 'O₂ % sea lvl', { 'text-anchor': 'end', fill: COL.terra, 'font-size': 9.8 });
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Location</th><th class="n">Elevation (m)</th><th class="n">Effective O₂</th><th class="n">Boiling Pt</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${r.m.toLocaleString()}</td><td class="n">${fmt.pct(r.pct, 0)}</td><td class="n">${fmt.n(r.bp, 1)} °C</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

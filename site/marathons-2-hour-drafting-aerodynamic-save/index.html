@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Sub-2-Hour Marathon Drafting Math</title>
+<meta name="description" content="How many seconds did Kipchoge’s V-formation pacers shave purely by blocking air at 21.1 km/h?">
+<meta property="og:title" content="Sub-2-Hour Marathon Drafting Math">
+<meta property="og:description" content="How many seconds did Kipchoge’s V-formation pacers shave purely by blocking air at 21.1 km/h?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #561 · Quirky human body, ergonomics, food &amp; endurance math · MedicineAtlas · GLOBAL · KE</div>
+  <h1>How many seconds did Kipchoge’s V-formation pacers shave purely by blocking air at 21.1 km/h?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Marathon time saved (seconds) by drafting drag reduction</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard physics: ρ = 1.225 kg/m³, C_dA ≈ 0.40 m²; ~1% metabolic save ≈ ~40–45 s over 2:00 marathon.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Aerodynamic drag power &amp; marathon drafting savings (21.1 km/h)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Humans don&#x27;t feel air at a jog — until you run 42 kilometers at 21.1 km/h! Because drag power scales as <strong>v³</strong>, sprinters and elite marathoners fight a relentless invisible headwind the entire race.</p><p>That&#x27;s why Kipchoge&#x27;s 1:59:40 sub-2 run deployed a rotating laser-guided wedge of 7 pacers: pure cycling-peloton fluid mechanics on feet.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Tuck 1 meter behind a tall runner on windy 10K/half-marathon straights — free 2–4% energy rebate!</li><li>Headwinds hurt quadratically worse than tailwinds help; pace evenly by effort, never split time.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { dragWatts, marathonSavedSec } from './js/model.js';
+renderChrome({"brandMain": "F_d ∝ v²", "brandSub": "Marathon Drafting", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.formations.map(f => ({ ...f, w: dragWatts(data.base_v_ms) * (1 - f.cut), sav: marathonSavedSec(data.base_v_ms, f.cut, 1000) }));
+document.getElementById('thesis').innerHTML = `At <strong>21.1 km/h</strong> (sub-2 marathon pace), air drag eats <strong>${fmt.n(dragWatts(5.86), 1)} W</strong> of pure forward thrust! Using a <strong>70% pacer wedge</strong> (illustrative 1,000 W metabolic scale) claws back <strong>${fmt.n(rows[3].sav / 60, 1)} minutes</strong> across 42.2 km!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(dragWatts(5.86), 1)} W</b><span>Solo drag @ 21.1 km/h</span></div><div class="kpi warn"><b>−${fmt.n(rows[1].sav, 0)} s</b><span>1 pacer (30% cut)</span></div><div class="kpi good"><b>−${fmt.n(rows[2].sav, 0)} s</b><span>3-line (50% cut)</span></div><div class="kpi good"><b>−${fmt.n(rows[3].sav, 0)} s</b><span>V-wedge (70% cut)</span></div>`;
+const W = 680, H = 200, sx = scale(0, 280, 175, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 40;
+  text(g, 168, y + 16, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 175, y, width: Math.max(4, sx(r.sav) - 175), height: 24, rx: 3, fill: r.cut >= 0.5 ? COL.sage : r.cut > 0 ? COL.ochre : COL.terra }, g);
+  text(g, sx(r.sav) + 6, y + 16, `${fmt.n(r.sav, 0)} s saved`, { 'font-size': 10, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Formation</th><th class="n">Drag Left (W)</th><th class="n">Drag Cut</th><th class="n">Est. Save (1 kW base)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">${fmt.n(r.w, 1)} W</td><td class="n">${fmt.pct(r.cut, 0)}</td><td class="n">${fmt.n(r.sav, 0)} s</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

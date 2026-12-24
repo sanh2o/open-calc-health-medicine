@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "num": 570,
+    "slug": "altitude-oxygen-barometric-boiling-point",
+    "title": "Altitude Oxygen & Boiling-Point Wall",
+    "question": "Why does tea refuse to brew hot on Mt. Everest while hikers gasp at just 33% of sea-level oxygen?",
+    "parent": "IndiaGeoHarness",
+    "section": "AK",
+    "section_name": "Quirky human body, ergonomics, food & endurance math",
+    "places": [
+      "IN",
+      "US",
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sites": [
+    {
+      "label": "Sea level (Mumbai)",
+      "m": 0
+    },
+    {
+      "label": "Denver / Bengaluru (1.6 km)",
+      "m": 1600
+    },
+    {
+      "label": "Shimla (2.2 km)",
+      "m": 2200
+    },
+    {
+      "label": "Leh / Cusco (3.5 km)",
+      "m": 3500
+    },
+    {
+      "label": "Base Camp (5.36 km)",
+      "m": 5364
+    },
+    {
+      "label": "Everest summit (8.85 km)",
+      "m": 8849
+    }
+  ]
+}

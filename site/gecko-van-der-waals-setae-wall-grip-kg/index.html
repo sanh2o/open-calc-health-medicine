@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Gecko Wall-Grip Math: Why Spider-Man Needs Giant Feet</title>
+<meta name="description" content="A 50-gram Tokay gecko hangs effortlessly from glass by one toe — how big would gecko-tape pads need to be to hold a 70 kg human?">
+<meta property="og:title" content="Gecko Wall-Grip Math: Why Spider-Man Needs Giant Feet">
+<meta property="og:description" content="A 50-gram Tokay gecko hangs effortlessly from glass by one toe — how big would gecko-tape pads need to be to hold a 70 kg human?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #771 · Animal Biomechanics, Superpowers &amp; Nature’s Extremes · ScienceLedger · GLOBAL</div>
+  <h1>A 50-gram Tokay gecko hangs effortlessly from glass by one toe — how big would gecko-tape pads need to be to hold a 70 kg human?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Required gecko-tape area (cm²) to hold 1× body weight (at 10 N/cm² max shear)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Standard Autumn et al. (2000/2002) measured Tokay gecko shear adhesive stress ≈ 10 N/cm² (~100 kPa).</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Mass vs theoretical minimum pad area &amp; safety-margined climbing pad</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Square–cube law strikes again! Mass scales as L³ while palm area scales only as L² — tiny ants &amp; geckos hang trivially, while humans need synthetic whole-body adhesive paddles!</p><p>Wait — geckos don&#x27;t use suction or glue! Pure quantum fluctuating dipoles between keratin hairs and glass hold <strong>100 kPa</strong> even inside a vacuum!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>DARPA-inspired gecko paddles hold real humans on glass facades using ~200–300 cm² per hand paddle (3–4× safety margin!).</li><li>Peeling backward at &gt;30° releases setae cleanly with practically zero yank force.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { minPadCm2, maxHoldKg } from './js/model.js';
+renderChrome({"brandMain": "F = 10 N/cm² · A", "brandSub": "Gecko Grip", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.masses_kg.map(m => ({ m, a: minPadCm2(m), safe: minPadCm2(m) * 3 }));
+document.getElementById('thesis').innerHTML = `A <strong>50 g gecko</strong> uses just <strong>${fmt.n(rows[0].a, 3)} cm²</strong> (out of 2.2 cm²!) — a <strong>70 kg human</strong> needs <strong>${fmt.n(rows[4].a, 0)} cm² bare minimum</strong> or <strong>${fmt.n(rows[4].safe, 0)} cm²</strong> with a 3× safety margin!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>2.2 kg</b><span>Gecko pad limit</span></div><div class="kpi good"><b>${fmt.n(rows[0].a, 3)} cm²</b><span>50 g gecko min</span></div><div class="kpi warn"><b>${fmt.n(rows[4].a, 0)} cm²</b><span>70 kg min</span></div><div class="kpi bad"><b>${fmt.n(rows[4].safe, 0)} cm²</b><span>70 kg (3× safe)</span></div>`;
+const W = 680, H = 205, sx = scale(0, 400, 100, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 20 + i * 30;
+  text(g, 92, y + 15, `${r.m} kg`, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 100, y, width: Math.max(4, sx(r.safe) - 100), height: 20, rx: 3, fill: r.m < 10 ? COL.sage : r.m < 80 ? COL.ochre : COL.terra }, g);
+  text(g, sx(r.safe) + 6, y + 14, `${fmt.n(r.safe, 1)} cm² (3×)`, { 'font-size': 9.4, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th class="n">Body Mass</th><th class="n">Min cm²</th><th class="n">3× Safe cm²</th></tr></thead><tbody>` + rows.map(r => `<tr><td class="n">${r.m} kg</td><td class="n">${fmt.n(r.a, 2)}</td><td class="n">${fmt.n(r.safe, 1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

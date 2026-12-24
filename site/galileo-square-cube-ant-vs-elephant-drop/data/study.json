@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 686,
+    "slug": "galileo-square-cube-ant-vs-elephant-drop",
+    "title": "Why Ants Survive Skyscrapers: Square–Cube Drop",
+    "question": "Drop an ant, a mouse, a human, and a horse down a mine shaft — why does the ant walk away unharmed while the horse splashes?",
+    "parent": "PowerLawAtlas",
+    "section": "AW",
+    "section_name": "Strange biology, perception, memory & human brain math",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "creatures": [
+    {
+      "name": "Ant",
+      "len_m": 0.005
+    },
+    {
+      "name": "Honeybee",
+      "len_m": 0.015
+    },
+    {
+      "name": "Mouse",
+      "len_m": 0.08
+    },
+    {
+      "name": "Cat",
+      "len_m": 0.35
+    },
+    {
+      "name": "Human",
+      "len_m": 1.0
+    },
+    {
+      "name": "Horse",
+      "len_m": 1.8
+    }
+  ]
+}

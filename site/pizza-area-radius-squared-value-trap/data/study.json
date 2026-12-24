@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "num": 563,
+    "slug": "pizza-area-radius-squared-value-trap",
+    "title": "Pizza Area Math: One 18\" Beats Two 12\"",
+    "question": "Which gives more pizza — ONE giant 18-inch pie or TWO 12-inch mediums?",
+    "parent": "HilbertsKitchen",
+    "section": "AK",
+    "section_name": "Quirky human body, ergonomics, food & endurance math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sizes_in": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18
+  ]
+}

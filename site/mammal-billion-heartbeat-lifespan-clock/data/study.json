@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "num": 772,
+    "slug": "mammal-billion-heartbeat-lifespan-clock",
+    "title": "The Billion-Heartbeat Law: Why Humans Are Outliers",
+    "question": "A mouse lives 2 years at 600 bpm; an elephant lives 65 years at 28 bpm — why do BOTH spend almost the exact same ~1 billion heartbeats?",
+    "parent": "MedicineAtlas",
+    "section": "BF",
+    "section_name": "Animal Biomechanics, Superpowers & Nature’s Extremes",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "species": [
+    {
+      "name": "Mouse",
+      "bpm": 580,
+      "yr": 2.5
+    },
+    {
+      "name": "Dog",
+      "bpm": 95,
+      "yr": 12
+    },
+    {
+      "name": "Cat",
+      "bpm": 150,
+      "yr": 15
+    },
+    {
+      "name": "Horse",
+      "bpm": 38,
+      "yr": 28
+    },
+    {
+      "name": "Elephant",
+      "bpm": 30,
+      "yr": 65
+    },
+    {
+      "name": "Human (modern)",
+      "bpm": 70,
+      "yr": 78
+    }
+  ]
+}

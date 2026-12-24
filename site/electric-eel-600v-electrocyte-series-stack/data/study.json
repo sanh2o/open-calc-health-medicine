@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "num": 777,
+    "slug": "electric-eel-600v-electrocyte-series-stack",
+    "title": "Electric Eel Battery: Wiring 4,000 Cells in Series",
+    "question": "Each single living nerve cell outputs a tiny 0.15 V — how does an Amazon electric eel blast a 600–860 V stun pulse underwater?",
+    "parent": "ScienceLedger",
+    "section": "BF",
+    "section_name": "Animal Biomechanics, Superpowers & Nature’s Extremes",
+    "places": [
+      "GLOBAL"
+    ],
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "stacks": [
+    {
+      "name": "Weak-nav knife fish",
+      "ns": 100
+    },
+    {
+      "name": "Juvenile eel",
+      "ns": 1000
+    },
+    {
+      "name": "Medium eel",
+      "ns": 2500
+    },
+    {
+      "name": "Adult eel (600 V)",
+      "ns": 4000
+    },
+    {
+      "name": "Large eel (750 V)",
+      "ns": 5000
+    },
+    {
+      "name": "Max E. voltai (860 V)",
+      "ns": 5733
+    }
+  ]
+}

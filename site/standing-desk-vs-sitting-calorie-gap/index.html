@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Standing Desk Calorie-Burn Reality</title>
+<meta name="description" content="If you switch from sitting to standing 6 hours/day, how much fat do you ACTUALLY burn in a month?">
+<meta property="og:title" content="Standing Desk Calorie-Burn Reality">
+<meta property="og:description" content="If you switch from sitting to standing 6 hours/day, how much fat do you ACTUALLY burn in a month?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #568 · Quirky human body, ergonomics, food &amp; endurance math · FacilityAtlas · GLOBAL · US · EU</div>
+  <h1>If you switch from sitting to standing 6 hours/day, how much fat do you ACTUALLY burn in a month?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Extra kcal burned per workday vs sitting all day</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Saeidifard et al. (2018) meta-analysis mean +0.15 kcal/min; walking benchmark +4.5 kcal/min net above sitting.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Daily, monthly &amp; annual kcal gap vs sitting</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Standing desks are great for posture variety and breaking stiffness — just don&#x27;t buy one expecting gym-level calorie burn! Six hours standing burns roughly 54 extra kcal: literally ONE small cookie!</p><p>Meanwhile, one casual 20-minute brisk lunch walk out-burns SIX FULL HOURS of standing straight!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Alternate sit/stand every 30–45 minutes for back comfort — and walk 20 minutes daily for real metabolic burn.</li><li>7,700 kcal ≈ 1 kg body fat (classic rough energy-density rule).</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { annualKgEquiv } from './js/model.js';
+renderChrome({"brandMain": "+0.15 kcal/min", "brandSub": "Desk Calorie Myth", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.options.map(o => ({ ...o, kg: annualKgEquiv(o.kcal_day, data.workdays_yr) }));
+document.getElementById('thesis').innerHTML = `Standing <strong>6 hours every workday</strong> adds just <strong>54 kcal/day</strong> (<strong>${fmt.n(rows[1].kg, 2)} kg/yr</strong> max!). A single <strong>15-minute brisk walk (68 kcal)</strong> out-burns six entire hours on your feet!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>+18 kcal</b><span>Stand 2 h/day</span></div><div class="kpi warn"><b>+54 kcal</b><span>Stand 6 h/day</span></div><div class="kpi good"><b>+68 kcal</b><span>Walk 15 min/day</span></div><div class="kpi good"><b>+135 kcal</b><span>Walk 30 min/day</span></div>`;
+const W = 680, H = 215, sx = scale(0, 230, 185, W - 45);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+rows.forEach((r, i) => {
+  const y = 26 + i * 35;
+  text(g, 178, y + 14, r.label, { 'text-anchor': 'end', 'font-size': 10.5 });
+  svg('rect', { x: 185, y, width: sx(r.kcal_day) - 185, height: 22, rx: 3, fill: r.kcal_day >= 100 ? COL.sage : r.kcal_day >= 60 ? COL.teal : COL.ochre }, g);
+  text(g, sx(r.kcal_day) + 6, y + 15, `+${r.kcal_day} kcal/d (${fmt.n(r.kg, 1)} kg/yr)`, { 'font-size': 9.8, fill: COL.ink });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Habit</th><th class="n">kcal / day</th><th class="n">kcal / year (250 d)</th><th class="n">Fat Equiv (kg)</th></tr></thead><tbody>` + rows.map(r => `<tr><td>${r.label}</td><td class="n">+${r.kcal_day}</td><td class="n">${(r.kcal_day * 250).toLocaleString()}</td><td class="n">${fmt.n(r.kg, 2)} kg</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

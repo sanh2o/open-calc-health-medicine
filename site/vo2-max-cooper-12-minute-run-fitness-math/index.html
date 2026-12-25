@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Cooper 12-Minute Run: Estimating VO₂max Without a Lab</title>
+<meta name="description" content="How accurately can a simple stopwatch and flat track estimate your maximum oxygen uptake — one of the strongest longevity markers in medicine?">
+<meta property="og:title" content="Cooper 12-Minute Run: Estimating VO₂max Without a Lab">
+<meta property="og:description" content="How accurately can a simple stopwatch and flat track estimate your maximum oxygen uptake — one of the strongest longevity markers in medicine?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #843 · Physiology, Pharmacology, Senses, Nutrition &amp; Clinical Math · MedicineAtlas · GLOBAL · US · EU</div>
+  <h1>How accurately can a simple stopwatch and flat track estimate your maximum oxygen uptake — one of the strongest longevity markers in medicine?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Estimated VO₂max (mL/kg/min) across 12-minute run distances (1,200 → 3,400 m)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">1 MET = 3.5 mL/kg/min resting oxygen uptake; every +1 MET tracks ~12–15% lower all-cause mortality in cohort studies.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Distance, pace, VO₂max, and MET capacity across 6 fitness tiers</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Why 12 minutes? Cooper found in 1968 US Air Force trials that 12 min maximizes aerobic correlation (r ≈ 0.90) with lab metabolic carts — long enough to minimize sprint anaerobics, short enough to pace honestly!</p><p>Each +100 m of 12-min track distance adds +2.24 mL/kg/min of aerobic engine.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Every <strong>+100 m</strong> on a 12-minute test adds <strong>+2.24 mL/kg/min</strong> of estimated VO₂max.</li><li>Use repeat tests on the same track/weather to measure trend cleanly.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { cooperVo2Max, metsFromVo2, paceMinPerKm } from './js/model.js';
+renderChrome({"brandMain": "VO₂ = (d − 504.9) / 44.73", "brandSub": "Cooper VO₂max", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const v21 = cooperVo2Max(2100), v30 = cooperVo2Max(3000);
+document.getElementById('thesis').innerHTML = `Every extra <strong>447 meters</strong> in 12 minutes lifts estimated VO₂max by <strong>+10 mL/kg/min (~2.9 METs)</strong>! Running 3,000 m hits <strong>${fmt.n(v30, 1)} mL/kg/min</strong> (${fmt.n(metsFromVo2(v30), 1)} METs)!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>${fmt.n(v21, 1)}</b><span>VO₂max @ 2,100 m</span></div><div class="kpi good"><b>${fmt.n(v30, 1)}</b><span>VO₂max @ 3,000 m</span></div><div class="kpi warn"><b>${fmt.n(metsFromVo2(v30), 1)}</b><span>METs @ 3,000 m</span></div><div class="kpi"><b>44.73 m</b><span>Per +1 mL/kg/min</span></div>`;
+const W = 680, H = 220, sy = scale(0, 72, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.runs.forEach((r, i) => {
+  const v = cooperVo2Max(r.distM), x = 58 + i * 100;
+  svg('rect', { x, y: sy(v), width: 48, height: Math.max(2, 180 - sy(v)), rx: 3, fill: v > 45 ? COL.teal : COL.ochre }, g);
+  text(g, x + 24, 198, `${r.distM}m`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(v) - 5, v.toFixed(1), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Tier</th><th class="n">Dist (m)</th><th class="n">Pace /km</th><th class="n">VO₂max</th><th class="n">METs</th></tr></thead><tbody>` + data.runs.map(r => {
+  const v = cooperVo2Max(r.distM);
+  return `<tr><td>${r.name}</td><td class="n">${r.distM}</td><td class="n">${fmt.n(paceMinPerKm(r.distM), 2)} min</td><td class="n">${fmt.n(v, 1)}</td><td class="n">${fmt.n(metsFromVo2(v), 1)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

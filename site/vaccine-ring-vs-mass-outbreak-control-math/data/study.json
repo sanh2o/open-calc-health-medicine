@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "num": 850,
+    "slug": "vaccine-ring-vs-mass-outbreak-control-math",
+    "title": "Ring vs. Mass Vaccination: Stopping Outbreaks Cheaply",
+    "question": "If you only have 5% of the doses needed for mass immunity, how can smart contact-ring vaccination STILL wipe out smallpox or Ebola?",
+    "parent": "MedicineAtlas",
+    "section": "BM",
+    "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "NG"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "diseases": [
+    {
+      "name": "Ebola (visible, slow)",
+      "r0": 1.8,
+      "eff": 0.97,
+      "ringCover": 0.8
+    },
+    {
+      "name": "COVID-19 orig.",
+      "r0": 2.5,
+      "eff": 0.85,
+      "ringCover": 0.5
+    },
+    {
+      "name": "Polio (asympt.)",
+      "r0": 5.0,
+      "eff": 0.95,
+      "ringCover": 0.25
+    },
+    {
+      "name": "Smallpox (classic)",
+      "r0": 5.5,
+      "eff": 0.95,
+      "ringCover": 0.85
+    },
+    {
+      "name": "Mumps",
+      "r0": 7.0,
+      "eff": 0.88,
+      "ringCover": 0.4
+    },
+    {
+      "name": "Measles (airborne)",
+      "r0": 15.0,
+      "eff": 0.97,
+      "ringCover": 0.2
+    }
+  ]
+}

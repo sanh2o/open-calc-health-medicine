@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 843,
+    "slug": "vo2-max-cooper-12-minute-run-fitness-math",
+    "title": "Cooper 12-Minute Run: Estimating VO₂max Without a Lab",
+    "question": "How accurately can a simple stopwatch and flat track estimate your maximum oxygen uptake — one of the strongest longevity markers in medicine?",
+    "parent": "MedicineAtlas",
+    "section": "BM",
+    "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "runs": [
+    {
+      "name": "Brisk walk (1,200 m)",
+      "distM": 1200
+    },
+    {
+      "name": "Light jog (1,600 m)",
+      "distM": 1600
+    },
+    {
+      "name": "Average adult (2,100 m)",
+      "distM": 2100
+    },
+    {
+      "name": "Fit runner (2,600 m)",
+      "distM": 2600
+    },
+    {
+      "name": "Competitive (3,000 m)",
+      "distM": 3000
+    },
+    {
+      "name": "Elite club (3,400 m)",
+      "distM": 3400
+    }
+  ]
+}

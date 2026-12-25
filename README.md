@@ -1,12 +1,12 @@
-# Health & Medicine Studies (50)
+# Health & Medicine Studies (60)
 
-50 interactive open-data calculation studies covering blood banks, hospital queues, cataract workflows, drug pricing, diagnostics, noise dose, and textbook epidemiology.
+60 interactive open-data calculation studies covering blood banks, hospital queues, cataract workflows, drug pricing, diagnostics, noise dose, and textbook epidemiology.
 
 - **Live Scrollable Hub:** https://sanh2o.github.io/open-calc-health-medicine/
 - **Portfolio Index:** https://sanh2o.github.io/
 - **Machine-readable Catalog:** `site/data/catalog.json`
 
-## Studies (50)
+## Studies (60)
 
 | # | Study | Question | Calculator |
 |---:|---|---|---|
@@ -60,7 +60,13 @@
 | #778 | [Blue Whale Lunge Math: The 100× Krill Payoff](https://sanh2o.github.io/open-calc-health-medicine/blue-whale-lunge-feeding-krill-calorie-roi/) | Opening a bus-sized mouth underwater hits monstrous drag — how dense must a krill swarm be before a blue whale turns a calorie profit? | [blue-whale-lunge-feeding-krill-calorie-roi](https://sanh2o.github.io/open-calc-health-medicine/blue-whale-lunge-feeding-krill-calorie-roi/calculator.html) |
 | #779 | [Peregrine Falcon Dive: How Tucking Hits 380 km/h](https://sanh2o.github.io/open-calc-health-medicine/peregrine-falcon-stoop-dive-terminal-mach/) | A crow glides calmly near 60 km/h — how does a tiny 0.85 kg peregrine falcon smash 320–390 km/h in a vertical stoop? | [peregrine-falcon-stoop-dive-terminal-mach](https://sanh2o.github.io/open-calc-health-medicine/peregrine-falcon-stoop-dive-terminal-mach/calculator.html) |
 | #780 | [Bombardier Beetle: Flashing Water to 100 °C in Milliseconds](https://sanh2o.github.io/open-calc-health-medicine/bombardier-beetle-100c-quinone-pulse-jet/) | How does a tiny bug synthesize boiling 100 °C toxic steam right inside its abdomen without cooking itself alive? | [bombardier-beetle-100c-quinone-pulse-jet](https://sanh2o.github.io/open-calc-health-medicine/bombardier-beetle-100c-quinone-pulse-jet/calculator.html) |
-
-## License & Limits
-
-MIT License. All calculators use static client-side JavaScript and open benchmark parameters; each study includes a *What This Calculation Cannot Say* section in its `results/RESULTS.md`.
+| #841 | [Steady-State Dosing: The 5 Half-Lives Rule](https://sanh2o.github.io/open-calc-health-medicine/pharmacokinetic-steady-state-5-half-lives/) | Why does a doctor tell you a new daily pill takes 'about a week' to fully kick in — and the exact same time to clear out? | [pharmacokinetic-steady-state-5-half-lives](https://sanh2o.github.io/open-calc-health-medicine/pharmacokinetic-steady-state-5-half-lives/calculator.html) |
+| #842 | [Snellen Eye Chart: Why 20/20 Means 5 Arcminutes](https://sanh2o.github.io/open-calc-health-medicine/snellen-20-20-vision-arcminute-letter-math/) | How tall is the giant 'E' at the top of a doctor's eye chart — and what does '20/40' literally mean geometrically? | [snellen-20-20-vision-arcminute-letter-math](https://sanh2o.github.io/open-calc-health-medicine/snellen-20-20-vision-arcminute-letter-math/calculator.html) |
+| #843 | [Cooper 12-Minute Run: Estimating VO₂max Without a Lab](https://sanh2o.github.io/open-calc-health-medicine/vo2-max-cooper-12-minute-run-fitness-math/) | How accurately can a simple stopwatch and flat track estimate your maximum oxygen uptake — one of the strongest longevity markers in medicine? | [vo2-max-cooper-12-minute-run-fitness-math](https://sanh2o.github.io/open-calc-health-medicine/vo2-max-cooper-12-minute-run-fitness-math/calculator.html) |
+| #844 | [Decompression Sickness: Henry’s Law Under Water](https://sanh2o.github.io/open-calc-health-medicine/decompression-henry-law-nitrogen-stop-math/) | If you breathe compressed air 30 meters deep, how much MORE nitrogen quietly dissolves straight into your blood? | [decompression-henry-law-nitrogen-stop-math](https://sanh2o.github.io/open-calc-health-medicine/decompression-henry-law-nitrogen-stop-math/calculator.html) |
+| #845 | [Basal Metabolism vs. Running: Why You Can’t Outrun a Fork](https://sanh2o.github.io/open-calc-health-medicine/harris-benedict-bmr-vs-exercise-calorie-gap/) | If you burn 2,400 kcal a day, how much comes from keeping you alive on the couch vs. running 5 kilometers? | [harris-benedict-bmr-vs-exercise-calorie-gap](https://sanh2o.github.io/open-calc-health-medicine/harris-benedict-bmr-vs-exercise-calorie-gap/calculator.html) |
+| #846 | [‘50% Risk Reduction’! The NNT vs. Relative-Risk Trap](https://sanh2o.github.io/open-calc-health-medicine/nnt-number-needed-to-treat-arr-vs-rrr-trap/) | If a headline screams 'drug slashes heart-attack risk by 50%!', how many patients must actually take it just to save ONE person? | [nnt-number-needed-to-treat-arr-vs-rrr-trap](https://sanh2o.github.io/open-calc-health-medicine/nnt-number-needed-to-treat-arr-vs-rrr-trap/calculator.html) |
+| #847 | [Lung Dead Space: Why Fast Shallow Breathing Suffocates](https://sanh2o.github.io/open-calc-health-medicine/spirometry-lung-dead-space-shallow-breath/) | If you breathe the exact same 6 liters of air per minute — fast shallow pants vs. slow deep breaths — why does one deliver 3× LESS oxygen? | [spirometry-lung-dead-space-shallow-breath](https://sanh2o.github.io/open-calc-health-medicine/spirometry-lung-dead-space-shallow-breath/calculator.html) |
+| #848 | [Body Surface Area Scaling: Why Kids Aren’t Mini-Adults](https://sanh2o.github.io/open-calc-health-medicine/body-surface-area-mosteller-pediatric-dose/) | If a 10-year-old weighs half as much as an adult, why does surface-area dosing give 65% of an adult dose instead of 50%? | [body-surface-area-mosteller-pediatric-dose](https://sanh2o.github.io/open-calc-health-medicine/body-surface-area-mosteller-pediatric-dose/calculator.html) |
+| #849 | [The Shadow Rule: Why Low Sun Kills UV & Vitamin D](https://sanh2o.github.io/open-calc-health-medicine/sun-uv-index-solar-zenith-vitamin-d-clock/) | Why does standing outside at 10 AM in winter give almost zero UVB for vitamin D — even on a blindingly bright cloudless day? | [sun-uv-index-solar-zenith-vitamin-d-clock](https://sanh2o.github.io/open-calc-health-medicine/sun-uv-index-solar-zenith-vitamin-d-clock/calculator.html) |
+| #850 | [Ring vs. Mass Vaccination: Stopping Outbreaks Cheaply](https://sanh2o.github.io/open-calc-health-medicine/vaccine-ring-vs-mass-outbreak-control-math/) | If you only have 5% of the doses needed for mass immunity, how can smart contact-ring vaccination STILL wipe out smallpox or Ebola? | [vaccine-ring-vs-mass-outbreak-control-math](https://sanh2o.github.io/open-calc-health-medicine/vaccine-ring-vs-mass-outbreak-control-math/calculator.html) |

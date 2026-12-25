@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 841,
+    "slug": "pharmacokinetic-steady-state-5-half-lives",
+    "title": "Steady-State Dosing: The 5 Half-Lives Rule",
+    "question": "Why does a doctor tell you a new daily pill takes 'about a week' to fully kick in — and the exact same time to clear out?",
+    "parent": "MedicineAtlas",
+    "section": "BM",
+    "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "drugs": [
+    {
+      "name": "Ibuprofen (fast)",
+      "hlHr": 2,
+      "intervalHr": 6
+    },
+    {
+      "name": "Caffeine (awake)",
+      "hlHr": 5,
+      "intervalHr": 24
+    },
+    {
+      "name": "Amoxicillin (abx)",
+      "hlHr": 1.2,
+      "intervalHr": 8
+    },
+    {
+      "name": "Sertraline (daily)",
+      "hlHr": 26,
+      "intervalHr": 24
+    },
+    {
+      "name": "Amlodipine (BP)",
+      "hlHr": 40,
+      "intervalHr": 24
+    },
+    {
+      "name": "Fluoxetine (long)",
+      "hlHr": 96,
+      "intervalHr": 24
+    }
+  ]
+}

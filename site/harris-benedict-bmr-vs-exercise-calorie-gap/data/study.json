@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 845,
+    "slug": "harris-benedict-bmr-vs-exercise-calorie-gap",
+    "title": "Basal Metabolism vs. Running: Why You Can’t Outrun a Fork",
+    "question": "If you burn 2,400 kcal a day, how much comes from keeping you alive on the couch vs. running 5 kilometers?",
+    "parent": "MedicineAtlas",
+    "section": "BM",
+    "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "activities": [
+    {
+      "name": "Resting BMR (couch)",
+      "kcal": 1700
+    },
+    {
+      "name": "30-min brisk walk",
+      "kcal": 150
+    },
+    {
+      "name": "5 km jog (75 kg)",
+      "kcal": 375
+    },
+    {
+      "name": "1 hr cycling (mod)",
+      "kcal": 480
+    },
+    {
+      "name": "1 large muffin",
+      "kcal": 450
+    },
+    {
+      "name": "1 soda + fries combo",
+      "kcal": 620
+    }
+  ]
+}

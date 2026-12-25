@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Steady-State Dosing: The 5 Half-Lives Rule</title>
+<meta name="description" content="Dial drug elimination half-life and dosing interval">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #841 · Physiology, Pharmacology, Senses, Nutrition &amp; Clinical Math</div>
+  <h1>Dial drug elimination half-life and dosing interval</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Drug half-life t₁/₂ (hr) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="1" max="120" step="1" value="24"></div>
+<div class="ctl"><label>Dosing interval τ (hr) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="4" max="48" step="2" value="24"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Accumulation curve over 7 days toward steady-state plateau</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { steadyStateFrac, washoutFracLeft, accumulationFactor } from './js/model.js';
+renderChrome({"brandMain": "f = 1 − 2^(−n)", "brandSub": "5 Half-Lives Rule", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rh = document.getElementById('r-h'), rt = document.getElementById('r-t');
+function render() {
+  const hl = +rh.value, tau = +rt.value;
+  const rAcc = accumulationFactor(hl, tau), days5 = (5 * hl) / 24;
+  document.getElementById('l-h').textContent = `${hl} hr`;
+  document.getElementById('l-t').textContent = `q${tau}h`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(days5, 1)} d</b><span>Time to 96.9% SS</span></div><div class="kpi warn"><b>${fmt.n(rAcc, 2)}×</b><span>Accumulation ratio</span></div><div class="kpi"><b>${fmt.pct(steadyStateFrac(24 / hl), 0)}</b><span>SS after 24 hr</span></div><div class="kpi"><b>${fmt.pct(washoutFracLeft(48 / hl), 1)}</b><span>Left 48 h post-stop</span></div>`;
+  document.getElementById('cc-note').textContent = rAcc > 2.5 ? `Because t₁/₂ (${hl} h) >> interval (${tau} h), drug stacks up to ${rAcc.toFixed(1)}× the first dose peak!` : `Fast clearance — modest accumulation between doses.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0, 168, 48, W - 24), sy = scale(0, 1.08, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  let d = '';
+  for (let hr = 0; hr <= 168; hr += 3) d += `${hr === 0 ? 'M' : 'L'}${sx(hr)},${sy(steadyStateFrac(hr / hl))}`;
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('line', { x1: 48, y1: sy(0.969), x2: W - 24, y2: sy(0.969), stroke: COL.sage, 'stroke-dasharray': '4 3' }, g);
+  text(g, W / 2, 165, 'Hours elapsed (0 → 168 hr = 7 days)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rh, rt].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

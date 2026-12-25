@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Cooper 12-Minute Run: Estimating VO₂max Without a Lab</title>
+<meta name="description" content="Dial your 12-minute distance (meters) on a flat track">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #843 · Physiology, Pharmacology, Senses, Nutrition &amp; Clinical Math</div>
+  <h1>Dial your 12-minute distance (meters) on a flat track</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>12-min distance (m) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="1000" max="3800" step="50" value="2400"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Linear Cooper VO₂max calibration line across 1,000 → 3,800 m</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { cooperVo2Max, metsFromVo2, paceMinPerKm } from './js/model.js';
+renderChrome({"brandMain": "VO₂ = (d − 504.9) / 44.73", "brandSub": "Cooper VO₂max", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd = document.getElementById('r-d');
+function render() {
+  const d = +rd.value, v = cooperVo2Max(d), mets = metsFromVo2(v), pace = paceMinPerKm(d);
+  document.getElementById('l-d').textContent = `${d.toLocaleString()} m`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${fmt.n(v, 1)}</b><span>VO₂max mL/kg/min</span></div><div class="kpi"><b>${fmt.n(mets, 1)} METs</b><span>Max capacity</span></div><div class="kpi warn"><b>${fmt.n(pace, 2)}</b><span>min / km pace</span></div><div class="kpi"><b>${(d / 400).toFixed(1)}</b><span>400 m laps</span></div>`;
+  document.getElementById('cc-note').textContent = `That corresponds to ${(d / 1609.34).toFixed(2)} miles in 12 minutes (${fmt.n(d / 200, 1)} km/h average speed).`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(1000, 3800, 48, W - 24), sy = scale(0, 80, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('path', { d: `M${sx(1000)},${sy(cooperVo2Max(1000))} L${sx(3800)},${sy(cooperVo2Max(3800))}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(d), cy: sy(v), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, '12-minute distance (1,000 → 3,800 m)', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rd].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

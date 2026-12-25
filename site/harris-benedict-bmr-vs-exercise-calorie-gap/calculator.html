@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Basal Metabolism vs. Running: Why You Can’t Outrun a Fork</title>
+<meta name="description" content="Dial body weight, height, age, and daily running distance">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #845 · Physiology, Pharmacology, Senses, Nutrition &amp; Clinical Math</div>
+  <h1>Dial body weight, height, age, and daily running distance</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Weight (kg) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="45" max="130" step="1" value="75"></div>
+<div class="ctl"><label>Height (cm) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="145" max="205" step="1" value="175"></div>
+<div class="ctl"><label>Age (years) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="18" max="80" step="1" value="35"></div>
+<div class="ctl"><label>Daily run (km) <span class="v" id="l-k"></span></label><input id="r-k" type="range" min="0" max="15" step="0.5" value="5"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Daily burn breakdown: resting BMR (teal) vs. daily run (ochre)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { mifflinBMR, runKcal, tdee } from './js/model.js';
+renderChrome({"brandMain": "TDEE = BMR + Activity", "brandSub": "BMR vs. Exercise", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rw = document.getElementById('r-w'), rh = document.getElementById('r-h'), ra = document.getElementById('r-a'), rk = document.getElementById('r-k');
+function render() {
+  const w = +rw.value, h = +rh.value, a = +ra.value, k = +rk.value;
+  const bmr = mifflinBMR(w, h, a, true), ex = runKcal(w, k), tot = bmr * 1.2 + ex;
+  document.getElementById('l-w').textContent = `${w} kg`;
+  document.getElementById('l-h').textContent = `${h} cm`;
+  document.getElementById('l-a').textContent = `${a} yr`;
+  document.getElementById('l-k').textContent = `${k} km`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${Math.round(bmr)}</b><span>Resting BMR</span></div><div class="kpi warn"><b>${Math.round(ex)}</b><span>Run burn</span></div><div class="kpi"><b>${Math.round(tot)}</b><span>Est. total kcal</span></div><div class="kpi"><b>${fmt.pct(ex / tot, 0)}</b><span>Run share</span></div>`;
+  document.getElementById('cc-note').textContent = `A 1 kcal/kg/km run adds ${(ex / 100).toFixed(1)} slices of bread worth of burn — exercise excels for fitness, heart health, and mood!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 160, sx = scale(0, Math.max(2500, tot * 1.1), 110, W - 28);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('rect', { x: 110, y: 36, width: Math.max(2, sx(bmr) - 110), height: 36, rx: 4, fill: COL.teal }, g);
+  svg('rect', { x: sx(bmr), y: 36, width: Math.max(2, sx(bmr * 1.2) - sx(bmr)), height: 36, fill: COL.line2 }, g);
+  svg('rect', { x: sx(bmr * 1.2), y: 36, width: Math.max(2, sx(tot) - sx(bmr * 1.2)), height: 36, rx: 4, fill: COL.ochre }, g);
+  text(g, 102, 59, 'Total/day', { 'text-anchor': 'end', 'font-size': 11 });
+  text(g, W / 2, 118, 'Teal = BMR · Gray = light daily movement (0.2×) · Ochre = Run', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rw, rh, ra, rk].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

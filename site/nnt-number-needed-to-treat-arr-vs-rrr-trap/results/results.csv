@@ -1,0 +1,7 @@
+name,cer,rrr
+"High-risk 20% → 10%",0.2,0.5
+"Moderate 10% → 5%",0.1,0.5
+"Standard 4% → 2%",0.04,0.5
+"Low-risk 2% → 1%",0.02,0.5
+"Primary prev 1% → 0.5%",0.01,0.5
+"Rare event 0.2% → 0.1%",0.002,0.5

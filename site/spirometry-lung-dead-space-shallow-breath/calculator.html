@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Lung Dead Space: Why Fast Shallow Breathing Suffocates</title>
+<meta name="description" content="Dial breathing rate, tidal volume, and anatomical dead space (e.g. snorkel!)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #847 · Physiology, Pharmacology, Senses, Nutrition &amp; Clinical Math</div>
+  <h1>Dial breathing rate, tidal volume, and anatomical dead space (e.g. snorkel!)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Breaths / min (f) <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="6" max="40" step="1" value="12"></div>
+<div class="ctl"><label>Tidal volume (mL) <span class="v" id="l-v"></span></label><input id="r-v" type="range" min="150" max="1200" step="25" value="500"></div>
+<div class="ctl"><label>Dead space (mL) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="100" max="450" step="10" value="150"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Fresh alveolar air vs. wasted dead-space air per minute</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { alveolarVentilation } from './js/model.js';
+renderChrome({"brandMain": "V_A = (V_T − V_D) · f", "brandSub": "Dead-Space Trap", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rf = document.getElementById('r-f'), rv = document.getElementById('r-v'), rd = document.getElementById('r-d');
+function render() {
+  const f = +rf.value, vt = +rv.value, vd = +rd.value;
+  const v = alveolarVentilation(f, vt, vd);
+  document.getElementById('l-f').textContent = `${f}/min`;
+  document.getElementById('l-v').textContent = `${vt} mL`;
+  document.getElementById('l-d').textContent = `${vd} mL`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${v.alvVentL < 3 ? 'bad' : 'good'}"><b>${fmt.n(v.alvVentL, 2)} L/m</b><span>Fresh alveolar</span></div><div class="kpi"><b>${fmt.n(v.minuteVentL, 2)} L/m</b><span>Total moved</span></div><div class="kpi warn"><b>${fmt.pct(v.effFrac, 0)}</b><span>Efficiency</span></div><div class="kpi"><b>${Math.round(v.effPerBreath)} mL</b><span>Fresh / breath</span></div>`;
+  document.getElementById('cc-note').textContent = `A snorkel adds ~150–250 mL extra dead space — that's why long garden-hose snorkels suffocate you immediately!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 140, sx = scale(0, Math.max(10, v.minuteVentL * 1.15), 90, W - 24);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('rect', { x: 90, y: 40, width: Math.max(2, sx(v.alvVentL) - 90), height: 40, fill: COL.teal }, g);
+  svg('rect', { x: sx(v.alvVentL), y: 40, width: Math.max(2, sx(v.minuteVentL) - sx(v.alvVentL)), height: 40, fill: COL.terra }, g);
+  text(g, 82, 65, 'L/min', { 'text-anchor': 'end', 'font-size': 11 });
+  text(g, W / 2, 114, 'Teal = fresh alveolar exchange · Terracotta = dead-space re-breathed air', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rf, rv, rd].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

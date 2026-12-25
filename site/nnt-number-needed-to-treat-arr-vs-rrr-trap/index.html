@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>‘50% Risk Reduction’! The NNT vs. Relative-Risk Trap</title>
+<meta name="description" content="If a headline screams &#x27;drug slashes heart-attack risk by 50%!&#x27;, how many patients must actually take it just to save ONE person?">
+<meta property="og:title" content="‘50% Risk Reduction’! The NNT vs. Relative-Risk Trap">
+<meta property="og:description" content="If a headline screams &#x27;drug slashes heart-attack risk by 50%!&#x27;, how many patients must actually take it just to save ONE person?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #846 · Physiology, Pharmacology, Senses, Nutrition &amp; Clinical Math · MedicineAtlas · GLOBAL · US · EU</div>
+  <h1>If a headline screams &#x27;drug slashes heart-attack risk by 50%!&#x27;, how many patients must actually take it just to save ONE person?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Number Needed to Treat (NNT) for the EXACT SAME &#x27;50% relative risk reduction&#x27; headline!</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Log-scale intuition: a 100× rarer baseline event makes NNT balloon by 100×!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Same &#x27;50% risk reduction&#x27; headline across 6 baseline risks</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Marketing press releases almost always quote <strong>RRR</strong> ('cuts risk by 36%!') because it stays big even for rare events — while side effects are quoted in <strong>absolute %</strong>!</p><p>Always demand the matched pair: <strong>NNT</strong> (benefits) next to <strong>NNH</strong> (Number Needed to Harm) over the exact same timeframe.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Always translate headline RRR into <strong>NNT = 1 / (Baseline × RRR)</strong>!</li><li>Compare benefits (NNT) directly against side effects (NNH) over the same number of years.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { trialMetrics } from './js/model.js';
+renderChrome({"brandMain": "NNT = 1 / (CER − EER)", "brandSub": "NNT vs. RRR Trap", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const t1 = trialMetrics(0.20, 0.50), t2 = trialMetrics(0.02, 0.50);
+document.getElementById('thesis').innerHTML = `Every row below can legally brag <strong>'50% risk reduction!'</strong> — yet treating a 20% baseline yields <strong>NNT = ${Math.round(t1.nnt)}</strong>, while a 2% baseline balloons to <strong>NNT = ${Math.round(t2.nnt)}!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>10</b><span>NNT (20% → 10%)</span></div><div class="kpi warn"><b>50</b><span>NNT (4% → 2%)</span></div><div class="kpi bad"><b>100</b><span>NNT (2% → 1%)</span></div><div class="kpi bad"><b>1,000</b><span>NNT (0.2% → 0.1%)</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1050, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.trials.forEach((tr, i) => {
+  const m = trialMetrics(tr.cer, tr.rrr), x = 58 + i * 100;
+  svg('rect', { x, y: sy(m.nnt), width: 48, height: Math.max(2, 180 - sy(m.nnt)), rx: 3, fill: m.nnt > 80 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, `${(tr.cer * 100).toFixed(1)}% base`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(m.nnt) - 5, `${Math.round(m.nnt)}`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Headline (all 50% RRR!)</th><th class="n">Control %</th><th class="n">Drug %</th><th class="n">ARR %</th><th class="n">NNT</th></tr></thead><tbody>` + data.trials.map(tr => {
+  const m = trialMetrics(tr.cer, tr.rrr);
+  return `<tr><td>${tr.name}</td><td class="n">${(m.cer * 100).toFixed(1)}%</td><td class="n">${(m.eer * 100).toFixed(2)}%</td><td class="n">${(m.arr * 100).toFixed(2)}%</td><td class="n">${Math.round(m.nnt)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

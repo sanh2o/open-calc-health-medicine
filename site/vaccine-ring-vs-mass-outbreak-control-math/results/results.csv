@@ -1,0 +1,7 @@
+name,r0,eff,ringCover
+"Ebola (visible, slow)",1.8,0.97,0.8
+"COVID-19 orig.",2.5,0.85,0.5
+"Polio (asympt.)",5,0.95,0.25
+"Smallpox (classic)",5.5,0.95,0.85
+"Mumps",7,0.88,0.4
+"Measles (airborne)",15,0.97,0.2

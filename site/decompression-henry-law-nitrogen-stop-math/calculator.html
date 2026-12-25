@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Decompression Sickness: Henry’s Law Under Water</title>
+<meta name="description" content="Dial dive depth (m), bottom time (min), and breathing mix (% N₂)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #844 · Physiology, Pharmacology, Senses, Nutrition &amp; Clinical Math</div>
+  <h1>Dial dive depth (m), bottom time (min), and breathing mix (% N₂)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Dive depth (m) <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0" max="50" step="1" value="25"></div>
+<div class="ctl"><label>Bottom time (min) <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="5" max="90" step="5" value="25"></div>
+<div class="ctl"><label>Air mix (% N₂, 68=Nitrox32) <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="50" max="79" step="1" value="79"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Haldane 20-min compartment N₂ loading curve (vs. surface baseline)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { pressureBar, n2TensionBar, tissueSaturation } from './js/model.js';
+renderChrome({"brandMain": "P = 1 + d/10 bar", "brandSub": "Henry Gas Law", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rd = document.getElementById('r-d'), rt = document.getElementById('r-t'), rn = document.getElementById('r-n');
+function render() {
+  const d = +rd.value, t = +rt.value, fn2 = +rn.value / 100;
+  const p = pressureBar(d), pN2 = n2TensionBar(d, fn2), ts = tissueSaturation(d, t, 20, fn2);
+  document.getElementById('l-d').textContent = `${d} m`;
+  document.getElementById('l-t').textContent = `${t} min`;
+  document.getElementById('l-n').textContent = `${+rn.value}% N₂`;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${p.toFixed(1)} bar</b><span>Ambient pressure</span></div><div class="kpi"><b>${pN2.toFixed(2)} bar</b><span>Alveolar pN₂</span></div><div class="kpi ${ts > 1.6 ? 'bad' : 'good'}"><b>${ts.toFixed(2)} bar</b><span>Tissue N₂ load</span></div><div class="kpi"><b>${(ts / 0.79).toFixed(2)}×</b><span>vs surface eq.</span></div>`;
+  document.getElementById('cc-note').textContent = `Educational physics only — NEVER plan real dives with this! Switching to Nitrox 32 (68% N₂) lowers nitrogen loading directly.`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0, 90, 48, W - 24);
+  const mx = Math.max(2, pN2 * 1.15);
+  const sy = scale(0, mx, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 48, y1: sy(pN2), x2: W - 24, y2: sy(pN2), stroke: COL.ochre, 'stroke-dasharray': '4 3' }, g);
+  let pth = '';
+  for (let m = 0; m <= 90; m += 2) pth += `${m === 0 ? 'M' : 'L'}${sx(m)},${sy(tissueSaturation(d, m, 20, fn2))}`;
+  svg('path', { d: pth, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(t), cy: sy(ts), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Bottom time (minutes) — Haldane 20-min half-time compartment', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rd, rt, rn].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

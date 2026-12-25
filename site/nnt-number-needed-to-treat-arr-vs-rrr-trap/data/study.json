@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 846,
+    "slug": "nnt-number-needed-to-treat-arr-vs-rrr-trap",
+    "title": "‘50% Risk Reduction’! The NNT vs. Relative-Risk Trap",
+    "question": "If a headline screams 'drug slashes heart-attack risk by 50%!', how many patients must actually take it just to save ONE person?",
+    "parent": "MedicineAtlas",
+    "section": "BM",
+    "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "trials": [
+    {
+      "name": "High-risk 20% → 10%",
+      "cer": 0.2,
+      "rrr": 0.5
+    },
+    {
+      "name": "Moderate 10% → 5%",
+      "cer": 0.1,
+      "rrr": 0.5
+    },
+    {
+      "name": "Standard 4% → 2%",
+      "cer": 0.04,
+      "rrr": 0.5
+    },
+    {
+      "name": "Low-risk 2% → 1%",
+      "cer": 0.02,
+      "rrr": 0.5
+    },
+    {
+      "name": "Primary prev 1% → 0.5%",
+      "cer": 0.01,
+      "rrr": 0.5
+    },
+    {
+      "name": "Rare event 0.2% → 0.1%",
+      "cer": 0.002,
+      "rrr": 0.5
+    }
+  ]
+}

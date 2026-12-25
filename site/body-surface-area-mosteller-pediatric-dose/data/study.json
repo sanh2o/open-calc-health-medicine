@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 848,
+    "slug": "body-surface-area-mosteller-pediatric-dose",
+    "title": "Body Surface Area Scaling: Why Kids Aren’t Mini-Adults",
+    "question": "If a 10-year-old weighs half as much as an adult, why does surface-area dosing give 65% of an adult dose instead of 50%?",
+    "parent": "MedicineAtlas",
+    "section": "BM",
+    "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ages": [
+    {
+      "name": "Newborn (3.5 kg)",
+      "w": 3.5,
+      "h": 50
+    },
+    {
+      "name": "Toddler (12 kg)",
+      "w": 12,
+      "h": 87
+    },
+    {
+      "name": "6-yr child (21 kg)",
+      "w": 21,
+      "h": 115
+    },
+    {
+      "name": "12-yr youth (40 kg)",
+      "w": 40,
+      "h": 149
+    },
+    {
+      "name": "Avg adult (70 kg)",
+      "w": 70,
+      "h": 173
+    },
+    {
+      "name": "Large adult (105 kg)",
+      "w": 105,
+      "h": 190
+    }
+  ]
+}

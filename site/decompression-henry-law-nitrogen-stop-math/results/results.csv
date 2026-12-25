@@ -1,0 +1,7 @@
+name,depthM,ndlMin
+"Surface (0 m)",0,999
+"Shallow reef (10 m)",10,200
+"Open water (18 m)",18,55
+"Deep rec (30 m)",30,20
+"Rec limit (40 m)",40,10
+"Narcosis zone (60 m)",60,5

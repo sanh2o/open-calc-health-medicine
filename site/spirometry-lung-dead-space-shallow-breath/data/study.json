@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 847,
+    "slug": "spirometry-lung-dead-space-shallow-breath",
+    "title": "Lung Dead Space: Why Fast Shallow Breathing Suffocates",
+    "question": "If you breathe the exact same 6 liters of air per minute — fast shallow pants vs. slow deep breaths — why does one deliver 3× LESS oxygen?",
+    "parent": "MedicineAtlas",
+    "section": "BM",
+    "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "patterns": [
+    {
+      "name": "Slow yogic (6×1,000 mL)",
+      "f": 6,
+      "vt": 1000
+    },
+    {
+      "name": "Deep calm (10×600 mL)",
+      "f": 10,
+      "vt": 600
+    },
+    {
+      "name": "Normal rest (12×500 mL)",
+      "f": 12,
+      "vt": 500
+    },
+    {
+      "name": "Fast anxious (20×300 mL)",
+      "f": 20,
+      "vt": 300
+    },
+    {
+      "name": "Shallow pant (30×200 mL)",
+      "f": 30,
+      "vt": 200
+    },
+    {
+      "name": "Pure dead space (40×150)",
+      "f": 40,
+      "vt": 150
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · The Shadow Rule: Why Low Sun Kills UV &amp; Vitamin D</title>
+<meta name="description" content="Dial solar elevation angle to read shadow length, ozone path, and UV index">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #849 · Physiology, Pharmacology, Senses, Nutrition &amp; Clinical Math</div>
+  <h1>Dial solar elevation angle to read shadow length, ozone path, and UV index</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Solar elevation (°) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="5" max="90" step="1" value="45"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Beer-Lambert clear-sky UV curve across solar elevations (5° → 90°)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { airMass, shadowRatio, uvIndexProxy } from './js/model.js';
+renderChrome({"brandMain": "UV ∝ cos^α(θ_z)", "brandSub": "UV Zenith Shadow", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const re = document.getElementById('r-e');
+function render() {
+  const el = +re.value;
+  const uv = uvIndexProxy(el), sh = shadowRatio(el), am = airMass(el);
+  document.getElementById('l-e').textContent = `${el}°`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${uv > 6 ? 'bad' : uv > 3 ? 'warn' : 'good'}"><b>${uv.toFixed(1)}</b><span>UV Index proxy</span></div><div class="kpi"><b>${sh.toFixed(2)}×</b><span>Shadow / height</span></div><div class="kpi warn"><b>${am.toFixed(2)}×</b><span>Ozone air mass</span></div><div class="kpi"><b>${el >= 45 ? 'Short' : 'Long'}</b><span>Shadow rule</span></div>`;
+  document.getElementById('cc-note').textContent = el >= 45 ? 'Shadow shorter than your height — strong UVB window (sunburn protection matters!).' : 'Shadow longer than your height — steep ozone path blocks most erythemally active UVB!';
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(5, 90, 48, W - 24), sy = scale(0, 12, 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: sx(45), y1: 22, x2: sx(45), y2: 145, stroke: COL.ochre, 'stroke-dasharray': '4 3', 'stroke-width': 1.5 }, g);
+  let d = '';
+  for (let a = 5; a <= 90; a += 2) d += `${a === 5 ? 'M' : 'L'}${sx(a)},${sy(uvIndexProxy(a))}`;
+  svg('path', { d, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(el), cy: sy(uv), r: 6, fill: COL.terra }, g);
+  text(g, sx(45), 165, '45° (shadow = height)', { 'text-anchor': 'middle', 'font-size': 10, fill: COL.ochre });
+}
+[re].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

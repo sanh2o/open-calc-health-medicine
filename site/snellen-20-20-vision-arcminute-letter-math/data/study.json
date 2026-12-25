@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 842,
+    "slug": "snellen-20-20-vision-arcminute-letter-math",
+    "title": "Snellen Eye Chart: Why 20/20 Means 5 Arcminutes",
+    "question": "How tall is the giant 'E' at the top of a doctor's eye chart — and what does '20/40' literally mean geometrically?",
+    "parent": "MedicineAtlas",
+    "section": "BM",
+    "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "lines": [
+    {
+      "name": "20/10 (eagle)",
+      "denom": 10
+    },
+    {
+      "name": "20/15 (sharp)",
+      "denom": 15
+    },
+    {
+      "name": "20/20 (standard)",
+      "denom": 20
+    },
+    {
+      "name": "20/40 (driving min)",
+      "denom": 40
+    },
+    {
+      "name": "20/100 (low)",
+      "denom": 100
+    },
+    {
+      "name": "20/200 (big E)",
+      "denom": 200
+    }
+  ]
+}

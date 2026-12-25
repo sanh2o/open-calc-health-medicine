@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 844,
+    "slug": "decompression-henry-law-nitrogen-stop-math",
+    "title": "Decompression Sickness: Henry’s Law Under Water",
+    "question": "If you breathe compressed air 30 meters deep, how much MORE nitrogen quietly dissolves straight into your blood?",
+    "parent": "MedicineAtlas",
+    "section": "BM",
+    "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "depths": [
+    {
+      "name": "Surface (0 m)",
+      "depthM": 0,
+      "ndlMin": 999
+    },
+    {
+      "name": "Shallow reef (10 m)",
+      "depthM": 10,
+      "ndlMin": 200
+    },
+    {
+      "name": "Open water (18 m)",
+      "depthM": 18,
+      "ndlMin": 55
+    },
+    {
+      "name": "Deep rec (30 m)",
+      "depthM": 30,
+      "ndlMin": 20
+    },
+    {
+      "name": "Rec limit (40 m)",
+      "depthM": 40,
+      "ndlMin": 10
+    },
+    {
+      "name": "Narcosis zone (60 m)",
+      "depthM": 60,
+      "ndlMin": 5
+    }
+  ]
+}

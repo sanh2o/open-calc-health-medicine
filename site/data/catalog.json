@@ -1,9 +1,9 @@
 {
   "schema": "open-calc-theme-v1",
-  "repo": "sanh2o/open-calc-health-medicine",
+  "repo": "open-calc-health-medicine",
   "theme": "Health & medicine",
-  "title": "Health & Medicine Studies (50)",
-  "count": 50,
+  "title": "Health & Medicine Studies (60)",
+  "count": 60,
   "studies": [
     {
       "num": 155,
@@ -1244,6 +1244,263 @@
       "tone": "sage",
       "status": "published",
       "built_at": "2026-12-24",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 841,
+      "slug": "pharmacokinetic-steady-state-5-half-lives",
+      "chunk": 75,
+      "section": "BM",
+      "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+      "title": "Steady-State Dosing: The 5 Half-Lives Rule",
+      "question": "Why does a doctor tell you a new daily pill takes 'about a week' to fully kick in — and the exact same time to clear out?",
+      "hook": "Repeated dosing converges to steady state as 1 − 0.5ⁿ (n = half-lives elapsed)! 1 t₁/₂ = 50%, 3",
+      "key_stat": "Repeated dosing converges to steady state as 1 − 0.5ⁿ (n = half-lives elapsed)! 1 t₁/₂ = 50%, 3 t₁/₂ = 87.5%, 4 t₁/₂ = 93.8%, and 5 t₁/₂ = 96.9% — universally regardless of dose size!",
+      "blurb": "First-order pharmacokinetic accumulation and washout engine tracking fraction of steady state across half-lives, dosing intervals, and loading doses.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 842,
+      "slug": "snellen-20-20-vision-arcminute-letter-math",
+      "chunk": 75,
+      "section": "BM",
+      "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+      "title": "Snellen Eye Chart: Why 20/20 Means 5 Arcminutes",
+      "question": "How tall is the giant 'E' at the top of a doctor's eye chart — and what does '20/40' literally mean geometrically?",
+      "hook": "Herman Snellen defined 20/20 so each stroke spans 1 arcminute (1/60°) and the full letter spans",
+      "key_stat": "Herman Snellen defined 20/20 so each stroke spans 1 arcminute (1/60°) and the full letter spans 5 arcminutes! At 20 feet (6.1 m), a 20/20 letter is just 8.87 mm tall — while the 20/200 big 'E' is 88.7 mm (nearly 3.5 inches)!",
+      "blurb": "Exact optical trigonometry behind Snellen acuity charts (20/10 → 20/200), letter heights, stroke widths, and decimal/logMAR conversions.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 843,
+      "slug": "vo2-max-cooper-12-minute-run-fitness-math",
+      "chunk": 75,
+      "section": "BM",
+      "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+      "title": "Cooper 12-Minute Run: Estimating VO₂max Without a Lab",
+      "question": "How accurately can a simple stopwatch and flat track estimate your maximum oxygen uptake — one of the strongest longevity markers in medicine?",
+      "hook": "Kenneth Cooper’s 1968 linear formula VO₂max = (d_m − 504.9) / 44.73 maps a 2,000 m 12-min run",
+      "key_stat": "Kenneth Cooper’s 1968 linear formula VO₂max = (d_m − 504.9) / 44.73 maps a 2,000 m 12-min run to 33.4 mL/kg/min, 2,600 m to 46.8, and 3,200 m (6:00/mi pace) to 60.3 — right in elite endurance territory!",
+      "blurb": "Kenneth Cooper (1968) 12-minute field-test converter linking distance run (m), pace (min/km), METs, and estimated VO₂max (mL/kg/min).",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 844,
+      "slug": "decompression-henry-law-nitrogen-stop-math",
+      "chunk": 75,
+      "section": "BM",
+      "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+      "title": "Decompression Sickness: Henry’s Law Under Water",
+      "question": "If you breathe compressed air 30 meters deep, how much MORE nitrogen quietly dissolves straight into your blood?",
+      "hook": "Every 10 m of seawater adds +1 bar of pressure — so at 30 m (4 bar!), Henry’s law forces 4× as",
+      "key_stat": "Every 10 m of seawater adds +1 bar of pressure — so at 30 m (4 bar!), Henry’s law forces 4× as much dissolved nitrogen into your tissues! Rising too fast pops it out like an uncapped warm soda bottle (the bends)!",
+      "blurb": "Henry's law dissolved-gas equilibrium and Haldane compartment saturation calculator across diving depths (0 → 60 m) and bottom times.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 845,
+      "slug": "harris-benedict-bmr-vs-exercise-calorie-gap",
+      "chunk": 75,
+      "section": "BM",
+      "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+      "title": "Basal Metabolism vs. Running: Why You Can’t Outrun a Fork",
+      "question": "If you burn 2,400 kcal a day, how much comes from keeping you alive on the couch vs. running 5 kilometers?",
+      "hook": "Under Mifflin–St Jeor, a 75 kg, 175 cm, 35-yr-old burns ~1,700 kcal/day doing literally nothing",
+      "key_stat": "Under Mifflin–St Jeor, a 75 kg, 175 cm, 35-yr-old burns ~1,700 kcal/day doing literally nothing (70–75% of daily burn!). A sweaty 5 km run burns only ~375 kcal — easily erased by one glazed muffin!",
+      "blurb": "Mifflin–St Jeor resting metabolic rate (BMR) calculator comparing passive organ maintenance against running, walking, and food-calorie equivalents.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 846,
+      "slug": "nnt-number-needed-to-treat-arr-vs-rrr-trap",
+      "chunk": 75,
+      "section": "BM",
+      "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+      "title": "‘50% Risk Reduction’! The NNT vs. Relative-Risk Trap",
+      "question": "If a headline screams 'drug slashes heart-attack risk by 50%!', how many patients must actually take it just to save ONE person?",
+      "hook": "Relative Risk Reduction (RRR) ignores the starting baseline! A '50% cut' from 20% → 10% saves 1",
+      "key_stat": "Relative Risk Reduction (RRR) ignores the starting baseline! A '50% cut' from 20% → 10% saves 1 in 10 (NNT = 10) — whereas the exact same '50% cut' from 2% → 1% requires treating 100 patients to help ONE (NNT = 100)!",
+      "blurb": "Exposes headline Relative Risk Reduction (RRR) vs. Absolute Risk Reduction (ARR) and Number Needed to Treat (NNT = 1/ARR).",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 847,
+      "slug": "spirometry-lung-dead-space-shallow-breath",
+      "chunk": 75,
+      "section": "BM",
+      "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+      "title": "Lung Dead Space: Why Fast Shallow Breathing Suffocates",
+      "question": "If you breathe the exact same 6 liters of air per minute — fast shallow pants vs. slow deep breaths — why does one deliver 3× LESS oxygen?",
+      "hook": "Your trachea and bronchi hold ~150 mL of anatomical dead space where zero gas exchange happens!",
+      "key_stat": "Your trachea and bronchi hold ~150 mL of anatomical dead space where zero gas exchange happens! At 6 L/min: 10 deep 600 mL breaths deliver 4.5 L/min fresh air, while 30 shallow 200 mL pants deliver just 1.5 L/min — 75% wasted!",
+      "blurb": "Exact respiratory physiology alveolar ventilation equation V_A = (V_T − V_D)·f showing why panting wastes fresh air inside the 150 mL dead space.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 848,
+      "slug": "body-surface-area-mosteller-pediatric-dose",
+      "chunk": 75,
+      "section": "BM",
+      "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+      "title": "Body Surface Area Scaling: Why Kids Aren’t Mini-Adults",
+      "question": "If a 10-year-old weighs half as much as an adult, why does surface-area dosing give 65% of an adult dose instead of 50%?",
+      "hook": "Mosteller’s classic BSA = √(height_cm × weight_kg / 3600) scales roughly as mass^(2/3)!",
+      "key_stat": "Mosteller’s classic BSA = √(height_cm × weight_kg / 3600) scales roughly as mass^(2/3)! Compared to a 70 kg adult (1.84 m²), a 12 kg toddler (0.55 m²) has 17% of adult weight yet 30% of adult surface area — nearly double the heat/drug area per kg!",
+      "blurb": "Compares Mosteller body surface area (m²), BSA-to-weight ratio, and linear-weight vs. surface-area scaling from infant to large adult.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 849,
+      "slug": "sun-uv-index-solar-zenith-vitamin-d-clock",
+      "chunk": 75,
+      "section": "BM",
+      "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+      "title": "The Shadow Rule: Why Low Sun Kills UV & Vitamin D",
+      "question": "Why does standing outside at 10 AM in winter give almost zero UVB for vitamin D — even on a blindingly bright cloudless day?",
+      "hook": "Ozone absorbs UVB exponentially along optical air mass m ≈ 1 / cos(θ_z)! Whenever the sun drops",
+      "key_stat": "Ozone absorbs UVB exponentially along optical air mass m ≈ 1 / cos(θ_z)! Whenever the sun drops below 40° (shadow longer than your height!), UVB plummets drastically — creating the winter 'vitamin D desert' above 37° latitude!",
+      "blurb": "Atmospheric air-mass UVB attenuation model comparing solar elevation, shadow-length ratio (cot θ), and clear-sky UV index proxy across seasons.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "CA",
+        "IN",
+        "AU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 850,
+      "slug": "vaccine-ring-vs-mass-outbreak-control-math",
+      "chunk": 75,
+      "section": "BM",
+      "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+      "title": "Ring vs. Mass Vaccination: Stopping Outbreaks Cheaply",
+      "question": "If you only have 5% of the doses needed for mass immunity, how can smart contact-ring vaccination STILL wipe out smallpox or Ebola?",
+      "hook": "Breaking R_eff below 1 requires p_mass = (1 − 1/R₀) / e across the whole population (83% for",
+      "key_stat": "Breaking R_eff below 1 requires p_mass = (1 − 1/R₀) / e across the whole population (83% for R₀=6!). Ring vaccination slashes R_eff selectively inside active transmission chains — stopping slow, visible outbreaks with 10–50× fewer doses!",
+      "blurb": "Compares mass herd-immunity coverage threshold (1 − 1/R₀)/e against targeted contact-ring effective reproduction R_eff reduction.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "NG"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
       "tab_labels": [
         "Overview",
         "Calculator",

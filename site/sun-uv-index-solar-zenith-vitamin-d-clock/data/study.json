@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 849,
+    "slug": "sun-uv-index-solar-zenith-vitamin-d-clock",
+    "title": "The Shadow Rule: Why Low Sun Kills UV & Vitamin D",
+    "question": "Why does standing outside at 10 AM in winter give almost zero UVB for vitamin D — even on a blindingly bright cloudless day?",
+    "parent": "MedicineAtlas",
+    "section": "BM",
+    "section_name": "Physiology, Pharmacology, Senses, Nutrition & Clinical Math",
+    "places": [
+      "GLOBAL",
+      "CA",
+      "IN",
+      "AU"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "angles": [
+    {
+      "name": "Overhead (80°)",
+      "elev": 80
+    },
+    {
+      "name": "High summer (65°)",
+      "elev": 65
+    },
+    {
+      "name": "Shadow = height (45°)",
+      "elev": 45
+    },
+    {
+      "name": "Spring/fall (30°)",
+      "elev": 30
+    },
+    {
+      "name": "Low winter (20°)",
+      "elev": 20
+    },
+    {
+      "name": "Horizon (10°)",
+      "elev": 10
+    }
+  ]
+}

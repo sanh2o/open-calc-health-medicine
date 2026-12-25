@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · ‘50% Risk Reduction’! The NNT vs. Relative-Risk Trap</title>
+<meta name="description" content="Dial control-group baseline risk and headline Relative Risk Reduction (RRR)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #846 · Physiology, Pharmacology, Senses, Nutrition &amp; Clinical Math</div>
+  <h1>Dial control-group baseline risk and headline Relative Risk Reduction (RRR)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Baseline risk CER (%) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="0.5" max="40" step="0.5" value="4.0"></div>
+<div class="ctl"><label>Relative Risk Reduction (%) <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="5" max="80" step="5" value="35"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Per 1,000 patients: avoided events (teal) vs. no difference (gray)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { trialMetrics } from './js/model.js';
+renderChrome({"brandMain": "NNT = 1 / (CER − EER)", "brandSub": "NNT vs. RRR Trap", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rc = document.getElementById('r-c'), rr = document.getElementById('r-r');
+function render() {
+  const m = trialMetrics(+rc.value / 100, +rr.value / 100);
+  document.getElementById('l-c').textContent = `${+rc.value}%`;
+  document.getElementById('l-r').textContent = `${+rr.value}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${m.nnt > 60 ? 'bad' : 'good'}"><b>${fmt.n(m.nnt, 1)}</b><span>NNT (treat 1 saved)</span></div><div class="kpi warn"><b>${(m.arr * 100).toFixed(2)}%</b><span>Absolute cut (ARR)</span></div><div class="kpi"><b>${(m.eer * 100).toFixed(2)}%</b><span>Treated risk (EER)</span></div><div class="kpi"><b>${Math.round(m.arr * 1000)}</b><span>Saved / 1,000</span></div>`;
+  document.getElementById('cc-note').textContent = `Out of 1,000 treated patients, ${Math.round(m.arr * 1000)} benefit, ${Math.round(m.eer * 1000)} still suffer the event, and ${Math.round((1 - m.cer) * 1000)} wouldn't have had it anyway!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 140, sx = scale(0, 1000, 48, W - 24);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  const wA = m.arr * 1000, wE = m.eer * 1000;
+  svg('rect', { x: 48, y: 40, width: Math.max(3, sx(wA) - 48), height: 42, fill: COL.teal }, g);
+  svg('rect', { x: sx(wA), y: 40, width: Math.max(2, sx(wA + wE) - sx(wA)), height: 42, fill: COL.terra }, g);
+  svg('rect', { x: sx(wA + wE), y: 40, width: Math.max(2, sx(1000) - sx(wA + wE)), height: 42, fill: COL.line2 }, g);
+  text(g, W / 2, 114, 'Teal = saved by drug · Terracotta = event anyway · Gray = fine either way', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rc, rr].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

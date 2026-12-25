@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Snellen Eye Chart: Why 20/20 Means 5 Arcminutes</title>
+<meta name="description" content="How tall is the giant &#x27;E&#x27; at the top of a doctor&#x27;s eye chart — and what does &#x27;20/40&#x27; literally mean geometrically?">
+<meta property="og:title" content="Snellen Eye Chart: Why 20/20 Means 5 Arcminutes">
+<meta property="og:description" content="How tall is the giant &#x27;E&#x27; at the top of a doctor&#x27;s eye chart — and what does &#x27;20/40&#x27; literally mean geometrically?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #842 · Physiology, Pharmacology, Senses, Nutrition &amp; Clinical Math · MedicineAtlas · GLOBAL · US · IN</div>
+  <h1>How tall is the giant &#x27;E&#x27; at the top of a doctor&#x27;s eye chart — and what does &#x27;20/40&#x27; literally mean geometrically?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Snellen letter height (mm) at standard 20-foot (6.096 m) exam lane</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Each letter is a 5×5 grid of strokes; stroke thickness = 1/5 of total letter height.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact geometry, decimal acuity, and logMAR across 6 chart rows</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Why '20/20' in the US and '6/6' in India/UK? Because 20 feet is almost identical to <strong>6 meters</strong>! It simply means 'at 20 feet you read what a standard eye reads at 20 feet'.</p><p>Many young healthy eyes actually see 20/15 or 20/12 — beating the 1-arcminute textbook baseline!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>20/20 = 6/6</strong>: simply the 5-arcminute optotype benchmark set in 1862.</li><li>Want to check a phone/screen chart? Multiply viewing distance (m) × <strong>1.454 mm</strong> for exact 20/20 height!</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { letterHeightMm, logMAR, decimalAcuity } from './js/model.js';
+renderChrome({"brandMain": "h = 2d·tan(2.5′)", "brandSub": "Snellen 20/20 Math", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const h20 = letterHeightMm(6.096, 20), h200 = letterHeightMm(6.096, 200);
+document.getElementById('thesis').innerHTML = `At <strong>20 ft (6.1 m)</strong>, a <strong>20/20 letter</strong> is only <strong>${fmt.n(h20, 2)} mm tall</strong> (stroke ${fmt.n(h20 / 5, 2)} mm!). The famous <strong>20/200 'E'</strong> is exact 10× taller: <strong>${fmt.n(h200, 1)} mm!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${fmt.n(h20, 2)} mm</b><span>20/20 height @ 6.1 m</span></div><div class="kpi warn"><b>${fmt.n(letterHeightMm(6.096, 40), 1)} mm</b><span>20/40 driving line</span></div><div class="kpi bad"><b>${fmt.n(h200, 1)} mm</b><span>20/200 big 'E'</span></div><div class="kpi"><b>5 arcmin</b><span>20/20 angular span</span></div>`;
+const W = 680, H = 220, sy = scale(0, 100, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.lines.forEach((ln, i) => {
+  const h = letterHeightMm(6.096, ln.denom), x = 58 + i * 100;
+  svg('rect', { x, y: sy(h), width: 48, height: Math.max(2, 180 - sy(h)), rx: 3, fill: ln.denom >= 100 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, `20/${ln.denom}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(h) - 5, `${h.toFixed(1)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Snellen</th><th class="n">Arcmin</th><th class="n">Height (mm)</th><th class="n">Stroke (mm)</th><th class="n">Decimal</th><th class="n">logMAR</th></tr></thead><tbody>` + data.lines.map(ln => {
+  const h = letterHeightMm(6.096, ln.denom);
+  return `<tr><td>${ln.name}</td><td class="n">${(5 * ln.denom) / 20}'</td><td class="n">${fmt.n(h, 2)}</td><td class="n">${fmt.n(h / 5, 2)}</td><td class="n">${decimalAcuity(ln.denom).toFixed(2)}</td><td class="n">${logMAR(ln.denom).toFixed(2)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

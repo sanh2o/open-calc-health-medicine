@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Ring vs. Mass Vaccination: Stopping Outbreaks Cheaply</title>
+<meta name="description" content="Dial R₀, vaccine effectiveness, and achieved ring/mass coverage">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #850 · Physiology, Pharmacology, Senses, Nutrition &amp; Clinical Math</div>
+  <h1>Dial R₀, vaccine effectiveness, and achieved ring/mass coverage</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Basic R₀ <span class="v" id="l-r"></span></label><input id="r-r" type="range" min="1.2" max="16" step="0.2" value="5.0"></div>
+<div class="ctl"><label>Vaccine efficacy (%) <span class="v" id="l-e"></span></label><input id="r-e" type="range" min="50" max="99" step="1" value="92"></div>
+<div class="ctl"><label>Effective coverage (%) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="0" max="100" step="2" value="75"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Effective reproduction R_eff vs. coverage (stops spreading below dashed 1.0 line!)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { massCoverageNeeded, rEffective } from './js/model.js';
+renderChrome({"brandMain": "R_eff = R₀·(1−p·e)", "brandSub": "Ring vs Mass Vax", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rr = document.getElementById('r-r'), re = document.getElementById('r-e'), rc = document.getElementById('r-c');
+function render() {
+  const r0 = +rr.value, eff = +re.value / 100, cov = +rc.value / 100;
+  const reff = rEffective(r0, cov, eff), need = massCoverageNeeded(r0, eff);
+  document.getElementById('l-r').textContent = r0.toFixed(1);
+  document.getElementById('l-e').textContent = fmt.pct(eff, 0);
+  document.getElementById('l-c').textContent = fmt.pct(cov, 0);
+  document.getElementById('ck').innerHTML = `<div class="kpi ${reff < 1 ? 'good' : 'bad'}"><b>${reff.toFixed(2)}</b><span>Current R_eff</span></div><div class="kpi warn"><b>${need > 1 ? '>100%!' : fmt.pct(need, 1)}</b><span>Mass threshold</span></div><div class="kpi"><b>${reff < 1 ? 'Contained' : 'Growing'}</b><span>Outbreak status</span></div><div class="kpi"><b>${need > 1 ? 'No' : 'Yes'}</b><span>Eliminable?</span></div>`;
+  document.getElementById('cc-note').textContent = need > 1 ? `When efficacy (${fmt.pct(eff, 0)}) < 1 − 1/R₀, even 100% vaccination cannot push R_eff below 1 alone!` : `Hit ${fmt.pct(need, 1)} effective immunity around cases (or globally) to shrink each wave below 1!`;
+  const host = clear(document.getElementById('cc')), W = 560, H = 175, sx = scale(0, 1, 48, W - 24), sy = scale(0, Math.max(2, r0 * 1.1), 145, 22);
+  const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, host);
+  svg('line', { x1: 48, y1: sy(1), x2: W - 24, y2: sy(1), stroke: COL.sage, 'stroke-dasharray': '4 3', 'stroke-width': 2 }, g);
+  svg('path', { d: `M${sx(0)},${sy(r0)} L${sx(1)},${sy(rEffective(r0, 1, eff))}`, fill: 'none', stroke: COL.teal, 'stroke-width': 2.5 }, g);
+  svg('circle', { cx: sx(cov), cy: sy(reff), r: 6, fill: COL.terra }, g);
+  text(g, W / 2, 165, 'Coverage fraction (0% → 100%) — dashed line = R_eff = 1.0', { 'text-anchor': 'middle', 'font-size': 10 });
+}
+[rr, re, rc].forEach(e => { e.addEventListener('input', render); e.addEventListener('change', render); });
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

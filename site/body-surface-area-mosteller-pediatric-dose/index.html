@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Body Surface Area Scaling: Why Kids Aren’t Mini-Adults</title>
+<meta name="description" content="If a 10-year-old weighs half as much as an adult, why does surface-area dosing give 65% of an adult dose instead of 50%?">
+<meta property="og:title" content="Body Surface Area Scaling: Why Kids Aren’t Mini-Adults">
+<meta property="og:description" content="If a 10-year-old weighs half as much as an adult, why does surface-area dosing give 65% of an adult dose instead of 50%?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #848 · Physiology, Pharmacology, Senses, Nutrition &amp; Clinical Math · MedicineAtlas · GLOBAL · IN · US</div>
+  <h1>If a 10-year-old weighs half as much as an adult, why does surface-area dosing give 65% of an adult dose instead of 50%?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Surface-area-to-mass ratio (m² / kg) — newborns have 2.4× MORE skin per kilo than adults!</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Explains why babies lose heat rapidly AND why oncology/burns/fluids scale on m² instead of pure kg!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Weight %, BSA %, and m²/kg ratio relative to 70 kg / 173 cm adult</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Square-cube geometry hits human biology head-on: volume (mass) grows as <strong>L³</strong>, while skin surface area (heat loss, evaporative cooling, metabolic flux) grows only as <strong>L²</strong>!</p><p>That is why newborns need hats and warmers right after birth — their radiator area per kilogram is more than double an adult's.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>BSA = √(H_cm × W_kg / 3600)</strong> — easy mental check matching DuBois within ~2%.</li><li>Newborns carry <strong>2.4× more surface area per kg</strong> than adults — driving fast heat loss.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { mostellerBSA, bsaToWeightRatio } from './js/model.js';
+renderChrome({"brandMain": "BSA = √(H·W / 3600)", "brandSub": "Mosteller BSA", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const ad = mostellerBSA(70, 173), nb = mostellerBSA(3.5, 50), tod = mostellerBSA(12, 87);
+document.getElementById('thesis').innerHTML = `A <strong>3.5 kg newborn</strong> has just <strong>5% of adult weight</strong> — yet <strong>${fmt.pct(nb / ad, 1)} of adult surface area</strong> (<strong>${fmt.n(bsaToWeightRatio(3.5, 50) / bsaToWeightRatio(70, 173), 1)}× more skin per kilo!</strong>)`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.n(bsaToWeightRatio(3.5, 50) * 1000, 0)} cm²/kg</b><span>Newborn area/kg</span></div><div class="kpi warn"><b>${fmt.n(bsaToWeightRatio(12, 87) * 1000, 0)} cm²/kg</b><span>Toddler area/kg</span></div><div class="kpi good"><b>${fmt.n(bsaToWeightRatio(70, 173) * 1000, 0)} cm²/kg</b><span>Adult area/kg</span></div><div class="kpi"><b>${fmt.n(ad, 2)} m²</b><span>70 kg adult BSA</span></div>`;
+const W = 680, H = 220, sy = scale(0, 0.07, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.ages.forEach((a, i) => {
+  const r = bsaToWeightRatio(a.w, a.h), x = 58 + i * 100;
+  svg('rect', { x, y: sy(r), width: 48, height: Math.max(2, 180 - sy(r)), rx: 3, fill: i < 2 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, a.name.split(' (')[0].slice(0, 11), { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 24, sy(r) - 5, `${Math.round(r * 1000)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Stage</th><th class="n">Weight (kg)</th><th class="n">Height (cm)</th><th class="n">BSA (m²)</th><th class="n">Weight %</th><th class="n">BSA %</th></tr></thead><tbody>` + data.ages.map(a => {
+  const b = mostellerBSA(a.w, a.h);
+  return `<tr><td>${a.name}</td><td class="n">${a.w}</td><td class="n">${a.h}</td><td class="n">${b.toFixed(2)}</td><td class="n">${fmt.pct(a.w / 70, 1)}</td><td class="n">${fmt.pct(b / ad, 1)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

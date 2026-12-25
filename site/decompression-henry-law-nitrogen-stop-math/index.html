@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Decompression Sickness: Henry’s Law Under Water</title>
+<meta name="description" content="If you breathe compressed air 30 meters deep, how much MORE nitrogen quietly dissolves straight into your blood?">
+<meta property="og:title" content="Decompression Sickness: Henry’s Law Under Water">
+<meta property="og:description" content="If you breathe compressed air 30 meters deep, how much MORE nitrogen quietly dissolves straight into your blood?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #844 · Physiology, Pharmacology, Senses, Nutrition &amp; Clinical Math · MedicineAtlas · GLOBAL</div>
+  <h1>If you breathe compressed air 30 meters deep, how much MORE nitrogen quietly dissolves straight into your blood?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Ambient pressure (bar) and equilibrium dissolved N₂ multiplier vs. surface</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative seawater 10 m ≈ 1 bar; no-decompression limits (NDL) shown are approximate recreational references only.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Absolute pressure, N₂ partial pressure, and 20-min tissue saturation after 20 min bottom time</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Open a warm soda bottle slowly and dissolved CO₂ slips out invisibly; rip off the cap fast and foam erupts! Decompression stops simply let nitrogen leave your lungs <strong>slowly enough to stay dissolved</strong>.</p><p>Haldane modeled the body with 5–16 parallel compartments (fast blood: 5 min; slow joints/fat: 120–635 min).</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>Every 10 m adds <strong>+1 bar</strong> — at 30 m you breathe <strong>4× surface gas density</strong>!</li><li><strong>Safety disclaimer:</strong> educational physics demo only, never a dive table.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { pressureBar, n2TensionBar, tissueSaturation } from './js/model.js';
+renderChrome({"brandMain": "P = 1 + d/10 bar", "brandSub": "Henry Gas Law", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const p30 = pressureBar(30), p40 = pressureBar(40);
+document.getElementById('thesis').innerHTML = `At <strong>30 m depth</strong>, ambient pressure hits <strong>${fmt.n(p30, 1)} bar</strong> — dissolving <strong>4× the surface nitrogen</strong> into blood and fat! At <strong>40 m</strong>, safe no-stop bottom time shrinks to barely <strong>~10 minutes!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi"><b>1.0 bar</b><span>Surface N₂ base</span></div><div class="kpi warn"><b>4.0 bar</b><span>Pressure @ 30 m</span></div><div class="kpi bad"><b>5.0 bar</b><span>Pressure @ 40 m</span></div><div class="kpi bad"><b>~10 min</b><span>Approx NDL @ 40 m</span></div>`;
+const W = 680, H = 220, sy = scale(0, 7.5, 180, 22);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.depths.forEach((d, i) => {
+  const p = pressureBar(d.depthM), x = 58 + i * 100;
+  svg('rect', { x, y: sy(p), width: 48, height: Math.max(2, 180 - sy(p)), rx: 3, fill: p >= 4 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, `${d.depthM}m`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(p) - 5, `${p.toFixed(1)}b`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Depth</th><th class="n">Abs bar</th><th class="n">pN₂ (bar)</th><th class="n">Approx NDL</th><th class="n">20m-comp @20m</th></tr></thead><tbody>` + data.depths.map(d => `<tr><td>${d.name}</td><td class="n">${pressureBar(d.depthM).toFixed(1)}</td><td class="n">${n2TensionBar(d.depthM).toFixed(2)}</td><td class="n">${d.ndlMin > 500 ? '∞' : d.ndlMin + ' min'}</td><td class="n">${tissueSaturation(d.depthM, 20, 20).toFixed(2)} bar</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 946,
+    "slug": "triage-start-mass-casualty-queue-save",
+    "title": "Disaster Triage Math: Why Shortest-Critical Beats First-Come",
+    "question": "When one surgeon faces 30 crash victims, how many more lives survive using priority triage vs. first-come-first-served?",
+    "parent": "MedicineAtlas",
+    "section": "BW",
+    "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "cohort": [
+    {
+      "cls": "Immediate fast",
+      "count": 12,
+      "min": 12,
+      "decayPerHr": 0.65
+    },
+    {
+      "cls": "Immediate slow",
+      "count": 8,
+      "min": 35,
+      "decayPerHr": 0.55
+    },
+    {
+      "cls": "Delayed (Yellow)",
+      "count": 12,
+      "min": 18,
+      "decayPerHr": 0.12
+    },
+    {
+      "cls": "Minimal (Green)",
+      "count": 8,
+      "min": 6,
+      "decayPerHr": 0.01
+    }
+  ]
+}

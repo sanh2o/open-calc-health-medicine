@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Why You Split Beta-Lactam Doses: Time Above MIC</title>
+<meta name="description" content="Adjust dosing frequency, drug half-life, and pathogen MIC threshold">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #948 · Physiology, Diagnostics, Biomechanics &amp; Public Health</div>
+  <h1>Adjust dosing frequency, drug half-life, and pathogen MIC threshold</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Doses per day <span class="v" id="l-n"></span></label><input id="r-n" type="range" min="1" max="6" step="1" value="3"></div>
+<div class="ctl"><label>Half-life t₁/₂ (hr) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="0.5" max="6.0" step="0.25" value="1.5"></div>
+<div class="ctl"><label>Pathogen MIC (mg/L) <span class="v" id="l-m"></span></label><input id="r-m" type="range" min="1" max="15" step="0.5" value="4"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Steady-state 24-hour concentration vs. MIC line (dashed)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { timeAboveMicPct, peakConc } from './js/model.js';
+renderChrome({"brandMain": "fT > MIC", "brandSub": "PK/PD Dosing", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rn=document.getElementById('r-n'), rh=document.getElementById('r-h'), rm=document.getElementById('r-m');
+function render() {
+  const n=+rn.value, hl=+rh.value, mic=+rm.value;
+  const ft=timeAboveMicPct(n,1500,hl,mic), pk=peakConc(n,1500,hl,20), tau=24/n, k=Math.LN2/hl;
+  document.getElementById('l-n').textContent=`${n}×/day`; document.getElementById('l-h').textContent=`${hl.toFixed(2)} hr`; document.getElementById('l-m').textContent=`${mic.toFixed(1)} mg/L`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${ft>=50?'good':'bad'}"><b>${ft.toFixed(1)}%</b><span>fT &gt; MIC</span></div><div class="kpi warn"><b>${pk.toFixed(1)}</b><span>Peak mg/L</span></div><div class="kpi"><b>q${tau.toFixed(0)}h</b><span>Interval</span></div><div class="kpi"><b>${Math.round(1500/n)} mg</b><span>Per dose</span></div>`;
+  document.getElementById('cc-note').textContent = `Illustrative educational PK/PD model — always take prescriptions strictly as directed by your clinician!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(0,24,48,W-20), maxC=Math.max(pk*1.15, mic*1.5), sy=scale(0,maxC,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  svg('line',{x1:48,y1:sy(mic),x2:W-20,y2:sy(mic),stroke:COL.terra,'stroke-dasharray':'4 3'},g);
+  let d=''; for(let t=0;t<=24;t+=0.25){ const local=t%tau; const c=pk*Math.exp(-k*local); d+=`${t===0?'M':'L'}${sx(t)},${sy(c)}`; }
+  svg('path',{d,fill:'none',stroke:COL.teal,'stroke-width':2.2},g);
+  text(g,W/2,165,'Hours (0 → 24) — dashed = MIC threshold',{'text-anchor':'middle','font-size':10});
+}
+[rn,rh,rm].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

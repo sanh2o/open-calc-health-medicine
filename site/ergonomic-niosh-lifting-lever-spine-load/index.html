@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>NIOSH Lifting Equation: Why Holding a Box Far Destroys Backs</title>
+<meta name="description" content="Why does lifting a 20 kg box with arms stretched out feel like crushing your lower spine with 300+ kg of force?">
+<meta property="og:title" content="NIOSH Lifting Equation: Why Holding a Box Far Destroys Backs">
+<meta property="og:description" content="Why does lifting a 20 kg box with arms stretched out feel like crushing your lower spine with 300+ kg of force?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #950 · Physiology, Diagnostics, Biomechanics &amp; Public Health · MedicineAtlas · GLOBAL · US · IN</div>
+  <h1>Why does lifting a 20 kg box with arms stretched out feel like crushing your lower spine with 300+ kg of force?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>NIOSH Recommended Weight Limit (kg) vs. horizontal distance from spine</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Holding a box 63 cm away cuts the safe limit from 23 kg down to just 9.1 kg!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Safe NIOSH limit and extra L5/S1 compression from a 20 kg box</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That brutal 5 cm spinal lever explains why 'lift close to the body' is the #1 rule of warehouse ergonomics — every extra 10 cm of reach multiplies lumbar disc load by 2× the box weight!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>HM = 25 / H</strong> drops the safe limit from <strong>23 kg → 9.1 kg</strong> at full reach.</li><li>Keep heavy boxes hugged close to the belly button — torque kills discs.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { nioshHM, nioshRwlKg, spineCompressionN } from './js/model.js';
+renderChrome({"brandMain": "RWL = 23·HM·VM…", "brandSub": "NIOSH Lift Limit", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const r25 = nioshRwlKg(25), r63 = nioshRwlKg(63);
+document.getElementById('thesis').innerHTML = `Your back muscle pulls on a tiny <strong>5 cm lever arm</strong>! Holding a <strong>20 kg box</strong> 60 cm out adds <strong>${(spineCompressionN(20,60)/1000).toFixed(2)} kN</strong> of disc squeeze — slashing the NIOSH safe lift limit from <strong>${r25.toFixed(1)} kg → ${r63.toFixed(1)} kg</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>23.0 kg</b><span>Safe @ 25 cm</span></div><div class="kpi warn"><b>${nioshRwlKg(40).toFixed(1)} kg</b><span>Safe @ 40 cm</span></div><div class="kpi bad"><b>${r63.toFixed(1)} kg</b><span>Safe @ 63 cm</span></div><div class="kpi bad"><b>12:1</b><span>Lever @ 60 cm</span></div>`;
+const W = 680, H = 220, sy = scale(0, 26, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.reaches.forEach((rc, i) => {
+  const w = nioshRwlKg(rc.hCm), x = 70 + i * 116;
+  svg('rect', { x, y: sy(w), width: 48, height: Math.max(2, 180 - sy(w)), rx: 3, fill: w < 14 ? COL.terra : COL.teal }, g);
+  text(g, x + 24, 198, `${rc.hCm} cm`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 24, sy(w) - 5, `${w.toFixed(1)} kg`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Reach</th><th class="n">HM</th><th class="n">Safe RWL</th><th class="n">20kg LI</th><th class="n">Extra L5/S1 (kN)</th></tr></thead><tbody>` + data.reaches.map(rc => {
+  const r = nioshRwlKg(rc.hCm);
+  return `<tr><td>${rc.name}</td><td class="n">${nioshHM(rc.hCm).toFixed(2)}</td><td class="n">${r.toFixed(1)} kg</td><td class="n">${(20/r).toFixed(2)}×</td><td class="n">${(spineCompressionN(20,rc.hCm)/1000).toFixed(2)} kN</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

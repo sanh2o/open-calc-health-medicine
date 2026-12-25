@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Hemoglobin’s S-Curve: Why 98% SpO₂ Doesn’t Crash Until 60 mmHg</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #945</div>
+  <h1>How Hemoglobin’s S-Curve: Why 98% SpO₂ Doesn’t Crash Until 60 mmHg is computed</h1>
+  <p class="thesis">Evaluates the classic Hill (1910) cooperative binding isotherm for hemoglobin with default human P₅₀ = 26.8 mmHg and n = 2.7.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">S(P) = Pⁿ / (Pⁿ + P₅₀ⁿ)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Hill, A. V. (1910), Journal of Physiology:</strong> Canonical cooperative ligand-binding equation.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Educational curve; exact clinical dissociation follows Severinghaus/temperature/2,3-DPG/pH adjustments.</li><li>Pulse oximeters can be biased by COHb, methemoglobin, or skin perfusion.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "S = Pⁿ / (Pⁿ + P₅₀ⁿ)", "brandSub": "Hill Equation", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

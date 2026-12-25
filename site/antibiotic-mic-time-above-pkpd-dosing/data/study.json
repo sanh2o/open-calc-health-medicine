@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 948,
+    "slug": "antibiotic-mic-time-above-pkpd-dosing",
+    "title": "Why You Split Beta-Lactam Doses: Time Above MIC",
+    "question": "If two patients take the exact same total daily antibiotic, why does 3×/day beat 1 giant pill for killing bacteria?",
+    "parent": "MedicineAtlas",
+    "section": "BW",
+    "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "schedules": [
+    {
+      "name": "1×/day (1,500 mg q24h)",
+      "dosesPerDay": 1,
+      "doseMg": 1500
+    },
+    {
+      "name": "2×/day (750 mg q12h)",
+      "dosesPerDay": 2,
+      "doseMg": 750
+    },
+    {
+      "name": "3×/day (500 mg q8h)",
+      "dosesPerDay": 3,
+      "doseMg": 500
+    },
+    {
+      "name": "4×/day (375 mg q6h)",
+      "dosesPerDay": 4,
+      "doseMg": 375
+    },
+    {
+      "name": "6×/day (250 mg q4h)",
+      "dosesPerDay": 6,
+      "doseMg": 250
+    }
+  ]
+}

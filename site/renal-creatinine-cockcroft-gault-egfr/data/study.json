@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 943,
+    "slug": "renal-creatinine-cockcroft-gault-egfr",
+    "title": "Kidney Clearance: Why Identical Creatinine Means Half the Function",
+    "question": "Why does a 1.0 mg/dL creatinine blood test scream 'healthy' in a 25-year-old athlete — yet warn 'halved clearance' in an 80-year-old?",
+    "parent": "MedicineAtlas",
+    "section": "BW",
+    "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "ages": [
+    {
+      "name": "Age 25 (young adult)",
+      "age": 25
+    },
+    {
+      "name": "Age 40",
+      "age": 40
+    },
+    {
+      "name": "Age 55",
+      "age": 55
+    },
+    {
+      "name": "Age 70",
+      "age": 70
+    },
+    {
+      "name": "Age 80",
+      "age": 80
+    },
+    {
+      "name": "Age 90",
+      "age": 90
+    }
+  ]
+}

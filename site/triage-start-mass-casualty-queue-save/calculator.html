@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Disaster Triage Math: Why Shortest-Critical Beats First-Come</title>
+<meta name="description" content="Vary number of surgical teams to see when triage matters most">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #946 · Physiology, Diagnostics, Biomechanics &amp; Public Health</div>
+  <h1>Vary number of surgical teams to see when triage matters most</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Parallel surgical teams <span class="v" id="l-t"></span></label><input id="r-t" type="range" min="1" max="10" step="1" value="2"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Survivors gained by WSJF triage vs. Green-first across 1 → 10 teams</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { expandPatients, expectedSurvivors, sortPatients } from './js/model.js';
+renderChrome({"brandMain": "WSJF = p_save / t", "brandSub": "Triage Queue", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rt=document.getElementById('r-t');
+const pts=expandPatients(data.cohort);
+function render() {
+  const tm=+rt.value, sw=expectedSurvivors(sortPatients(pts,'wsjf'),tm), sf=expectedSurvivors(sortPatients(pts,'fcfs'),tm), sg=expectedSurvivors(sortPatients(pts,'green-first'),tm);
+  document.getElementById('l-t').textContent=`${tm} team${tm>1?'s':''}`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${sw.toFixed(1)}</b><span>WSJF survivors</span></div><div class="kpi warn"><b>${sf.toFixed(1)}</b><span>FCFS survivors</span></div><div class="kpi bad"><b>${sg.toFixed(1)}</b><span>Green-first</span></div><div class="kpi good"><b>+${(sw-sg).toFixed(1)}</b><span>Saved by sorting</span></div>`;
+  document.getElementById('cc-note').textContent = `Sorting matters MOST under acute scarcity (1–3 teams); once capacity is abundant, every policy converges near 40!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(1,10,48,W-20), sy=scale(18,40,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let dw='', dg='';
+  for(let k=1;k<=10;k++){
+    dw+=`${k===1?'M':'L'}${sx(k)},${sy(expectedSurvivors(sortPatients(pts,'wsjf'),k))}`;
+    dg+=`${k===1?'M':'L'}${sx(k)},${sy(expectedSurvivors(sortPatients(pts,'green-first'),k))}`;
+  }
+  svg('path',{d:dw,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('path',{d:dg,fill:'none',stroke:COL.terra,'stroke-width':2.2},g);
+  svg('circle',{cx:sx(tm),cy:sy(sw),r:5,fill:COL.teal},g);
+  text(g,W/2,165,'Parallel surgical teams (1 → 10)',{'text-anchor':'middle','font-size':10});
+}
+[rt].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

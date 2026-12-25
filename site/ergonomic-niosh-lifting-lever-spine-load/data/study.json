@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "num": 950,
+    "slug": "ergonomic-niosh-lifting-lever-spine-load",
+    "title": "NIOSH Lifting Equation: Why Holding a Box Far Destroys Backs",
+    "question": "Why does lifting a 20 kg box with arms stretched out feel like crushing your lower spine with 300+ kg of force?",
+    "parent": "MedicineAtlas",
+    "section": "BW",
+    "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "reaches": [
+    {
+      "name": "Close to torso (25 cm)",
+      "hCm": 25
+    },
+    {
+      "name": "Comfortable (30 cm)",
+      "hCm": 30
+    },
+    {
+      "name": "Mid-reach (40 cm)",
+      "hCm": 40
+    },
+    {
+      "name": "Far reach (50 cm)",
+      "hCm": 50
+    },
+    {
+      "name": "Extended arms (63 cm)",
+      "hCm": 63
+    }
+  ]
+}

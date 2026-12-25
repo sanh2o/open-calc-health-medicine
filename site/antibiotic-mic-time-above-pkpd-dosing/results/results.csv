@@ -1,0 +1,6 @@
+name,dosesPerDay,doseMg
+"1×/day (1,500 mg q24h)",1,1500
+"2×/day (750 mg q12h)",2,750
+"3×/day (500 mg q8h)",3,500
+"4×/day (375 mg q6h)",4,375
+"6×/day (250 mg q4h)",6,250

@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Plaque Stenosis Cliff: Why a 50% Artery Block Cuts Flow 94%</title>
+<meta name="description" content="Slide diameter stenosis % to feel the brutal r⁴ collapse">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #941 · Physiology, Diagnostics, Biomechanics &amp; Public Health</div>
+  <h1>Slide diameter stenosis % to feel the brutal r⁴ collapse</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Diameter narrowing (%) <span class="v" id="l-s"></span></label><input id="r-s" type="range" min="0" max="85" step="1" value="40"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Residual flow (1 − s)⁴ vs. naive area (1 − s)²</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { flowFraction, resistanceMultiplier } from './js/model.js';
+renderChrome({"brandMain": "Q ∝ r⁴", "brandSub": "Artery Stenosis", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rs=document.getElementById('r-s');
+function render() {
+  const s=+rs.value, rr=1-s/100, f=flowFraction(s), rm=resistanceMultiplier(s);
+  document.getElementById('l-s').textContent=`${s}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi ${f<0.3?'bad':'good'}"><b>${(f*100).toFixed(2)}%</b><span>Flow left (r⁴)</span></div><div class="kpi warn"><b>${(rr*rr*100).toFixed(1)}%</b><span>Area left (r²)</span></div><div class="kpi bad"><b>${rm.toFixed(1)}×</b><span>Resistance jump</span></div><div class="kpi"><b>${(100-f*100).toFixed(1)}%</b><span>Flow lost</span></div>`;
+  document.getElementById('cc-note').textContent = `Real coronary arteries compensate via downstream vasodilation until stenosis crosses ~70%!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(0,85,48,W-20), sy=scale(0,1,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let d1='', d2=''; for(let x=0;x<=85;x+=2){ const r=1-x/100; d1+=`${x===0?'M':'L'}${sx(x)},${sy(r*r)}`; d2+=`${x===0?'M':'L'}${sx(x)},${sy(Math.pow(r,4))}`; }
+  svg('path',{d:d1,fill:'none',stroke:COL.line2,'stroke-dasharray':'4 3','stroke-width':2},g);
+  svg('path',{d:d2,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(s),cy:sy(f),r:5.5,fill:COL.terra},g);
+  text(g,W/2,165,'Diameter stenosis (0% → 85%) — dashed = area r², solid = flow r⁴',{'text-anchor':'middle','font-size':10});
+}
+[rs].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

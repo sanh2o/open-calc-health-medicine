@@ -1,0 +1,7 @@
+name,stenPct
+"Healthy (0% stenosis)",0
+"Mild (15% narrowing)",15
+"Noticeable (30%)",30
+"Moderate (50%)",50
+"Severe (70%)",70
+"Critical (80%)",80

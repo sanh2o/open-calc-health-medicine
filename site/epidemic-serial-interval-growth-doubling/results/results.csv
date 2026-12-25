@@ -1,0 +1,7 @@
+name,r0,tg
+"Flu-like (R₀=1.5, T=3d)",1.5,3
+"Fast virus (R₀=2.5, T=4d)",2.5,4
+"Medium (R₀=2.5, T=8d)",2.5,8
+"Slow (R₀=2.5, T=12d)",2.5,12
+"Measles-like (R₀=14, T=12d)",14,12
+"Ebola-like (R₀=1.8, T=15d)",1.8,15

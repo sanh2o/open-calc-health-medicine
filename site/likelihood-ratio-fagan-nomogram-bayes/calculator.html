@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · The Fagan Nomogram: Multiply Odds by Likelihood Ratio</title>
+<meta name="description" content="Adjust pre-test probability, sensitivity, and specificity">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #942 · Physiology, Diagnostics, Biomechanics &amp; Public Health</div>
+  <h1>Adjust pre-test probability, sensitivity, and specificity</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Pre-test probability (%) <span class="v" id="l-p"></span></label><input id="r-p" type="range" min="1" max="80" step="1" value="10"></div>
+<div class="ctl"><label>Sensitivity (%) <span class="v" id="l-se"></span></label><input id="r-se" type="range" min="50" max="99.5" step="0.5" value="90"></div>
+<div class="ctl"><label>Specificity (%) <span class="v" id="l-sp"></span></label><input id="r-sp" type="range" min="50" max="99.5" step="0.5" value="95"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Pre-test → Post-test probability curve (positive = teal, negative = gray)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { lrPlus, lrMinus, postTestProb } from './js/model.js';
+renderChrome({"brandMain": "Odds₁ = Odds₀ · LR", "brandSub": "Fagan Bayes", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rp=document.getElementById('r-p'), rse=document.getElementById('r-se'), rsp=document.getElementById('r-sp');
+function render() {
+  const pre=+rp.value/100, se=+rse.value/100, sp=+rsp.value/100;
+  const lp=lrPlus(se,sp), lm=lrMinus(se,sp), pPos=postTestProb(pre,lp), pNeg=postTestProb(pre,lm);
+  document.getElementById('l-p').textContent=`${+rp.value}%`; document.getElementById('l-se').textContent=`${+rse.value}%`; document.getElementById('l-sp').textContent=`${+rsp.value}%`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${lp.toFixed(1)}</b><span>LR+ (pos jump)</span></div><div class="kpi"><b>${lm.toFixed(3)}</b><span>LR− (neg drop)</span></div><div class="kpi warn"><b>${(pPos*100).toFixed(1)}%</b><span>Post-test (+)</span></div><div class="kpi"><b>${(pNeg*100).toFixed(1)}%</b><span>Post-test (−)</span></div>`;
+  document.getElementById('cc-note').textContent = `A positive test with LR+ > 10 strongly rules IN; a negative test with LR− < 0.1 strongly rules OUT!`;
+  const host=clear(document.getElementById('cc')), W=560, H=180, sx=scale(0,1,48,W-20), sy=scale(0,1,145,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let dp='', dn='';
+  for(let x=0.01;x<=0.99;x+=0.02){ dp+=`${x===0.01?'M':'L'}${sx(x)},${sy(postTestProb(x,lp))}`; dn+=`${x===0.01?'M':'L'}${sx(x)},${sy(postTestProb(x,lm))}`; }
+  svg('path',{d:dp,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('path',{d:dn,fill:'none',stroke:COL.line2,'stroke-width':2},g);
+  svg('circle',{cx:sx(pre),cy:sy(pPos),r:5.5,fill:COL.terra},g);
+  text(g,W/2,165,'Pre-test probability (0% → 100%)',{'text-anchor':'middle','font-size':10});
+}
+[rp,rse,rsp].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

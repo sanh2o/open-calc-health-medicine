@@ -1,0 +1,7 @@
+name,sens,spec
+"Weak physical sign",0.6,0.7
+"Rapid antigen test",0.75,0.98
+"Standard lab ELISA",0.9,0.95
+"High-spec PCR",0.92,0.995
+"Troponin rule-out",0.98,0.85
+"Gold-standard combo",0.99,0.99

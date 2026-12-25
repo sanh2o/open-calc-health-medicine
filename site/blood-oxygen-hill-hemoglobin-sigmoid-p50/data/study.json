@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 945,
+    "slug": "blood-oxygen-hill-hemoglobin-sigmoid-p50",
+    "title": "Hemoglobin’s S-Curve: Why 98% SpO₂ Doesn’t Crash Until 60 mmHg",
+    "question": "Why does your blood stay over 90% saturated even at high altitude — then suddenly plunge off a cliff below 60 mmHg?",
+    "parent": "MedicineAtlas",
+    "section": "BW",
+    "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+    "places": [
+      "GLOBAL",
+      "NP",
+      "US"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "states": [
+    {
+      "name": "Resting muscle (vein)",
+      "po2": 40
+    },
+    {
+      "name": "Hard exercise vein",
+      "po2": 20
+    },
+    {
+      "name": "Everest summit (air)",
+      "po2": 43
+    },
+    {
+      "name": "Hypoxia cliff (60)",
+      "po2": 60
+    },
+    {
+      "name": "Mild altitude (80)",
+      "po2": 80
+    },
+    {
+      "name": "Sea level lung (100)",
+      "po2": 100
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The Fagan Nomogram: Multiply Odds by Likelihood Ratio</title>
+<meta name="description" content="How do experienced doctors update a 2% hunch after a 95%-accurate test — in one multiplication with zero fractions?">
+<meta property="og:title" content="The Fagan Nomogram: Multiply Odds by Likelihood Ratio">
+<meta property="og:description" content="How do experienced doctors update a 2% hunch after a 95%-accurate test — in one multiplication with zero fractions?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #942 · Physiology, Diagnostics, Biomechanics &amp; Public Health · MedicineAtlas · GLOBAL · US · GB · IN</div>
+  <h1>How do experienced doctors update a 2% hunch after a 95%-accurate test — in one multiplication with zero fractions?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Post-test probability (%) after a POSITIVE result at 2% pre-test prevalence</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Even a 90% sens / 95% spec test leaves 73% false positives at 2% prevalence!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">LR+, LR−, and post-test probability at 2% and 20% pre-test odds</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Likelihood ratios turn Bayes' messy denominator into pure multiplication — and let doctors stack two independent tests simply as <strong>Odds₀ × LR₁ × LR₂</strong>!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>LR+ = Sens / (1 − Spec)</strong> updates odds in one multiplication.</li><li>Confirming a screening positive with a second independent test multiplies LRs.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { lrPlus, lrMinus, postTestProb } from './js/model.js';
+renderChrome({"brandMain": "Odds₁ = Odds₀ · LR", "brandSub": "Fagan Bayes", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const lrE = lrPlus(0.90, 0.95), pE2 = postTestProb(0.02, lrE), pE20 = postTestProb(0.20, lrE);
+document.getElementById('thesis').innerHTML = `A sharp ELISA test (90% sens, 95% spec, <strong>LR+ = ${lrE.toFixed(1)}</strong>) turns a <strong>2% screening hunch</strong> into just <strong>${(pE2*100).toFixed(1)}%</strong> — yet turns a <strong>20% symptomatic patient</strong> into <strong>${(pE20*100).toFixed(1)}%</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi warn"><b>${lrE.toFixed(1)}</b><span>ELISA LR+</span></div><div class="kpi bad"><b>${(pE2*100).toFixed(1)}%</b><span>Post @ 2% pre</span></div><div class="kpi good"><b>${(pE20*100).toFixed(1)}%</b><span>Post @ 20% pre</span></div><div class="kpi good"><b>${(postTestProb(0.02, lrPlus(0.92,0.995))*100).toFixed(1)}%</b><span>PCR @ 2% pre</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.tests.forEach((t, i) => {
+  const pp = postTestProb(0.02, lrPlus(t.sens, t.spec)), x = 52 + i * 102;
+  svg('rect', { x, y: sy(pp), width: 46, height: Math.max(2, 180 - sy(pp)), rx: 3, fill: pp < 0.5 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, t.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + 23, sy(pp) - 5, `${(pp*100).toFixed(0)}%`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Test</th><th class="n">LR+</th><th class="n">LR−</th><th class="n">Post @ 2%</th><th class="n">Post @ 20%</th></tr></thead><tbody>` + data.tests.map(t => {
+  const lp = lrPlus(t.sens, t.spec), lm = lrMinus(t.sens, t.spec);
+  return `<tr><td>${t.name}</td><td class="n">${lp.toFixed(1)}</td><td class="n">${lm.toFixed(3)}</td><td class="n">${(postTestProb(0.02,lp)*100).toFixed(1)}%</td><td class="n">${(postTestProb(0.20,lp)*100).toFixed(1)}%</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

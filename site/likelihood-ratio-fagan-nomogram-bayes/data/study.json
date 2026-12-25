@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 942,
+    "slug": "likelihood-ratio-fagan-nomogram-bayes",
+    "title": "The Fagan Nomogram: Multiply Odds by Likelihood Ratio",
+    "question": "How do experienced doctors update a 2% hunch after a 95%-accurate test — in one multiplication with zero fractions?",
+    "parent": "MedicineAtlas",
+    "section": "BW",
+    "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "tests": [
+    {
+      "name": "Weak physical sign",
+      "sens": 0.6,
+      "spec": 0.7
+    },
+    {
+      "name": "Rapid antigen test",
+      "sens": 0.75,
+      "spec": 0.98
+    },
+    {
+      "name": "Standard lab ELISA",
+      "sens": 0.9,
+      "spec": 0.95
+    },
+    {
+      "name": "High-spec PCR",
+      "sens": 0.92,
+      "spec": 0.995
+    },
+    {
+      "name": "Troponin rule-out",
+      "sens": 0.98,
+      "spec": 0.85
+    },
+    {
+      "name": "Gold-standard combo",
+      "sens": 0.99,
+      "spec": 0.99
+    }
+  ]
+}

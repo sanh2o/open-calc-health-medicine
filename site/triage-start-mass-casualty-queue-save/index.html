@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Disaster Triage Math: Why Shortest-Critical Beats First-Come</title>
+<meta name="description" content="When one surgeon faces 30 crash victims, how many more lives survive using priority triage vs. first-come-first-served?">
+<meta property="og:title" content="Disaster Triage Math: Why Shortest-Critical Beats First-Come">
+<meta property="og:description" content="When one surgeon faces 30 crash victims, how many more lives survive using priority triage vs. first-come-first-served?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #946 · Physiology, Diagnostics, Biomechanics &amp; Public Health · MedicineAtlas · GLOBAL · US · IN</div>
+  <h1>When one surgeon faces 30 crash victims, how many more lives survive using priority triage vs. first-come-first-served?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Expected survivors (out of 40 patients) with 2 surgical teams by queue policy</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Ordering by urgency ÷ service time (WSJF) outperforms both naive FCFS and Green-first!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Expected survival across 4 scheduling policies (2 teams)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>That is literally why ER doctors, firefighters, and wartime medics do <strong>reverse-intuitive triage</strong> — treating quick saveable Red cases BEFORE slow hopeless Black ones isn't coldness, it's Smith's rule maximizing total lives saved!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>WSJF (urgency / time)</strong> saves strictly more lives than FCFS or Green-first.</li><li>Triage impact narrows rapidly once parallel teams are abundant.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { expandPatients, expectedSurvivors, sortPatients } from './js/model.js';
+renderChrome({"brandMain": "WSJF = p_save / t", "brandSub": "Triage Queue", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const pts = expandPatients(data.cohort);
+const sWsjf = expectedSurvivors(sortPatients(pts, 'wsjf'), 2);
+const sRed = expectedSurvivors(sortPatients(pts, 'red-first'), 2);
+const sFcfs = expectedSurvivors(sortPatients(pts, 'fcfs'), 2);
+const sGrn = expectedSurvivors(sortPatients(pts, 'green-first'), 2);
+document.getElementById('thesis').innerHTML = `With 2 teams facing 40 surge patients, naive <strong>Green-first</strong> saves only <strong>${sGrn.toFixed(1)}</strong> and <strong>FCFS</strong> saves <strong>${sFcfs.toFixed(1)}</strong> — while <strong>START/WSJF priority triage</strong> saves <strong>${sWsjf.toFixed(1)} lives</strong> (<strong>+${(sWsjf-sGrn).toFixed(1)} extra lives</strong> from ordering alone!)`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${sWsjf.toFixed(1)}</b><span>WSJF triage</span></div><div class="kpi good"><b>${sRed.toFixed(1)}</b><span>Red-first</span></div><div class="kpi warn"><b>${sFcfs.toFixed(1)}</b><span>FCFS mix</span></div><div class="kpi bad"><b>${sGrn.toFixed(1)}</b><span>Green-first</span></div>`;
+const W = 680, H = 220, sy = scale(0, 40, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+[['WSJF (λ/t)',sWsjf,COL.teal],['Red-first',sRed,COL.indigo],['FCFS mix',sFcfs,COL.ochre],['Green-first',sGrn,COL.terra]].forEach(([nm,val,col],i)=>{
+  const x = 80 + i * 145;
+  svg('rect', { x, y: sy(val), width: 56, height: Math.max(2, 180 - sy(val)), rx: 3, fill: col }, g);
+  text(g, x + 28, 198, nm, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 28, sy(val) - 5, `${val.toFixed(1)}`, { 'text-anchor': 'middle', 'font-size': 10 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Policy</th><th class="n">Survivors (/40)</th><th class="n">Survival %</th><th class="n">vs Green-first</th></tr></thead><tbody>` + [['WSJF (urgency/min)',sWsjf],['Red-first (urgency)',sRed],['FCFS arrival mix',sFcfs],['Green-first',sGrn]].map(([nm,v])=>`<tr><td>${nm}</td><td class="n">${v.toFixed(2)}</td><td class="n">${(v/40*100).toFixed(1)}%</td><td class="n">+${(v-sGrn).toFixed(2)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

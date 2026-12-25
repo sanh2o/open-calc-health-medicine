@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Radiation Dose Ladder: From Bananas to Chest CTs</title>
+<meta name="description" content="How many bananas (potassium-40) equal one transatlantic flight — or one chest CT scan?">
+<meta property="og:title" content="Radiation Dose Ladder: From Bananas to Chest CTs">
+<meta property="og:description" content="How many bananas (potassium-40) equal one transatlantic flight — or one chest CT scan?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #944 · Physiology, Diagnostics, Biomechanics &amp; Public Health · MedicineAtlas · GLOBAL · US · JP</div>
+  <h1>How many bananas (potassium-40) equal one transatlantic flight — or one chest CT scan?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Ionizing dose (µSv, log₁₀ scale) from 1 banana to annual worker limit</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Each tick mark represents a 10× leap in absorbed biological equivalent dose!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Sievert, Banana Equivalent Dose (BED), and background-year equivalents</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Perspective cures panic AND complacency: a banana emits tiny harmless radiation your body balances homeostatically, while a medically unnecessary CT delivers <strong>70,000×</strong> more!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>1 CT scan (7 mSv) ≈ 70 chest X-rays ≈ 70,000 bananas</strong>.</li><li>Natural background (~3.1 mSv/yr) dwarfs flights and dental X-rays.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { toBananas, backgroundYears, lntExcessRiskPct } from './js/model.js';
+renderChrome({"brandMain": "1 mSv = 10,000 BED", "brandSub": "Sievert Scale", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+document.getElementById('thesis').innerHTML = `A single <strong>chest CT (7,000 µSv)</strong> equals <strong>${toBananas(7000).toLocaleString()} bananas</strong> — or <strong>${backgroundYears(7000).toFixed(1)} years</strong> of normal natural background! Compare that with a <strong>dental X-ray (5 µSv)</strong>, literally just <strong>50 bananas</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>50</b><span>Dental X-ray BED</span></div><div class="kpi good"><b>400</b><span>NY–London flight</span></div><div class="kpi warn"><b>3.1 mSv</b><span>Annual bg (US)</span></div><div class="kpi bad"><b>70,000</b><span>Chest CT BED</span></div>`;
+const W = 680, H = 220, sy = scale(-1, 4.6, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.sources.forEach((s, i) => {
+  const x = 44 + i * 90, ly = Math.log10(s.uSv);
+  svg('rect', { x, y: sy(ly), width: 42, height: Math.max(2, 180 - sy(ly)), rx: 3, fill: s.uSv >= 5000 ? COL.terra : COL.teal }, g);
+  text(g, x + 21, 198, s.name.split(' (')[0].slice(0, 9), { 'text-anchor': 'middle', 'font-size': 9 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Source</th><th class="n">µSv</th><th class="n">Bananas</th><th class="n">Bg Years</th></tr></thead><tbody>` + data.sources.map(s => `<tr><td>${s.name}</td><td class="n">${s.uSv.toLocaleString()}</td><td class="n">${Math.round(toBananas(s.uSv)).toLocaleString()}</td><td class="n">${backgroundYears(s.uSv).toFixed(3)} yr</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

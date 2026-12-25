@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-health-medicine",
   "theme": "Health & medicine",
-  "title": "Health & Medicine Studies (60)",
-  "count": 60,
+  "title": "Health & Medicine Studies (70)",
+  "count": 70,
   "studies": [
     {
       "num": 155,
@@ -1499,6 +1499,263 @@
         "NG"
       ],
       "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 941,
+      "slug": "poiseuille-artery-plaque-stenosis-cliff",
+      "chunk": 85,
+      "section": "BW",
+      "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+      "title": "Plaque Stenosis Cliff: Why a 50% Artery Block Cuts Flow 94%",
+      "question": "If plaque trims just 20% off an artery’s radius, why doesn’t blood flow drop by only 20%?",
+      "hook": "Poiseuille’s fourth-power law Q = π·ΔP·r⁴ / (8ηL)! Shrink radius by 20% (to 0.8r) and flow",
+      "key_stat": "Poiseuille’s fourth-power law Q = π·ΔP·r⁴ / (8ηL)! Shrink radius by 20% (to 0.8r) and flow drops to 41% (−59%). Cut radius in HALF (50% diameter stenosis) and blood flow collapses to 6.25% — a brutal 93.8% loss!",
+      "blurb": "Exact Hagen–Poiseuille laminar artery flow calculator converting diameter stenosis % into residual blood flow and required pressure jump.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 942,
+      "slug": "likelihood-ratio-fagan-nomogram-bayes",
+      "chunk": 85,
+      "section": "BW",
+      "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+      "title": "The Fagan Nomogram: Multiply Odds by Likelihood Ratio",
+      "question": "How do experienced doctors update a 2% hunch after a 95%-accurate test — in one multiplication with zero fractions?",
+      "hook": "Bayes’ theorem collapses to one line in odds form: Post-Odds = Pre-Odds × LR+! A 90% sensitive",
+      "key_stat": "Bayes’ theorem collapses to one line in odds form: Post-Odds = Pre-Odds × LR+! A 90% sensitive, 95% specific test carries LR+ = 18 — turning a 2% pre-test hunch into only 26.9% post-test probability, NOT 95%!",
+      "blurb": "Exact odds-form Bayesian diagnostic updater calculating LR+, LR−, and post-test probability from sensitivity, specificity, and pre-test odds.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 943,
+      "slug": "renal-creatinine-cockcroft-gault-egfr",
+      "chunk": 85,
+      "section": "BW",
+      "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+      "title": "Kidney Clearance: Why Identical Creatinine Means Half the Function",
+      "question": "Why does a 1.0 mg/dL creatinine blood test scream 'healthy' in a 25-year-old athlete — yet warn 'halved clearance' in an 80-year-old?",
+      "hook": "Muscle mass shrinks steadily with age, producing far less creatinine! Under Cockcroft–Gault (70",
+      "key_stat": "Muscle mass shrinks steadily with age, producing far less creatinine! Under Cockcroft–Gault (70 kg), a flat 1.0 mg/dL SCr equals 112 mL/min at age 25, 88 at age 50, and just 58 mL/min at age 80 — nearly HALF the drug clearance!",
+      "blurb": "Cockcroft–Gault creatinine clearance calculator showing why identical lab numbers demand drastically different drug dosing across age and weight.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 944,
+      "slug": "radiation-sievert-ct-scan-vs-banana-dose",
+      "chunk": 85,
+      "section": "BW",
+      "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+      "title": "Radiation Dose Ladder: From Bananas to Chest CTs",
+      "question": "How many bananas (potassium-40) equal one transatlantic flight — or one chest CT scan?",
+      "hook": "Ionizing dose spans 6 orders of magnitude! One banana ≈ 0.1 µSv; a chest X-ray ≈ 100 µSv (1,000",
+      "key_stat": "Ionizing dose spans 6 orders of magnitude! One banana ≈ 0.1 µSv; a chest X-ray ≈ 100 µSv (1,000 bananas); a yearly background ≈ 3,000 µSv (3 mSv); and a chest CT ≈ 7,000 µSv (70,000 bananas ≈ 2.3 years of background)!",
+      "blurb": "Logarithmic ionizing-radiation comparison calculator converting microsieverts into Banana Equivalent Doses (BED) and natural background years.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 945,
+      "slug": "blood-oxygen-hill-hemoglobin-sigmoid-p50",
+      "chunk": 85,
+      "section": "BW",
+      "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+      "title": "Hemoglobin’s S-Curve: Why 98% SpO₂ Doesn’t Crash Until 60 mmHg",
+      "question": "Why does your blood stay over 90% saturated even at high altitude — then suddenly plunge off a cliff below 60 mmHg?",
+      "hook": "Hemoglobin’s cooperativity (Hill n ≈ 2.7, P₅₀ ≈ 27 mmHg) creates a protective flat shelf!",
+      "key_stat": "Hemoglobin’s cooperativity (Hill n ≈ 2.7, P₅₀ ≈ 27 mmHg) creates a protective flat shelf! Arterial O₂ falling from 100 → 60 mmHg barely nudges SpO₂ (97.3% → 90.0%) — then 60 → 30 mmHg slams straight down to 57.5%!",
+      "blurb": "Exact Hill hemoglobin-oxygen dissociation curve calculator modeling p50 shifts (Bohr effect, altitude, exercise, CO poisoning).",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "NP",
+        "US"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 946,
+      "slug": "triage-start-mass-casualty-queue-save",
+      "chunk": 85,
+      "section": "BW",
+      "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+      "title": "Disaster Triage Math: Why Shortest-Critical Beats First-Come",
+      "question": "When one surgeon faces 30 crash victims, how many more lives survive using priority triage vs. first-come-first-served?",
+      "hook": "Classic scheduling math (Smith’s rule / WSJF): treating fast high-saveable 'Red' cases BEFORE",
+      "key_stat": "Classic scheduling math (Smith’s rule / WSJF): treating fast high-saveable 'Red' cases BEFORE hopeless or slow ones slashes cumulative time-to-care! Across a 40-patient illustrative mass-casualty surge, priority ordering saves ~1.6× more lives!",
+      "blurb": "Discrete mass-casualty queueing simulator comparing FCFS, longest-first, and optimal survival-per-minute (Smith's rule) triage.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 947,
+      "slug": "nerve-conduction-myelin-saltatory-speed",
+      "chunk": 85,
+      "section": "BW",
+      "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+      "title": "Myelin vs. Giant Squid Axon: Why Insulation Beats Thickness",
+      "question": "How does a razor-thin human nerve carry signals FASTER than a squid’s giant 500-µm unmyelinated axon?",
+      "hook": "Unmyelinated axon velocity crawls as v ≈ k·√d (~25 m/s even at 500 µm!). Adding myelin",
+      "key_stat": "Unmyelinated axon velocity crawls as v ≈ k·√d (~25 m/s even at 500 µm!). Adding myelin insulation flips the physics to LINEAR v ≈ 6·d (~120 m/s at just 20 µm!) — saving 625× in cross-sectional brain area!",
+      "blurb": "Biophysical cable-theory comparison of √d unmyelinated vs. linear d myelinated saltatory nerve conduction speed and reaction latency.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 948,
+      "slug": "antibiotic-mic-time-above-pkpd-dosing",
+      "chunk": 85,
+      "section": "BW",
+      "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+      "title": "Why You Split Beta-Lactam Doses: Time Above MIC",
+      "question": "If two patients take the exact same total daily antibiotic, why does 3×/day beat 1 giant pill for killing bacteria?",
+      "hook": "Beta-lactam antibiotics are time-dependent! Bacterial killing tracks % of the dosing interval",
+      "key_stat": "Beta-lactam antibiotics are time-dependent! Bacterial killing tracks % of the dosing interval spent ABOVE Minimum Inhibitory Concentration (fT > MIC)! With a 1.5 hr half-life and MIC = 4 mg/L, 1 giant 1,500 mg dose hits just 26.4% fT>MIC — splitting into 3×500 mg leaps to 50.3%, and 6×250 mg reaches 70.9%!",
+      "blurb": "First-order pharmacokinetic decay model comparing single giant bolus vs. split-dose beta-lactam time-above-MIC (% fT > MIC).",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 949,
+      "slug": "epidemic-serial-interval-growth-doubling",
+      "chunk": 85,
+      "section": "BW",
+      "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+      "title": "Epidemic Speed: Why Serial Interval Beats R₀ Early On",
+      "question": "If Disease A and Disease B share the exact same R₀ = 2.5, how can Disease A explode 4× faster?",
+      "hook": "Exponential growth rate r ≈ ln(R₀) / T_g! Two pathogens with identical R₀ = 2.5 have wildly",
+      "key_stat": "Exponential growth rate r ≈ ln(R₀) / T_g! Two pathogens with identical R₀ = 2.5 have wildly different speeds: a 4-day serial interval doubles every 3.0 days (1,000× in 30 days!), while a 12-day interval doubles every 9.1 days!",
+      "blurb": "Exact exponential branching-process doubling-time calculator contrasting basic reproduction number R₀ against generation/serial interval T_g.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 950,
+      "slug": "ergonomic-niosh-lifting-lever-spine-load",
+      "chunk": 85,
+      "section": "BW",
+      "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+      "title": "NIOSH Lifting Equation: Why Holding a Box Far Destroys Backs",
+      "question": "Why does lifting a 20 kg box with arms stretched out feel like crushing your lower spine with 300+ kg of force?",
+      "hook": "Your erector spinae muscle sits only ~5 cm behind the lumbar disc fulcrum! Holding a 20 kg box",
+      "key_stat": "Your erector spinae muscle sits only ~5 cm behind the lumbar disc fulcrum! Holding a 20 kg box 60 cm out multiplies force by a 12:1 lever (240 kgf muscle pull!) — and slashes NIOSH’s Recommended Weight Limit from 23 kg straight down to 9.6 kg!",
+      "blurb": "Simplified NIOSH horizontal-distance multiplier and static lumbar-disc lever torque calculator quantifying safe ergonomic lift limits.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "ochre",
       "status": "published",
       "built_at": "2026-12-25",
       "tab_labels": [

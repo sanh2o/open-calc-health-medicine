@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 947,
+    "slug": "nerve-conduction-myelin-saltatory-speed",
+    "title": "Myelin vs. Giant Squid Axon: Why Insulation Beats Thickness",
+    "question": "How does a razor-thin human nerve carry signals FASTER than a squid’s giant 500-µm unmyelinated axon?",
+    "parent": "MedicineAtlas",
+    "section": "BW",
+    "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "fibers": [
+    {
+      "name": "C pain fiber (unmyel., 1 µm)",
+      "d": 1,
+      "myel": false
+    },
+    {
+      "name": "Aδ cold/sharp (myel., 3 µm)",
+      "d": 3,
+      "myel": true
+    },
+    {
+      "name": "Aβ touch (myel., 10 µm)",
+      "d": 10,
+      "myel": true
+    },
+    {
+      "name": "Aα motor (myel., 20 µm)",
+      "d": 20,
+      "myel": true
+    },
+    {
+      "name": "Squid giant (unmyel., 500 µm)",
+      "d": 500,
+      "myel": false
+    },
+    {
+      "name": "Hypoth. unmyel. for 120 m/s",
+      "d": 11520,
+      "myel": false
+    }
+  ]
+}

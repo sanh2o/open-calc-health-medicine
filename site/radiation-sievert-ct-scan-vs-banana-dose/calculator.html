@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Radiation Dose Ladder: From Bananas to Chest CTs</title>
+<meta name="description" content="Count annual flights, dental X-rays, and chest CT scans">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #944 · Physiology, Diagnostics, Biomechanics &amp; Public Health</div>
+  <h1>Count annual flights, dental X-rays, and chest CT scans</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Long-haul flights / yr <span class="v" id="l-f"></span></label><input id="r-f" type="range" min="0" max="40" step="1" value="4"></div>
+<div class="ctl"><label>Dental X-rays / yr <span class="v" id="l-d"></span></label><input id="r-d" type="range" min="0" max="10" step="1" value="2"></div>
+<div class="ctl"><label>Chest CTs / yr <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="0" max="5" step="1" value="0"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Annual dose breakdown vs. 3,100 µSv natural background (dashed)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { toBananas, backgroundYears, lntExcessRiskPct } from './js/model.js';
+renderChrome({"brandMain": "1 mSv = 10,000 BED", "brandSub": "Sievert Scale", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rf=document.getElementById('r-f'), rd=document.getElementById('r-d'), rc=document.getElementById('r-c');
+function render() {
+  const fl=+rf.value*40, dx=+rd.value*5, ct=+rc.value*7000, tot=fl+dx+ct+3100;
+  document.getElementById('l-f').textContent=+rf.value; document.getElementById('l-d').textContent=+rd.value; document.getElementById('l-c').textContent=+rc.value;
+  document.getElementById('ck').innerHTML = `<div class="kpi warn"><b>${(tot/1000).toFixed(2)} mSv</b><span>Total w/ bg</span></div><div class="kpi"><b>${Math.round(toBananas(fl+dx+ct)).toLocaleString()}</b><span>Extra BED</span></div><div class="kpi ${ct>0?'bad':'good'}"><b>${backgroundYears(fl+dx+ct).toFixed(2)} yr</b><span>Extra bg equiv</span></div><div class="kpi"><b>+${lntExcessRiskPct((fl+dx+ct)/1000).toFixed(3)}%</b><span>Illustrative LNT</span></div>`;
+  document.getElementById('cc-note').textContent = `Medical imaging saves lives when justified; unnecessary repeat CTs dominate human-made ionizing dose!`;
+  const host=clear(document.getElementById('cc')), W=560, H=150, sx=scale(0,Math.max(5000,tot*1.1),115,W-30);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  [['Natural bg',3100,COL.line2],['Flights',fl,COL.teal],['Dental',dx,COL.indigo],['Chest CTs',ct,COL.terra]].forEach(([nm,v,col],i)=>{
+    const y=20+i*28;
+    svg('rect',{x:115,y,width:Math.max(2,sx(v)-115),height:20,rx:3,fill:col},g);
+    text(g,107,y+14,nm,{'text-anchor':'end','font-size':10.5});
+    text(g,sx(v)+6,y+14,`${v.toLocaleString()} µSv`,{'font-size':9.5});
+  });
+}
+[rf,rd,rc].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

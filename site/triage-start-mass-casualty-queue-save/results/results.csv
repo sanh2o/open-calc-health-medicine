@@ -1,0 +1,5 @@
+cls,count,min,decayPerHr
+"Immediate fast",12,12,0.65
+"Immediate slow",8,35,0.55
+"Delayed (Yellow)",12,18,0.12
+"Minimal (Green)",8,6,0.01

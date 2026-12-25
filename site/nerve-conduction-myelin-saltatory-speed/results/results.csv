@@ -1,0 +1,7 @@
+name,d,myel
+"C pain fiber (unmyel., 1 µm)",1,false
+"Aδ cold/sharp (myel., 3 µm)",3,true
+"Aβ touch (myel., 10 µm)",10,true
+"Aα motor (myel., 20 µm)",20,true
+"Squid giant (unmyel., 500 µm)",500,false
+"Hypoth. unmyel. for 120 m/s",11520,false

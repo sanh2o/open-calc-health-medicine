@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 944,
+    "slug": "radiation-sievert-ct-scan-vs-banana-dose",
+    "title": "Radiation Dose Ladder: From Bananas to Chest CTs",
+    "question": "How many bananas (potassium-40) equal one transatlantic flight — or one chest CT scan?",
+    "parent": "MedicineAtlas",
+    "section": "BW",
+    "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "sources": [
+    {
+      "name": "1 banana (K-40)",
+      "uSv": 0.1
+    },
+    {
+      "name": "Dental X-ray",
+      "uSv": 5
+    },
+    {
+      "name": "Transatlantic flight",
+      "uSv": 40
+    },
+    {
+      "name": "Chest X-ray",
+      "uSv": 100
+    },
+    {
+      "name": "Annual US background",
+      "uSv": 3100
+    },
+    {
+      "name": "Chest CT scan",
+      "uSv": 7000
+    },
+    {
+      "name": "Annual radiation worker cap",
+      "uSv": 20000
+    }
+  ]
+}

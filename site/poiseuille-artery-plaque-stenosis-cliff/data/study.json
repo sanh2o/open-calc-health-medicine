@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 941,
+    "slug": "poiseuille-artery-plaque-stenosis-cliff",
+    "title": "Plaque Stenosis Cliff: Why a 50% Artery Block Cuts Flow 94%",
+    "question": "If plaque trims just 20% off an artery’s radius, why doesn’t blood flow drop by only 20%?",
+    "parent": "MedicineAtlas",
+    "section": "BW",
+    "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "stages": [
+    {
+      "name": "Healthy (0% stenosis)",
+      "stenPct": 0
+    },
+    {
+      "name": "Mild (15% narrowing)",
+      "stenPct": 15
+    },
+    {
+      "name": "Noticeable (30%)",
+      "stenPct": 30
+    },
+    {
+      "name": "Moderate (50%)",
+      "stenPct": 50
+    },
+    {
+      "name": "Severe (70%)",
+      "stenPct": 70
+    },
+    {
+      "name": "Critical (80%)",
+      "stenPct": 80
+    }
+  ]
+}

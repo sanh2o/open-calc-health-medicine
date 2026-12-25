@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 949,
+    "slug": "epidemic-serial-interval-growth-doubling",
+    "title": "Epidemic Speed: Why Serial Interval Beats R₀ Early On",
+    "question": "If Disease A and Disease B share the exact same R₀ = 2.5, how can Disease A explode 4× faster?",
+    "parent": "MedicineAtlas",
+    "section": "BW",
+    "section_name": "Physiology, Diagnostics, Biomechanics & Public Health",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pathogens": [
+    {
+      "name": "Flu-like (R₀=1.5, T=3d)",
+      "r0": 1.5,
+      "tg": 3
+    },
+    {
+      "name": "Fast virus (R₀=2.5, T=4d)",
+      "r0": 2.5,
+      "tg": 4
+    },
+    {
+      "name": "Medium (R₀=2.5, T=8d)",
+      "r0": 2.5,
+      "tg": 8
+    },
+    {
+      "name": "Slow (R₀=2.5, T=12d)",
+      "r0": 2.5,
+      "tg": 12
+    },
+    {
+      "name": "Measles-like (R₀=14, T=12d)",
+      "r0": 14,
+      "tg": 12
+    },
+    {
+      "name": "Ebola-like (R₀=1.8, T=15d)",
+      "r0": 1.8,
+      "tg": 15
+    }
+  ]
+}

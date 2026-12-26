@@ -1,0 +1,7 @@
+label,sRatio,note
+"0.1× K_m",0.1,"First-order linear"
+"0.5× K_m",0.5,"Sub-saturated"
+"1.0× K_m",1,"Exact 50% V_max"
+"2.0× K_m",2,"66.7% saturated"
+"5.0× K_m",5,"83.3% saturated"
+"10× K_m",10,"Zero-order wall"

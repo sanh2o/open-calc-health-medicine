@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-health-medicine",
   "theme": "Health & medicine",
-  "title": "Health & Medicine Studies (70)",
-  "count": 70,
+  "title": "Health & Medicine Studies (80)",
+  "count": 80,
   "studies": [
     {
       "num": 155,
@@ -1758,6 +1758,265 @@
       "tone": "ochre",
       "status": "published",
       "built_at": "2026-12-25",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1041,
+      "slug": "herd-immunity-threshold-vaccine-efficacy-ve",
+      "chunk": 95,
+      "section": "CG",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+      "title": "Herd Immunity Threshold: Why Imperfect Vaccines Hit 100% Walls",
+      "question": "If a virus has R₀ = 4 and a vaccine blocks 80% of transmission, what share of the population must be vaccinated to stop spread?",
+      "hook": "Classic critical vaccination fraction p_c = (1 − 1/R₀) / VE! For R₀ = 4 (75% raw threshold), a",
+      "key_stat": "Classic critical vaccination fraction p_c = (1 − 1/R₀) / VE! For R₀ = 4 (75% raw threshold), a 90% vaccine needs 83.3% coverage — drop VE to 70% and herd immunity literally becomes impossible (>100% needed)!",
+      "blurb": "Textbook epidemic threshold calculator linking basic reproduction number R₀, transmission-blocking efficacy VE, and critical vaccination coverage.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1042,
+      "slug": "clinical-trial-sample-size-power-cohen-d-sq",
+      "chunk": 95,
+      "section": "CG",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+      "title": "Clinical Trial Sample Size: The Brutal 1 / d² Law",
+      "question": "Why does detecting a small 0.2σ drug effect require 16× more patients per arm than a bold 0.8σ effect?",
+      "hook": "Two-arm 80% power, α = 0.05 (two-sided): n per arm ≈ 15.7 / d²! Large effect (d = 0.8) → just",
+      "key_stat": "Two-arm 80% power, α = 0.05 (two-sided): n per arm ≈ 15.7 / d²! Large effect (d = 0.8) → just 25 patients/arm; medium (d = 0.5) → 63/arm; small (d = 0.2) → 393/arm; tiny (d = 0.1) → 1,570/arm!",
+      "blurb": "Exact two-sample normal power formula calculator showing sample size per arm surging as 1 / (Cohen's d)².",
+      "parent": "TrialWatch",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1043,
+      "slug": "basal-metabolic-rate-mifflin-st-jeor-tdee",
+      "chunk": 95,
+      "section": "CG",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+      "title": "Human Basal Metabolism: Why Your Brain & Organs Burn 70% at Rest",
+      "question": "If you lie completely motionless in bed all day, how many watts does a human body radiate compared to a glowing light bulb?",
+      "hook": "Mifflin–St Jeor puts a 75 kg, 175 cm, 30-yr-old adult at ~1,724 kcal/day resting — roughly 83",
+      "key_stat": "Mifflin–St Jeor puts a 75 kg, 175 cm, 30-yr-old adult at ~1,724 kcal/day resting — roughly 83 Watts nonstop! Even moderate exercise only multiplies total daily energy by 1.55×, leaving resting metabolism ~65% of your burn!",
+      "blurb": "Mifflin–St Jeor BMR and TDEE calculator expressing human metabolic power in both kcal/day and continuous Watts.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1044,
+      "slug": "qaly-icer-cost-effectiveness-willingness",
+      "chunk": 95,
+      "section": "CG",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+      "title": "QALY & ICER: How Health Systems Decide Which Drugs Are Worth Paying For",
+      "question": "If a new drug extends life by 4 months and costs $60,000 more, how does the ICER compare to NICE's £30k/QALY benchmark?",
+      "hook": "Incremental Cost-Effectiveness Ratio = ΔCost ÷ ΔQALY! Paying $60k for 0.33 healthy years puts",
+      "key_stat": "Incremental Cost-Effectiveness Ratio = ΔCost ÷ ΔQALY! Paying $60k for 0.33 healthy years puts ICER at $180,000/QALY — 6× above a $30k/QALY threshold, squeezing out 6× more health elsewhere in a fixed budget!",
+      "blurb": "Health-economics ICER calculator combining survival gain, quality-of-life utility weight (0–1), and incremental cost vs. willingness-to-pay thresholds.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1045,
+      "slug": "hospital-bed-occupancy-erlang-turnaway-85pct",
+      "chunk": 95,
+      "section": "CG",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+      "title": "Why Hospitals Melt Down Past 85% Bed Occupancy (Erlang-B)",
+      "question": "If an ICU has 10 beds and 8.5 are full on average, why do emergency patients get turned away far more often than in a 40-bed unit at 85%?",
+      "hook": "Exact Erlang-B blocking probability proves small units face brutal variance! At 85% utilization",
+      "key_stat": "Exact Erlang-B blocking probability proves small units face brutal variance! At 85% utilization (a = 0.85·c), a 5-bed ICU turns away 22.1% of arrivals — a 10-bed ICU turns away 14.5% — a 40-bed ICU drops all the way to 4.4%!",
+      "blurb": "Exact Erlang-B loss-system calculator modeling hospital/ICU bed turn-away probability across ward sizes and occupancy levels.",
+      "parent": "HospitalSim",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1046,
+      "slug": "roc-curve-precision-recall-rare-disease-trap",
+      "chunk": 95,
+      "section": "CG",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+      "title": "Why a 99%-Accurate AI Fails on Rare Diseases (ROC vs. Precision)",
+      "question": "If a medical screening AI hits 99% sensitivity AND 99% specificity, why are 9 out of 10 positive alarms false on a 1-in-1,000 disease?",
+      "hook": "Bayes base-rate math! With prevalence = 0.1% (1/1,000), a 99%/99% test catches ~1 true case and",
+      "key_stat": "Bayes base-rate math! With prevalence = 0.1% (1/1,000), a 99%/99% test catches ~1 true case and triggers ~10 false alarms — Positive Predictive Value (Precision) collapses to just 9.0%, even though ROC looks spotless!",
+      "blurb": "Diagnostic Bayes calculator contrasting ROC metrics (sensitivity, specificity) against real-world precision (PPV) across prevalence rates.",
+      "parent": "MedScopeWorkbench",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1047,
+      "slug": "allometric-kleiber-3-4-drug-dose-scaling",
+      "chunk": 95,
+      "section": "CG",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+      "title": "Kleiber's 3/4 Law: Why Elephants Take Less Drug per kg Than Mice",
+      "question": "If an elephant weighs 150,000× more than a mouse, why would scaling a mouse drug dose straight by weight kill the elephant?",
+      "hook": "Metabolic rate scales as M^(0.75) (Kleiber's law)! Relative to a 70 kg human, a 25 g mouse",
+      "key_stat": "Metabolic rate scales as M^(0.75) (Kleiber's law)! Relative to a 70 kg human, a 25 g mouse burns 7.3× MORE energy and clears drugs 7.3× FASTER per kg — while a 4,000 kg elephant needs 2.7× LESS per kg!",
+      "blurb": "Allometric M^(3/4) metabolic and drug-dose scaling calculator from a 25 g mouse to a 4-ton elephant.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1048,
+      "slug": "anesthesia-bmi-lean-body-weight-dosing-gap",
+      "chunk": 95,
+      "section": "CG",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+      "title": "Anesthesia Dosing: Why Total Body Weight Overdoses High-BMI Patients",
+      "question": "When a patient doubles in weight from 70 kg to 140 kg, why does lean body weight only climb ~35% — NOT 100%?",
+      "hook": "Janmahasatian's clinical Lean Body Weight equation puts a 175 cm male at 56.5 kg LBW at 70 kg",
+      "key_stat": "Janmahasatian's clinical Lean Body Weight equation puts a 175 cm male at 56.5 kg LBW at 70 kg TBW — double TBW to 140 kg (BMI 45.7) and LBW reaches just 78.6 kg! Hydrophilic drug dosing by TBW would overdose by +78%!",
+      "blurb": "Janmahasatian clinical Lean Body Weight (LBW) calculator comparing total body weight vs. lean compartment dosing for anesthesia.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1049,
+      "slug": "michaelis-menten-enzyme-saturation-km-vmax",
+      "chunk": 95,
+      "section": "CG",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+      "title": "Michaelis–Menten Kinetics: Why Overdosed Drugs Hit a Zero-Order Cliff",
+      "question": "Why does doubling a drug concentration past K_m barely speed up liver clearance — turning safe decay into dangerous accumulation?",
+      "hook": "Classic enzyme velocity v = V_max · [S] / (K_m + [S])! Below K_m, clearance doubles with dose",
+      "key_stat": "Classic enzyme velocity v = V_max · [S] / (K_m + [S])! Below K_m, clearance doubles with dose (first-order!). Past 10× K_m, enzymes saturate at >91% of V_max — extra drug piles up linearly like cars trapped behind one toll booth!",
+      "blurb": "Michaelis–Menten saturable enzyme-kinetics calculator showing reaction rate, % saturation, and apparent clearance drop vs. substrate concentration.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1050,
+      "slug": "hearing-decibel-osha-3db-exchange-time-cut",
+      "chunk": 95,
+      "section": "CG",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+      "title": "NIOSH Noise Dose: Why Every +3 dB Cuts Safe Listening Time in Half",
+      "question": "If 85 dB is safe for a full 8-hour workday, how many minutes at a 103 dB concert match that exact same ear-damage dose?",
+      "hook": "Decibels are logarithmic! Under the physics-exact NIOSH 3 dB energy-exchange rule, every +3 dB",
+      "key_stat": "Decibels are logarithmic! Under the physics-exact NIOSH 3 dB energy-exchange rule, every +3 dB doubles sound energy and HALVES safe duration: 85 dB = 8 hr → 91 dB = 2 hr → 97 dB = 30 min → 103 dB = just 7.5 MINUTES!",
+      "blurb": "NIOSH/WHO 3 dB exchange-rate noise-dose calculator contrasting physics-exact safe exposure time against the looser OSHA 5 dB rule.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-26",
       "tab_labels": [
         "Overview",
         "Calculator",

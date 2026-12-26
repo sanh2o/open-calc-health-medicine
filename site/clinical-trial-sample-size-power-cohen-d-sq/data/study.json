@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1042,
+    "slug": "clinical-trial-sample-size-power-cohen-d-sq",
+    "title": "Clinical Trial Sample Size: The Brutal 1 / d² Law",
+    "question": "Why does detecting a small 0.2σ drug effect require 16× more patients per arm than a bold 0.8σ effect?",
+    "parent": "TrialWatch",
+    "section": "CG",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "effects": [
+    {
+      "name": "Huge (d=1.0)",
+      "d": 1.0,
+      "note": "Clear breakthrough"
+    },
+    {
+      "name": "Large (d=0.8)",
+      "d": 0.8,
+      "note": "Cohen benchmark"
+    },
+    {
+      "name": "Medium (d=0.5)",
+      "d": 0.5,
+      "note": "Typical phase 3"
+    },
+    {
+      "name": "Modest (d=0.3)",
+      "d": 0.3,
+      "note": "Incremental gain"
+    },
+    {
+      "name": "Small (d=0.2)",
+      "d": 0.2,
+      "note": "Large RCT needed"
+    },
+    {
+      "name": "Tiny (d=0.1)",
+      "d": 0.1,
+      "note": "Mega-trial scale"
+    }
+  ]
+}

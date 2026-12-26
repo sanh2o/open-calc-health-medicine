@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1041,
+    "slug": "herd-immunity-threshold-vaccine-efficacy-ve",
+    "title": "Herd Immunity Threshold: Why Imperfect Vaccines Hit 100% Walls",
+    "question": "If a virus has R₀ = 4 and a vaccine blocks 80% of transmission, what share of the population must be vaccinated to stop spread?",
+    "parent": "MedicineAtlas",
+    "section": "CG",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "pathogens": [
+    {
+      "name": "Seasonal flu (R₀=1.4)",
+      "r0": 1.4,
+      "ve": 0.5
+    },
+    {
+      "name": "COVID-19 orig (R₀=2.8)",
+      "r0": 2.8,
+      "ve": 0.8
+    },
+    {
+      "name": "Smallpox (R₀=5)",
+      "r0": 5.0,
+      "ve": 0.9
+    },
+    {
+      "name": "Polio (R₀=6)",
+      "r0": 6.0,
+      "ve": 0.95
+    },
+    {
+      "name": "Mumps (R₀=10)",
+      "r0": 10.0,
+      "ve": 0.88
+    },
+    {
+      "name": "Measles (R₀=15)",
+      "r0": 15.0,
+      "ve": 0.97
+    }
+  ]
+}

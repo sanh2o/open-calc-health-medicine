@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Human Basal Metabolism: Why Your Brain &amp; Organs Burn 70% at Rest</title>
+<meta name="description" content="Adjust body mass, height, age, and activity factor">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1043 · Biostatistics, Physiology, Hospitals &amp; Public Health II</div>
+  <h1>Adjust body mass, height, age, and activity factor</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Weight (kg) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="45" max="125" step="5" value="75"></div>
+<div class="ctl"><label>Height (cm) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="150" max="200" step="5" value="175"></div>
+<div class="ctl"><label>Age (years) <span class="v" id="l-a"></span></label><input id="r-a" type="range" min="18" max="80" step="2" value="30"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">Calories / day across resting (1.0×) → endurance athlete (1.9×)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { mifflinBmr, kcalDayToWatts, tdeeKcal } from './js/model.js';
+renderChrome({"brandMain": "10m + 6.25h − 5a + s", "brandSub": "BMR & TDEE", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rw=document.getElementById('r-w'), rh=document.getElementById('r-h'), ra=document.getElementById('r-a');
+function render() {
+  const w=+rw.value, h=+rh.value, a=+ra.value, b=mifflinBmr(w,h,a,true);
+  document.getElementById('l-w').textContent=`${w} kg`; document.getElementById('l-h').textContent=`${h} cm`; document.getElementById('l-a').textContent=`${a} yr`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${b.toFixed(0)} kcal</b><span>BMR (male)</span></div><div class="kpi warn"><b>${kcalDayToWatts(b).toFixed(0)} W</b><span>Resting Watts</span></div><div class="kpi"><b>${(b*1.2).toFixed(0)}</b><span>Sedentary TDEE</span></div><div class="kpi"><b>${mifflinBmr(w,h,a,false).toFixed(0)}</b><span>BMR (female)</span></div>`;
+  document.getElementById('cc-note').textContent = `A 2,065 kcal/day person radiates exactly 100 Watts — explaining why crowded lecture halls heat up without a furnace!`;
+  const host=clear(document.getElementById('cc')), W=560, H=160, sx=scale(0,Math.max(3500,b*2),100,W-25);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  [['BMR (1.0×)',b,COL.indigo],['Desk (1.2×)',b*1.2,COL.teal],['Active (1.55×)',b*1.55,COL.ochre],['Athlete (1.9×)',b*1.9,COL.terra]].forEach(([nm,val,col],i)=>{
+    const y=18+i*32;
+    svg('rect',{x:100,y,width:Math.max(3,sx(val)-100),height:22,rx:3,fill:col},g);
+    text(g,92,y+15,nm,{'text-anchor':'end','font-size':10});
+    text(g,sx(val)+6,y+15,`${val.toFixed(0)} kcal`,{'font-size':9.5});
+  });
+}
+[rw,rh,ra].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

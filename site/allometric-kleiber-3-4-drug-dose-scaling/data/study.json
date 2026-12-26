@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "num": 1047,
+    "slug": "allometric-kleiber-3-4-drug-dose-scaling",
+    "title": "Kleiber's 3/4 Law: Why Elephants Take Less Drug per kg Than Mice",
+    "question": "If an elephant weighs 150,000× more than a mouse, why would scaling a mouse drug dose straight by weight kill the elephant?",
+    "parent": "MedicineAtlas",
+    "section": "CG",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "animals": [
+    {
+      "name": "Mouse (25 g)",
+      "massKg": 0.025
+    },
+    {
+      "name": "Rat (250 g)",
+      "massKg": 0.25
+    },
+    {
+      "name": "Rabbit (2 kg)",
+      "massKg": 2.0
+    },
+    {
+      "name": "Human (70 kg)",
+      "massKg": 70.0
+    },
+    {
+      "name": "Horse (500 kg)",
+      "massKg": 500.0
+    },
+    {
+      "name": "Elephant (4,000 kg)",
+      "massKg": 4000.0
+    }
+  ]
+}

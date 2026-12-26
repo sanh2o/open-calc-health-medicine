@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Clinical Trial Sample Size: The Brutal 1 / d² Law</title>
+<meta name="description" content="Why does detecting a small 0.2σ drug effect require 16× more patients per arm than a bold 0.8σ effect?">
+<meta property="og:title" content="Clinical Trial Sample Size: The Brutal 1 / d² Law">
+<meta property="og:description" content="Why does detecting a small 0.2σ drug effect require 16× more patients per arm than a bold 0.8σ effect?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1042 · Biostatistics, Physiology, Hospitals &amp; Public Health II · TrialWatch · GLOBAL · US · EU</div>
+  <h1>Why does detecting a small 0.2σ drug effect require 16× more patients per arm than a bold 0.8σ effect?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Patients required PER ARM (80% power, two-sided α = 0.05) vs. Cohen&#x27;s d</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Halving the expected effect size quadruples trial size, budget, and recruitment time!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Sample size per arm and total two-arm RCT enrollment (80% vs. 90% power)</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Lehr's quick rule of thumb — 16 / d² — belongs taped beside every lab bench: tiny real effects vanish completely inside small noisy samples!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>n/arm ≈ 15.7 / d²</strong> (80% power, α = 0.05).</li><li><strong>d = 0.2</strong> demands <strong>16× more patients</strong> than <strong>d = 0.8</strong>.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { sampleSizePerArm, totalTrialN } from './js/model.js';
+renderChrome({"brandMain": "n ≈ 16 / d²", "brandSub": "Trial Sample Size", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const n08 = Math.ceil(sampleSizePerArm(0.8)), n02 = Math.ceil(sampleSizePerArm(0.2)), n01 = Math.ceil(sampleSizePerArm(0.1));
+document.getElementById('thesis').innerHTML = `Standard <strong>80% power, α = 0.05</strong> collapses to one ruthless law: <strong>n ≈ 15.7 / d² per arm</strong>! A bold <strong>d = 0.8</strong> trial needs only <strong>${n08} patients/arm</strong>. Drop to a subtle <strong>d = 0.2</strong> effect and enrollment rockets <strong>16×</strong> to <strong>${n02}/arm</strong> — and <strong>d = 0.1</strong> hits <strong>${n01.toLocaleString()}/arm!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${n08} / arm</b><span>Large (d = 0.8)</span></div><div class="kpi warn"><b>${Math.ceil(sampleSizePerArm(0.5))} / arm</b><span>Medium (d = 0.5)</span></div><div class="kpi bad"><b>${n02} / arm</b><span>Small (d = 0.2)</span></div><div class="kpi bad"><b>${n01.toLocaleString()} / arm</b><span>Tiny (d = 0.1)</span></div>`;
+const W = 680, H = 220, sy = scale(0, 1700, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.effects.forEach((ef, i) => {
+  const n = Math.ceil(sampleSizePerArm(ef.d)), x = 52 + i * 102;
+  svg('rect', { x, y: sy(n), width: 46, height: Math.max(2, 180 - sy(n)), rx: 3, fill: n > 200 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, `d=${ef.d}`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(n) - 5, `${n}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Effect size</th><th class="n">80% / arm</th><th class="n">80% Total</th><th class="n">90% / arm</th><th>Scale</th></tr></thead><tbody>` + data.effects.map(ef => {
+  const n80 = Math.ceil(sampleSizePerArm(ef.d)), n90 = Math.ceil(sampleSizePerArm(ef.d, 1.95996, 1.28155));
+  return `<tr><td>${ef.name}</td><td class="n">${n80.toLocaleString()}</td><td class="n">${(2*n80).toLocaleString()}</td><td class="n">${n90.toLocaleString()}</td><td>${ef.note}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

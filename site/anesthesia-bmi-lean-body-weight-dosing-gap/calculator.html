@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · Anesthesia Dosing: Why Total Body Weight Overdoses High-BMI Patients</title>
+<meta name="description" content="Adjust patient weight and height (illustrative clinical physics only)">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1048 · Biostatistics, Physiology, Hospitals &amp; Public Health II</div>
+  <h1>Adjust patient weight and height (illustrative clinical physics only)</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Total weight (kg) <span class="v" id="l-w"></span></label><input id="r-w" type="range" min="50" max="170" step="5" value="110"></div>
+<div class="ctl"><label>Height (cm) <span class="v" id="l-h"></span></label><input id="r-h" type="range" min="150" max="200" step="5" value="175"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">TBW vs. Male LBW curve across 50 → 170 kg</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { bmi, janmaLbwMale, janmaLbwFemale, tbwOverdosePct } from './js/model.js';
+renderChrome({"brandMain": "LBW_m = 9270·W / (6680 + 216·BMI)", "brandSub": "Lean Body Weight", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rw=document.getElementById('r-w'), rh=document.getElementById('r-h');
+function render() {
+  const w=+rw.value, h=+rh.value/100, b=bmi(w,h), lb=janmaLbwMale(w,h), ov=tbwOverdosePct(w,h,70);
+  document.getElementById('l-w').textContent=`${w} kg`; document.getElementById('l-h').textContent=`${rh.value} cm`;
+  document.getElementById('ck').innerHTML = `<div class="kpi good"><b>${lb.toFixed(1)} kg</b><span>Male LBW</span></div><div class="kpi"><b>${janmaLbwFemale(w,h).toFixed(1)} kg</b><span>Female LBW</span></div><div class="kpi warn"><b>BMI ${b.toFixed(1)}</b><span>Body mass index</span></div><div class="kpi ${ov>25?'bad':'good'}"><b>${ov>=0?'+':''}${ov.toFixed(1)}%</b><span>TBW overdose gap</span></div>`;
+  document.getElementById('cc-note').textContent = `Educational illustration only — real anesthesia dosing integrates age, organ function, and drug lipophilicity.`;
+  const host=clear(document.getElementById('cc')), W=560, H=170, sx=scale(50,170,48,W-20), sy=scale(0,180,135,22);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  let dt='', dl=''; for(let wx=50;wx<=170;wx+=10){dt+=`${wx===50?'M':'L'}${sx(wx)},${sy(wx)}`; dl+=`${wx===50?'M':'L'}${sx(wx)},${sy(janmaLbwMale(wx,h))}`;}
+  svg('path',{d:dt,fill:'none',stroke:COL.line2,'stroke-width':2,'stroke-dasharray':'4 3'},g);
+  svg('path',{d:dl,fill:'none',stroke:COL.teal,'stroke-width':2.5},g);
+  svg('circle',{cx:sx(w),cy:sy(lb),r:5.5,fill:COL.terra},g);
+  text(g,W/2,155,'Total body weight (50 → 170 kg)',{'text-anchor':'middle','font-size':10});
+}
+[rw,rh].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

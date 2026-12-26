@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why Hospitals Melt Down Past 85% Bed Occupancy (Erlang-B)</title>
+<meta name="description" content="If an ICU has 10 beds and 8.5 are full on average, why do emergency patients get turned away far more often than in a 40-bed unit at 85%?">
+<meta property="og:title" content="Why Hospitals Melt Down Past 85% Bed Occupancy (Erlang-B)">
+<meta property="og:description" content="If an ICU has 10 beds and 8.5 are full on average, why do emergency patients get turned away far more often than in a 40-bed unit at 85%?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1045 · Biostatistics, Physiology, Hospitals &amp; Public Health II · HospitalSim · GLOBAL · GB · US · IN</div>
+  <h1>If an ICU has 10 beds and 8.5 are full on average, why do emergency patients get turned away far more often than in a 40-bed unit at 85%?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Emergency turn-away / overflow probability (%) at 85% offered load</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Exact iterative Erlang-B recurrence; zero overflow risk requires empty buffer beds!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Bed count, offered load (Erlangs), turn-away %, and carried occupancy %</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Splitting one 40-bed ICU into four separate 10-bed specialty silos triples emergency turn-aways instantaneously — pure statistical pooling physics!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li>At <strong>85% load</strong>, turn-away drops <strong>22.1% (5 beds) → 4.4% (40 beds) → 1.8% (80 beds)</strong>.</li><li>Empty buffer beds aren't waste — they absorb Poisson arrival bursts.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { erlangB, effectiveOccupancy } from './js/model.js';
+renderChrome({"brandMain": "B(c, a) Erlang-B", "brandSub": "ICU Bed Cliff", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const b5 = erlangB(5, 4.25), b10 = erlangB(10, 8.5), b40 = erlangB(40, 34), b80 = erlangB(80, 68);
+document.getElementById('thesis').innerHTML = `Accountants demand '95% full beds!' — queueing math screams danger! At <strong>85% offered load</strong>, a <strong>5-bed ICU</strong> turns away <strong>${fmt.pct(b5,1)}</strong> of arrivals! Pooling into a single <strong>40-bed wing</strong> slashes blocking to <strong>${fmt.pct(b40,1)}</strong> (and <strong>${fmt.pct(b80,1)}</strong> at 80 beds!) — without buying one extra bed!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${fmt.pct(b5,1)}</b><span>5-bed turn-away</span></div><div class="kpi bad"><b>${fmt.pct(b10,1)}</b><span>10-bed turn-away</span></div><div class="kpi warn"><b>${fmt.pct(b40,1)}</b><span>40-bed turn-away</span></div><div class="kpi good"><b>${fmt.pct(b80,1)}</b><span>80-bed pooled</span></div>`;
+const W = 680, H = 220, sy = scale(0, 0.30, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.wards.forEach((w, i) => {
+  const blk = erlangB(w.beds, w.beds * w.util), x = 60 + i * 120;
+  svg('rect', { x, y: sy(blk), width: 52, height: Math.max(2, 180 - sy(blk)), rx: 3, fill: blk > 0.1 ? COL.terra : COL.teal }, g);
+  text(g, x + 26, 198, `${w.beds} beds`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 26, sy(blk) - 5, fmt.pct(blk, 1), { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Unit</th><th class="n">Beds c</th><th class="n">Load a</th><th class="n">Block %</th><th class="n">Carried occ</th></tr></thead><tbody>` + data.wards.map(w => `<tr><td>${w.name}</td><td class="n">${w.beds}</td><td class="n">${(w.beds*w.util).toFixed(1)}</td><td class="n">${fmt.pct(erlangB(w.beds,w.beds*w.util),2)}</td><td class="n">${fmt.pct(effectiveOccupancy(w.beds,w.beds*w.util),1)}</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

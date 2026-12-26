@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>NIOSH Noise Dose: Why Every +3 dB Cuts Safe Listening Time in Half</title>
+<meta name="description" content="If 85 dB is safe for a full 8-hour workday, how many minutes at a 103 dB concert match that exact same ear-damage dose?">
+<meta property="og:title" content="NIOSH Noise Dose: Why Every +3 dB Cuts Safe Listening Time in Half">
+<meta property="og:description" content="If 85 dB is safe for a full 8-hour workday, how many minutes at a 103 dB concert match that exact same ear-damage dose?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1050 · Biostatistics, Physiology, Hospitals &amp; Public Health II · MedicineAtlas · GLOBAL · US · EU</div>
+  <h1>If 85 dB is safe for a full 8-hour workday, how many minutes at a 103 dB concert match that exact same ear-damage dose?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>NIOSH safe exposure duration (minutes, capped 480) across 85 → 109 dB</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Every +10 dB is a 10× jump in acoustic power — slashing safe time by 10.1×!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Exact NIOSH 3 dB vs. OSHA 5 dB safe exposure times</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>NIOSH uses 3 dB (exact physics doubling!) while US OSHA legal enforcement kept 5 dB (created in 1970 for intermittent industrial noise) — which drastically under-protects constant headphones and concerts!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Every +3 dB doubles sound energy</strong> and cuts safe time in half.</li><li><strong>103 dB concert = 7.5 min</strong> daily budget under NIOSH.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { safeHoursNiosh, safeHoursOsha, dailyDosePct } from './js/model.js';
+renderChrome({"brandMain": "T = 8h / 2^((L−85)/3)", "brandSub": "NIOSH Noise Dose", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const m100 = safeHoursNiosh(100) * 60, m103 = safeHoursNiosh(103) * 60, m109 = safeHoursNiosh(109) * 60;
+document.getElementById('thesis').innerHTML = `Your ears track <strong>total acoustic energy</strong>! Safe for <strong>8 hours at 85 dB</strong>? Jump to a <strong>100 dB chainsaw</strong> and your entire day's budget burns out in <strong>${m100.toFixed(0)} min</strong>! A <strong>103 dB concert</strong> maxes out in <strong>${m103.toFixed(1)} min</strong> — and <strong>109 dB</strong> in just <strong>${m109.toFixed(1)} min!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>480 min</b><span>85 dB (8 hr)</span></div><div class="kpi warn"><b>${m100.toFixed(0)} min</b><span>100 dB chainsaw</span></div><div class="kpi bad"><b>${m103.toFixed(1)} min</b><span>103 dB concert</span></div><div class="kpi bad"><b>${m109.toFixed(1)} min</b><span>109 dB peak</span></div>`;
+const W = 680, H = 220, sy = scale(0, 500, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.levels.forEach((lv, i) => {
+  const mins = Math.min(480, safeHoursNiosh(lv.db) * 60), x = 52 + i * 102;
+  svg('rect', { x, y: sy(mins), width: 46, height: Math.max(2, 180 - sy(mins)), rx: 3, fill: mins < 60 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, `${lv.db} dB`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(mins) - 5, `${mins < 10 ? mins.toFixed(1) : mins.toFixed(0)}m`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Source</th><th class="n">dB(A)</th><th class="n">NIOSH (3 dB)</th><th class="n">OSHA (5 dB)</th><th class="n">1 hr dose (NIOSH)</th></tr></thead><tbody>` + data.levels.map(lv => {
+  const mn = safeHoursNiosh(lv.db)*60, mo = safeHoursOsha(lv.db)*60;
+  return `<tr><td>${lv.name}</td><td class="n">${lv.db}</td><td class="n">${mn < 10 ? mn.toFixed(1)+' m' : mn.toFixed(0)+' m'}</td><td class="n">${mo.toFixed(0)} m</td><td class="n">${dailyDosePct(lv.db,1,'niosh').toFixed(0)}%</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

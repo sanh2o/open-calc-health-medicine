@@ -1,0 +1,7 @@
+name,r0,ve
+"Seasonal flu (R₀=1.4)",1.4,0.5
+"COVID-19 orig (R₀=2.8)",2.8,0.8
+"Smallpox (R₀=5)",5,0.9
+"Polio (R₀=6)",6,0.95
+"Mumps (R₀=10)",10,0.88
+"Measles (R₀=15)",15,0.97

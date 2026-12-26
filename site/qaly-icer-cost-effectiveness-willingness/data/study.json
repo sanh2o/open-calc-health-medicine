@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1044,
+    "slug": "qaly-icer-cost-effectiveness-willingness",
+    "title": "QALY & ICER: How Health Systems Decide Which Drugs Are Worth Paying For",
+    "question": "If a new drug extends life by 4 months and costs $60,000 more, how does the ICER compare to NICE's £30k/QALY benchmark?",
+    "parent": "MedicineAtlas",
+    "section": "CG",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "interventions": [
+    {
+      "name": "Childhood vaccine",
+      "dCost": 80,
+      "dYrs": 0.4,
+      "qol": 0.95
+    },
+    {
+      "name": "Generic statin",
+      "dCost": 1500,
+      "dYrs": 0.5,
+      "qol": 0.85
+    },
+    {
+      "name": "Cataract surgery",
+      "dCost": 2500,
+      "dYrs": 1.2,
+      "qol": 0.3
+    },
+    {
+      "name": "Modest cancer drug",
+      "dCost": 60000,
+      "dYrs": 0.5,
+      "qol": 0.67
+    },
+    {
+      "name": "Ultra-rare biologic",
+      "dCost": 250000,
+      "dYrs": 0.6,
+      "qol": 0.7
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 1046,
+    "slug": "roc-curve-precision-recall-rare-disease-trap",
+    "title": "Why a 99%-Accurate AI Fails on Rare Diseases (ROC vs. Precision)",
+    "question": "If a medical screening AI hits 99% sensitivity AND 99% specificity, why are 9 out of 10 positive alarms false on a 1-in-1,000 disease?",
+    "parent": "MedScopeWorkbench",
+    "section": "CG",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "prevalences": [
+    {
+      "name": "Ultra-rare (0.01%)",
+      "prevPct": 0.01
+    },
+    {
+      "name": "Rare (0.1%)",
+      "prevPct": 0.1
+    },
+    {
+      "name": "Uncommon (1%)",
+      "prevPct": 1.0
+    },
+    {
+      "name": "Symptomatic (5%)",
+      "prevPct": 5.0
+    },
+    {
+      "name": "High-risk clinic (20%)",
+      "prevPct": 20.0
+    },
+    {
+      "name": "Outbreak ward (50%)",
+      "prevPct": 50.0
+    }
+  ]
+}

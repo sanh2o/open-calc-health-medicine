@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1043,
+    "slug": "basal-metabolic-rate-mifflin-st-jeor-tdee",
+    "title": "Human Basal Metabolism: Why Your Brain & Organs Burn 70% at Rest",
+    "question": "If you lie completely motionless in bed all day, how many watts does a human body radiate compared to a glowing light bulb?",
+    "parent": "MedicineAtlas",
+    "section": "CG",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "activities": [
+    {
+      "name": "Coma / pure rest (1.0×)",
+      "mult": 1.0,
+      "note": "Pure BMR"
+    },
+    {
+      "name": "Sedentary desk (1.2×)",
+      "mult": 1.2,
+      "note": "Office day"
+    },
+    {
+      "name": "Light active (1.375×)",
+      "mult": 1.375,
+      "note": "1–3x/wk walk"
+    },
+    {
+      "name": "Moderate (1.55×)",
+      "mult": 1.55,
+      "note": "3–5x/wk sport"
+    },
+    {
+      "name": "Very active (1.725×)",
+      "mult": 1.725,
+      "note": "Hard training"
+    },
+    {
+      "name": "Endurance athlete (1.9×)",
+      "mult": 1.9,
+      "note": "Heavy manual"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "num": 1045,
+    "slug": "hospital-bed-occupancy-erlang-turnaway-85pct",
+    "title": "Why Hospitals Melt Down Past 85% Bed Occupancy (Erlang-B)",
+    "question": "If an ICU has 10 beds and 8.5 are full on average, why do emergency patients get turned away far more often than in a 40-bed unit at 85%?",
+    "parent": "HospitalSim",
+    "section": "CG",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "wards": [
+    {
+      "name": "Small ICU (5 beds)",
+      "beds": 5,
+      "util": 0.85
+    },
+    {
+      "name": "Standard ICU (10 beds)",
+      "beds": 10,
+      "util": 0.85
+    },
+    {
+      "name": "Large ICU (20 beds)",
+      "beds": 20,
+      "util": 0.85
+    },
+    {
+      "name": "Wing (40 beds)",
+      "beds": 40,
+      "util": 0.85
+    },
+    {
+      "name": "Pooled hub (80 beds)",
+      "beds": 80,
+      "util": 0.85
+    }
+  ]
+}

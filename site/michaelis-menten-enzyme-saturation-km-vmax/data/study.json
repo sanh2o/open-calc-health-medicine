@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "num": 1049,
+    "slug": "michaelis-menten-enzyme-saturation-km-vmax",
+    "title": "Michaelis–Menten Kinetics: Why Overdosed Drugs Hit a Zero-Order Cliff",
+    "question": "Why does doubling a drug concentration past K_m barely speed up liver clearance — turning safe decay into dangerous accumulation?",
+    "parent": "MedicineAtlas",
+    "section": "CG",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+    "places": [
+      "GLOBAL"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "concs": [
+    {
+      "label": "0.1× K_m",
+      "sRatio": 0.1,
+      "note": "First-order linear"
+    },
+    {
+      "label": "0.5× K_m",
+      "sRatio": 0.5,
+      "note": "Sub-saturated"
+    },
+    {
+      "label": "1.0× K_m",
+      "sRatio": 1.0,
+      "note": "Exact 50% V_max"
+    },
+    {
+      "label": "2.0× K_m",
+      "sRatio": 2.0,
+      "note": "66.7% saturated"
+    },
+    {
+      "label": "5.0× K_m",
+      "sRatio": 5.0,
+      "note": "83.3% saturated"
+    },
+    {
+      "label": "10× K_m",
+      "sRatio": 10.0,
+      "note": "Zero-order wall"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Herd Immunity Threshold: Why Imperfect Vaccines Hit 100% Walls</title>
+<meta name="description" content="If a virus has R₀ = 4 and a vaccine blocks 80% of transmission, what share of the population must be vaccinated to stop spread?">
+<meta property="og:title" content="Herd Immunity Threshold: Why Imperfect Vaccines Hit 100% Walls">
+<meta property="og:description" content="If a virus has R₀ = 4 and a vaccine blocks 80% of transmission, what share of the population must be vaccinated to stop spread?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1041 · Biostatistics, Physiology, Hospitals &amp; Public Health II · MedicineAtlas · GLOBAL · IN · US · EU</div>
+  <h1>If a virus has R₀ = 4 and a vaccine blocks 80% of transmission, what share of the population must be vaccinated to stop spread?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Coverage needed (%) adjusting for vaccine efficacy VE (red &gt; 100% = impossible!)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Illustrative textbook R₀ and transmission-blocking VE; real vaccines often reduce severe disease more than infection.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">R₀, raw herd threshold, VE, and adjusted critical vaccination coverage</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Even a tiny 3% leak in measles immunity turns a 93.3% herd-immunity target into 96.2% — explaining why localized pockets of lower vaccination spark real outbreaks fast!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>p_c = (1 − 1/R₀) / VE</strong> turns modest VE drops into <strong>&gt;100% walls</strong>.</li><li><strong>Measles (R₀=15, VE=97%)</strong> demands <strong>96.2%</strong> coverage.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { rawHitPct, criticalCoveragePct, effectiveR } from './js/model.js';
+renderChrome({"brandMain": "p_c = (1 − 1/R₀) / VE", "brandSub": "Herd Immunity", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const mCov = criticalCoveragePct(15, 0.97), mumpCov = criticalCoveragePct(10, 0.88);
+document.getElementById('thesis').innerHTML = `With <strong>Measles (R₀ = 15)</strong>, even a <strong>97%-effective</strong> vaccine requires <strong>${mCov.toFixed(1)}%</strong> coverage to halt outbreaks! Drop VE to 88% on <strong>Mumps (R₀ = 10)</strong> and herd immunity demands <strong>${mumpCov.toFixed(1)}% (impossible via vaccine alone!)</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${rawHitPct(1.4).toFixed(0)}%</b><span>Flu raw HIT</span></div><div class="kpi warn"><b>${criticalCoveragePct(2.8,0.8).toFixed(0)}%</b><span>R₀=2.8, VE=80%</span></div><div class="kpi bad"><b>${mumpCov.toFixed(0)}%</b><span>Mumps adj. cov.</span></div><div class="kpi bad"><b>${mCov.toFixed(1)}%</b><span>Measles adj. cov.</span></div>`;
+const W = 680, H = 220, sy = scale(0, 115, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 45, y1: sy(100), x2: W - 20, y2: sy(100), stroke: COL.terra, 'stroke-dasharray': '4 3' }, g);
+data.pathogens.forEach((p, i) => {
+  const cv = criticalCoveragePct(p.r0, p.ve), x = 52 + i * 102;
+  svg('rect', { x, y: sy(Math.min(115, cv)), width: 46, height: Math.max(2, 180 - sy(Math.min(115, cv))), rx: 3, fill: cv > 100 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, p.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(Math.min(115, cv)) - 5, `${cv.toFixed(0)}%`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Pathogen</th><th class="n">R₀</th><th class="n">Raw HIT</th><th class="n">VE</th><th class="n">Adj. Cov.</th></tr></thead><tbody>` + data.pathogens.map(p => `<tr><td>${p.name}</td><td class="n">${p.r0}</td><td class="n">${rawHitPct(p.r0).toFixed(1)}%</td><td class="n">${fmt.pct(p.ve,0)}</td><td class="n">${criticalCoveragePct(p.r0,p.ve).toFixed(1)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Anesthesia Dosing: Why Total Body Weight Overdoses High-BMI Patients</title>
+<meta name="description" content="When a patient doubles in weight from 70 kg to 140 kg, why does lean body weight only climb ~35% — NOT 100%?">
+<meta property="og:title" content="Anesthesia Dosing: Why Total Body Weight Overdoses High-BMI Patients">
+<meta property="og:description" content="When a patient doubles in weight from 70 kg to 140 kg, why does lean body weight only climb ~35% — NOT 100%?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1048 · Biostatistics, Physiology, Hospitals &amp; Public Health II · MedicineAtlas · GLOBAL · US · IN</div>
+  <h1>When a patient doubles in weight from 70 kg to 140 kg, why does lean body weight only climb ~35% — NOT 100%?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total Body Weight (slate) vs. Janmahasatian Lean Body Weight (teal, 1.75 m male)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Most extra mass beyond BMI 25 enters adipose tissue, so cardiac output and lean clearance grow sub-linearly!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">TBW, BMI, male/female LBW, and hydrophilic TBW overdose % vs. 70 kg ref</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Even 99% of textbook 'weight-based' dosing hides geometry: water-soluble induction drugs fill blood & muscle (LBW), not adipose fat — making naive TBW scaling bend sharply past BMI 30!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>70 → 140 kg TBW (+100%)</strong> raises male LBW by only <strong>+39%</strong>.</li><li>Naive TBW dosing scales <strong>~44% higher</strong> per kg lean mass at 140 kg.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { bmi, janmaLbwMale, janmaLbwFemale, tbwOverdosePct } from './js/model.js';
+renderChrome({"brandMain": "LBW_m = 9270·W / (6680 + 216·BMI)", "brandSub": "Lean Body Weight", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const l70 = janmaLbwMale(70, 1.75), l140 = janmaLbwMale(140, 1.75), ov = tbwOverdosePct(140, 1.75, 70);
+document.getElementById('thesis').innerHTML = `Double a 1.75 m male's weight from <strong>70 → 140 kg</strong> and <strong>Janmahasatian LBW</strong> only climbs from <strong>${l70.toFixed(1)} kg</strong> to <strong>${l140.toFixed(1)} kg (+${((l140/l70-1)*100).toFixed(0)}%)</strong>! Blindly dosing water-soluble drugs (like propofol induction or opioids) on total body weight risks a <strong>+${ov.toFixed(0)}% relative overdose!</strong>`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${l70.toFixed(1)} kg</b><span>LBW @ 70 kg</span></div><div class="kpi warn"><b>${l140.toFixed(1)} kg</b><span>LBW @ 140 kg</span></div><div class="kpi bad"><b>+${ov.toFixed(0)}%</b><span>TBW overdose @140</span></div><div class="kpi"><b>${(l140/140*100).toFixed(0)}%</b><span>Lean share @140</span></div>`;
+const W = 680, H = 220, sy = scale(0, 165, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.weights.forEach((w, i) => {
+  const lb = janmaLbwMale(w.kg, w.hM), x = 50 + i * 102;
+  svg('rect', { x, y: sy(w.kg), width: 24, height: Math.max(2, 180 - sy(w.kg)), rx: 3, fill: COL.line2 }, g);
+  svg('rect', { x: x + 28, y: sy(lb), width: 24, height: Math.max(2, 180 - sy(lb)), rx: 3, fill: COL.teal }, g);
+  text(g, x + 26, 198, `${w.kg} kg`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 40, sy(lb) - 4, `${lb.toFixed(0)}`, { 'text-anchor': 'middle', 'font-size': 9 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Weight</th><th class="n">BMI</th><th class="n">Male LBW</th><th class="n">Female LBW</th><th class="n">TBW vs 70kg</th></tr></thead><tbody>` + data.weights.map(w => `<tr><td>${w.label}</td><td class="n">${bmi(w.kg,w.hM).toFixed(1)}</td><td class="n">${janmaLbwMale(w.kg,w.hM).toFixed(1)} kg</td><td class="n">${janmaLbwFemale(w.kg,w.hM).toFixed(1)} kg</td><td class="n">+${Math.max(0,tbwOverdosePct(w.kg,w.hM,70)).toFixed(0)}%</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

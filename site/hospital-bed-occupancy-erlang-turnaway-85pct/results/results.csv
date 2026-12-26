@@ -1,0 +1,6 @@
+name,beds,util
+"Small ICU (5 beds)",5,0.85
+"Standard ICU (10 beds)",10,0.85
+"Large ICU (20 beds)",20,0.85
+"Wing (40 beds)",40,0.85
+"Pooled hub (80 beds)",80,0.85

@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Kleiber&#x27;s 3/4 Law: Why Elephants Take Less Drug per kg Than Mice</title>
+<meta name="description" content="If an elephant weighs 150,000× more than a mouse, why would scaling a mouse drug dose straight by weight kill the elephant?">
+<meta property="og:title" content="Kleiber&#x27;s 3/4 Law: Why Elephants Take Less Drug per kg Than Mice">
+<meta property="og:description" content="If an elephant weighs 150,000× more than a mouse, why would scaling a mouse drug dose straight by weight kill the elephant?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1047 · Biostatistics, Physiology, Hospitals &amp; Public Health II · MedicineAtlas · GLOBAL</div>
+  <h1>If an elephant weighs 150,000× more than a mouse, why would scaling a mouse drug dose straight by weight kill the elephant?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Required dose per kg relative to a 70 kg human (Human = 1.00×, M^(−0.25) law)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Remember the infamous 1962 Tusko elephant LSD error — naive linear mg/kg scaling is dangerously wrong!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Body mass, mg/kg multiplier vs. human, and human equivalent of 10 mg/kg animal dose</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Every mammal from a 3 g shrew to a 100-ton whale gets roughly 1 billion heartbeats — Kleiber's M^(3/4) metabolic fractal controls heart rate, lifespan, and drug dosing together!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>Mouse (25 g)</strong> needs <strong>7.3× more mg/kg</strong> than a 70 kg human.</li><li><strong>Elephant (4 t)</strong> needs just <strong>36%</strong> of the human mg/kg dose.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { kleiberRelativeRate, dosePerKgRatioVsHuman, humanEquivDoseMgKg } from './js/model.js';
+renderChrome({"brandMain": "Dose ∝ M^(0.75)", "brandSub": "Kleiber Scaling", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const mMouse = dosePerKgRatioVsHuman(0.025, 70), mEle = dosePerKgRatioVsHuman(4000, 70);
+document.getElementById('thesis').innerHTML = `Because metabolic clearance scales with <strong>M^(0.75)</strong> instead of mass <strong>M¹</strong>, dose per kg falls like <strong>M^(−0.25)</strong>! A <strong>25 g mouse</strong> clears drugs <strong>${mMouse.toFixed(1)}× faster per kg</strong> than humans — while a <strong>4-ton elephant</strong> needs just <strong>${fmt.pct(mEle,0)}</strong> of the human mg/kg dose!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${mMouse.toFixed(1)}×</b><span>Mouse / human mg/kg</span></div><div class="kpi warn"><b>${dosePerKgRatioVsHuman(0.25).toFixed(1)}×</b><span>Rat / human mg/kg</span></div><div class="kpi"><b>1.00×</b><span>Human (70 kg)</span></div><div class="kpi good"><b>${mEle.toFixed(2)}×</b><span>Elephant / human</span></div>`;
+const W = 680, H = 220, sy = scale(0, 8.2, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 45, y1: sy(1), x2: W - 20, y2: sy(1), stroke: COL.line2, 'stroke-dasharray': '4 3' }, g);
+data.animals.forEach((an, i) => {
+  const rat = dosePerKgRatioVsHuman(an.massKg, 70), x = 52 + i * 102;
+  svg('rect', { x, y: sy(rat), width: 46, height: Math.max(2, 180 - sy(rat)), rx: 3, fill: rat > 2 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, an.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(rat) - 5, `${rat.toFixed(2)}×`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Species</th><th class="n">Mass kg</th><th class="n">mg/kg vs Human</th><th class="n">HED of 10 mg/kg</th></tr></thead><tbody>` + data.animals.map(an => `<tr><td>${an.name}</td><td class="n">${an.massKg}</td><td class="n">${dosePerKgRatioVsHuman(an.massKg).toFixed(2)}×</td><td class="n">${humanEquivDoseMgKg(10,an.massKg).toFixed(2)} mg/kg</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

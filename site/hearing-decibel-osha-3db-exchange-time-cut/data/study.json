@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "num": 1050,
+    "slug": "hearing-decibel-osha-3db-exchange-time-cut",
+    "title": "NIOSH Noise Dose: Why Every +3 dB Cuts Safe Listening Time in Half",
+    "question": "If 85 dB is safe for a full 8-hour workday, how many minutes at a 103 dB concert match that exact same ear-damage dose?",
+    "parent": "MedicineAtlas",
+    "section": "CG",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "levels": [
+    {
+      "name": "Quiet factory (85 dB)",
+      "db": 85
+    },
+    {
+      "name": "Lawnmower (91 dB)",
+      "db": 91
+    },
+    {
+      "name": "Subway scream (94 dB)",
+      "db": 94
+    },
+    {
+      "name": "Chainsaw (100 dB)",
+      "db": 100
+    },
+    {
+      "name": "Rock concert (103 dB)",
+      "db": 103
+    },
+    {
+      "name": "Front-row jet (109 dB)",
+      "db": 109
+    }
+  ]
+}

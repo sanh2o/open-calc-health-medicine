@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "num": 1048,
+    "slug": "anesthesia-bmi-lean-body-weight-dosing-gap",
+    "title": "Anesthesia Dosing: Why Total Body Weight Overdoses High-BMI Patients",
+    "question": "When a patient doubles in weight from 70 kg to 140 kg, why does lean body weight only climb ~35% — NOT 100%?",
+    "parent": "MedicineAtlas",
+    "section": "CG",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health II",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "weights": [
+    {
+      "label": "60 kg (BMI 19.6)",
+      "kg": 60,
+      "hM": 1.75
+    },
+    {
+      "label": "75 kg (BMI 24.5)",
+      "kg": 75,
+      "hM": 1.75
+    },
+    {
+      "label": "90 kg (BMI 29.4)",
+      "kg": 90,
+      "hM": 1.75
+    },
+    {
+      "label": "110 kg (BMI 35.9)",
+      "kg": 110,
+      "hM": 1.75
+    },
+    {
+      "label": "130 kg (BMI 42.4)",
+      "kg": 130,
+      "hM": 1.75
+    },
+    {
+      "label": "150 kg (BMI 49.0)",
+      "kg": 150,
+      "hM": 1.75
+    }
+  ]
+}

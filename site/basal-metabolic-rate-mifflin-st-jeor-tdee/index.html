@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Human Basal Metabolism: Why Your Brain &amp; Organs Burn 70% at Rest</title>
+<meta name="description" content="If you lie completely motionless in bed all day, how many watts does a human body radiate compared to a glowing light bulb?">
+<meta property="og:title" content="Human Basal Metabolism: Why Your Brain &amp; Organs Burn 70% at Rest">
+<meta property="og:description" content="If you lie completely motionless in bed all day, how many watts does a human body radiate compared to a glowing light bulb?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1043 · Biostatistics, Physiology, Hospitals &amp; Public Health II · MedicineAtlas · GLOBAL · US · IN</div>
+  <h1>If you lie completely motionless in bed all day, how many watts does a human body radiate compared to a glowing light bulb?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total Daily Energy Expenditure (kcal/day) for 75 kg, 175 cm, 30 yr male</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Resting organs (~83 W nonstop) dominate total calorie burn across almost every lifestyle!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Activity multiplier, TDEE (kcal/day), continuous Watts, and resting share %</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Divide any kcal/day by 20.65 to get Watts: 2,065 kcal/day equals exact 100 Watts! That means a packed subway car holding 1,000 commuters outputs 100 kW of body heat!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>2,065 kcal/day ≈ 100 W</strong> — human metabolism matches a classic bulb.</li><li>Even moderately active people burn <strong>~65%</strong> of calories purely at rest.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { mifflinBmr, kcalDayToWatts, tdeeKcal } from './js/model.js';
+renderChrome({"brandMain": "10m + 6.25h − 5a + s", "brandSub": "BMR & TDEE", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const bmr = mifflinBmr(75, 175, 30, true), w = kcalDayToWatts(bmr), mod = tdeeKcal(75, 175, 30, true, 1.55);
+document.getElementById('thesis').innerHTML = `Doing literally nothing in bed, a 75 kg adult burns <strong>${bmr.toFixed(0)} kcal/day</strong> — running continuously like an <strong>${w.toFixed(0)}-Watt incandescent bulb!</strong> Even with 4 workouts/week (1.55×), basal organs still drive <strong>${fmt.pct(1/1.55,0)}</strong> of daily burn (<strong>${mod.toFixed(0)} kcal</strong>).`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>${bmr.toFixed(0)} kcal</b><span>Resting BMR</span></div><div class="kpi warn"><b>${w.toFixed(0)} W</b><span>Continuous power</span></div><div class="kpi"><b>${mod.toFixed(0)} kcal</b><span>Moderate TDEE</span></div><div class="kpi good"><b>${fmt.pct(1/1.55,0)}</b><span>BMR share @1.55×</span></div>`;
+const W = 680, H = 220, sy = scale(0, 3600, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.activities.forEach((ac, i) => {
+  const t = bmr * ac.mult, x = 52 + i * 102;
+  svg('rect', { x, y: sy(t), width: 46, height: Math.max(2, 180 - sy(t)), rx: 3, fill: i === 0 ? COL.indigo : COL.teal }, g);
+  text(g, x + 23, 198, ac.name.split(' ')[0], { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(t) - 5, `${Math.round(t)}`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Activity</th><th class="n">Mult</th><th class="n">TDEE kcal</th><th class="n">Avg Watts</th><th class="n">BMR share</th></tr></thead><tbody>` + data.activities.map(ac => {
+  const t = bmr * ac.mult;
+  return `<tr><td>${ac.name}</td><td class="n">${ac.mult}×</td><td class="n">${t.toFixed(0)}</td><td class="n">${kcalDayToWatts(t).toFixed(0)} W</td><td class="n">${fmt.pct(1/ac.mult,0)}</td></tr>`;
+}).join('') + `</tbody>`;
+</script>
+</body></html>

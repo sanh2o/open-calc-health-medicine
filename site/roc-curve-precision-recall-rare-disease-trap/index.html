@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Why a 99%-Accurate AI Fails on Rare Diseases (ROC vs. Precision)</title>
+<meta name="description" content="If a medical screening AI hits 99% sensitivity AND 99% specificity, why are 9 out of 10 positive alarms false on a 1-in-1,000 disease?">
+<meta property="og:title" content="Why a 99%-Accurate AI Fails on Rare Diseases (ROC vs. Precision)">
+<meta property="og:description" content="If a medical screening AI hits 99% sensitivity AND 99% specificity, why are 9 out of 10 positive alarms false on a 1-in-1,000 disease?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1046 · Biostatistics, Physiology, Hospitals &amp; Public Health II · MedScopeWorkbench · GLOBAL · US · IN</div>
+  <h1>If a medical screening AI hits 99% sensitivity AND 99% specificity, why are 9 out of 10 positive alarms false on a 1-in-1,000 disease?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters…</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Positive Predictive Value / Precision (%) for a 99% sens / 99% spec AI test</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Sensitivity and specificity never change — ONLY prevalence shifts, dragging precision from 1% → 99%!</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Prevalence, PPV (Precision), NPV, and false alarms per 1 true catch</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Even a tiny 1% false-positive rate destroys mass screening when a disease affects 1 in 1,000 — because you run 999 healthy tests for every 1 sick person!</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style='margin:0;padding-left:18px'><li><strong>99% sens / 99% spec</strong> at <strong>0.1% prevalence</strong> = <strong>9.0% precision</strong> (~10 false alarms per catch!).</li><li>Always read <strong>Precision–Recall</strong>, not just ROC-AUC, on rare conditions.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ppvPct, falsePosPerTruePos, npvPct } from './js/model.js';
+renderChrome({"brandMain": "PPV = Se·p / (Se·p + (1−Sp)(1−p))", "brandSub": "Rare-Disease Trap", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const p01 = ppvPct(0.1, 0.99, 0.99), p1 = ppvPct(1, 0.99, 0.99), p50 = ppvPct(50, 0.99, 0.99);
+document.getElementById('thesis').innerHTML = `Lock an AI at <strong>99% sensitivity &amp; 99% specificity</strong>! Screen a <strong>0.1% rare disease</strong> and precision crashes to <strong>${p01.toFixed(1)}%</strong> — <strong>${falsePosPerTruePos(0.1,0.99,0.99).toFixed(1)} false alarms</strong> per real case! Deploy the exact same AI in a <strong>50% outbreak ward</strong> and precision leaps to <strong>${p50.toFixed(1)}%</strong>!`;
+document.getElementById('kpis').innerHTML = `<div class="kpi bad"><b>${ppvPct(0.01).toFixed(1)}%</b><span>PPV @ 0.01% prev</span></div><div class="kpi bad"><b>${p01.toFixed(1)}%</b><span>PPV @ 0.1% prev</span></div><div class="kpi warn"><b>${p1.toFixed(1)}%</b><span>PPV @ 1% prev</span></div><div class="kpi good"><b>${p50.toFixed(1)}%</b><span>PPV @ 50% prev</span></div>`;
+const W = 680, H = 220, sy = scale(0, 100, 180, 24);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+data.prevalences.forEach((pv, i) => {
+  const val = ppvPct(pv.prevPct, 0.99, 0.99), x = 52 + i * 102;
+  svg('rect', { x, y: sy(val), width: 46, height: Math.max(2, 180 - sy(val)), rx: 3, fill: val < 60 ? COL.terra : COL.teal }, g);
+  text(g, x + 23, 198, `${pv.prevPct}%`, { 'text-anchor': 'middle', 'font-size': 10 });
+  text(g, x + 23, sy(val) - 5, `${val.toFixed(0)}%`, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>Setting</th><th class="n">Prevalence</th><th class="n">PPV (Prec.)</th><th class="n">NPV</th><th class="n">FP per 1 TP</th></tr></thead><tbody>` + data.prevalences.map(pv => `<tr><td>${pv.name}</td><td class="n">${pv.prevPct}%</td><td class="n">${ppvPct(pv.prevPct).toFixed(2)}%</td><td class="n">${npvPct(pv.prevPct).toFixed(3)}%</td><td class="n">${falsePosPerTruePos(pv.prevPct).toFixed(1)}×</td></tr>`).join('') + `</tbody>`;
+</script>
+</body></html>

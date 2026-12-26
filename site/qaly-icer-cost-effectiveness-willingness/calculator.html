@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calculator · QALY &amp; ICER: How Health Systems Decide Which Drugs Are Worth Paying For</title>
+<meta name="description" content="Test an intervention&#x27;s extra cost, survival years, and quality weight">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero" style="padding-bottom:0">
+  <div class="kicker">Interactive Lab · #1044 · Biostatistics, Physiology, Hospitals &amp; Public Health II</div>
+  <h1>Test an intervention&#x27;s extra cost, survival years, and quality weight</h1>
+</section>
+<div class="calc">
+  <aside class="card side">
+<div class="ctl"><label>Extra cost ΔCost ($k) <span class="v" id="l-c"></span></label><input id="r-c" type="range" min="5" max="250" step="5" value="60"></div>
+<div class="ctl"><label>Life years gained <span class="v" id="l-y"></span></label><input id="r-y" type="range" min="0.1" max="5.0" step="0.1" value="0.8"></div>
+<div class="ctl"><label>QoL utility (0–1) <span class="v" id="l-q"></span></label><input id="r-q" type="range" min="0.2" max="1.0" step="0.05" value="0.75"></div>
+  </aside>
+  <section>
+    <div class="kpis" id="ck" style="margin-bottom:16px"></div>
+    <div class="card panel">
+      <h3 id="cc-title">ICER vs. common willingness-to-pay thresholds ($30k / $50k / $100k)</h3>
+      <div id="cc"></div>
+      <p class="small" style="margin:8px 0 0;color:var(--ink2)" id="cc-note"></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { qalyGain, icerUsdPerQaly, maxFairPrice } from './js/model.js';
+renderChrome({"brandMain": "ICER = ΔCost / ΔQALY", "brandSub": "QALY & ICER", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "calc", "footerHtml": "<span>Zero-LLM browser math · URL-synced parameters</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const params = new URLSearchParams(location.search);
+document.querySelectorAll('input[type="range"],select').forEach((el, i) => {
+  const key = el.id || `p${i}`;
+  if (params.has(key)) {
+    const v = params.get(key);
+    if (el.tagName === 'SELECT') {
+      if ([...el.options].some((o) => o.value === v)) el.value = v;
+    } else if (Number.isFinite(Number(v))) {
+      const num = Number(v);
+      const lo = el.min === '' ? -Infinity : Number(el.min);
+      const hi = el.max === '' ? Infinity : Number(el.max);
+      el.value = String(Math.min(hi, Math.max(lo, num)));
+    }
+  }
+});
+const rc=document.getElementById('r-c'), ry=document.getElementById('r-y'), rq=document.getElementById('r-q');
+function render() {
+  const c=+rc.value*1000, y=+ry.value, q=+rq.value;
+  const dq=qalyGain(y,q), ic=icerUsdPerQaly(c,y,q), fair=maxFairPrice(y,q,50000);
+  document.getElementById('l-c').textContent=`$${rc.value}k`; document.getElementById('l-y').textContent=`${y.toFixed(1)} yr`; document.getElementById('l-q').textContent=q.toFixed(2);
+  document.getElementById('ck').innerHTML = `<div class="kpi ${ic>50000?'bad':'good'}"><b>$${Math.round(ic/1000)}k</b><span>ICER / QALY</span></div><div class="kpi"><b>${dq.toFixed(2)}</b><span>QALYs gained</span></div><div class="kpi warn"><b>$${Math.round(fair/1000)}k</b><span>Fair @$50k WTP</span></div><div class="kpi"><b>${(ic/50000).toFixed(1)}×</b><span>vs $50k cap</span></div>`;
+  document.getElementById('cc-note').textContent = `Every dollar spent above threshold inside a capped health budget displaces higher-value care from other patients!`;
+  const host=clear(document.getElementById('cc')), W=560, H=160, sx=scale(0,Math.max(120,Math.min(350,ic/1000*1.15)),110,W-30);
+  const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},host);
+  [['UK NICE £30k',30,COL.teal],['Mid $50k',50,COL.indigo],['US $100k',100,COL.ochre],['Your drug',Math.min(350,ic/1000),COL.terra]].forEach(([nm,val,col],i)=>{
+    const yy=18+i*32;
+    svg('rect',{x:110,y:yy,width:Math.max(3,sx(val)-110),height:22,rx:3,fill:col},g);
+    text(g,102,yy+15,nm,{'text-anchor':'end','font-size':10});
+    text(g,sx(val)+6,yy+15,`$${val.toFixed(0)}k`,{'font-size':9.5});
+  });
+}
+[rc,ry,rq].forEach(x=>{x.addEventListener('input',render);x.addEventListener('change',render);});
+render();
+;(() => {
+  const sync = () => {
+    const qs = new URLSearchParams();
+    document.querySelectorAll('input[type="range"],select').forEach((el, i) => qs.set(el.id || `p${i}`, el.value));
+    if ([...qs.keys()].length) history.replaceState(null, '', `?${qs.toString()}`);
+  };
+  document.querySelectorAll('input[type="range"],select').forEach((el) => {
+    el.addEventListener('input', sync);
+    el.addEventListener('change', sync);
+  });
+})();
+</script>
+</body></html>

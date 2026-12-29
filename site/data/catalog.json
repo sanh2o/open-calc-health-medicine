@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-health-medicine",
   "theme": "Health & medicine",
-  "title": "Health & Medicine Studies (80)",
-  "count": 80,
+  "title": "Health & Medicine Studies (90)",
+  "count": 90,
   "studies": [
     {
       "num": 155,
@@ -2017,6 +2017,276 @@
       "tone": "terra",
       "status": "published",
       "built_at": "2026-12-26",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1141,
+      "slug": "henderson-hasselbalch-blood-ph-bicarbonate",
+      "chunk": 105,
+      "section": "CQ",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+      "title": "Henderson–Hasselbalch Blood pH: The Exact 20:1 Ratio Keeping Us Alive",
+      "question": "How do your lungs and kidneys hold arterial blood pH inside a razor-thin 7.35–7.45 window when metabolism dumps acid nonstop?",
+      "hook": "At pK_a = 6.10, pH = 6.10 + log₁₀([HCO₃⁻] / (0.03·PaCO₂)): normal 24 mEq/L bicarbonate over",
+      "key_stat": "At pK_a = 6.10, pH = 6.10 + log₁₀([HCO₃⁻] / (0.03·PaCO₂)): normal 24 mEq/L bicarbonate over 40 mmHg CO₂ sets the exact 20:1 ratio (log₁₀ 20 = 1.301 → pH = 7.401)! Cutting bicarbonate in half drops pH to a life-threatening 7.10 unless your lungs hyperventilate CO₂ down in minutes!",
+      "blurb": "Exact arterial blood gas (ABG) Henderson–Hasselbalch calculator mapping bicarbonate and PaCO₂ to arterial pH and acid-base status.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1142,
+      "slug": "starling-capillary-filtration-edema-pressure",
+      "chunk": 105,
+      "section": "CQ",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+      "title": "Starling Capillary Forces: Why Low Albumin or High Venous Pressure Causes Edema",
+      "question": "How do opposing hydrostatic and protein oncotic pressures balance across microscopic capillary walls — and what tips fluid into swollen tissue?",
+      "hook": "Starling's equation NFP = (P_c − P_i) − σ·(π_c − π_i) balances ~17 mmHg outward blood",
+      "key_stat": "Starling's equation NFP = (P_c − P_i) − σ·(π_c − π_i) balances ~17 mmHg outward blood pressure against ~25 mmHg inward albumin pull (leaving gentle ~+1 mmHg net filtration). Cut plasma albumin in half (nephrotic/liver failure), and outward filtration surges >10× into severe edema!",
+      "blurb": "Starling microvascular filtration calculator comparing capillary hydrostatic pressure, plasma albumin oncotic pull, and reflection coefficient.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "GB"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1143,
+      "slug": "alveolar-gas-equation-high-altitude-pao2",
+      "chunk": 105,
+      "section": "CQ",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+      "title": "The Alveolar Gas Equation: Why Everest Summit Lungs Starve Even With 21% O₂",
+      "question": "If mountain air still contains the exact same 21% oxygen at 8,848 m, why do your alveoli lose over two-thirds of their oxygen pressure?",
+      "hook": "Your lungs must warm air to 37°C — which ALWAYS steals 47 mmHg for water vapor regardless",
+      "key_stat": "Your lungs must warm air to 37°C — which ALWAYS steals 47 mmHg for water vapor regardless of altitude! At Everest summit (253 mmHg), PAO₂ = 0.21·(253−47) − PaCO₂/0.8 collapses from 100 mmHg down to ~31 mmHg (only survivable via extreme hyperventilation to PaCO₂ ≈ 10 mmHg)!",
+      "blurb": "Exact clinical Alveolar Gas Equation calculator computing alveolar oxygen pressure PAO₂ across altitude, FiO₂ supplemental oxygen, and PaCO₂.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "NP",
+        "IN",
+        "PE"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1144,
+      "slug": "diagnostic-snout-spin-pre-post-odds-shift",
+      "chunk": 105,
+      "section": "CQ",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+      "title": "Diagnostic Odds Ratio (SpPin & SnNout): How Tests Rule In vs. Rule Out Disease",
+      "question": "Why does a 99%-sensitive D-dimer blood test excel at ruling OUT a clot (SnNout) while a 99%-specific test excels at ruling IN disease (SpPin)?",
+      "hook": "Positive Likelihood Ratio LR+ = Sens/(1−Spec) explodes when specificity hits 99% (LR+ =",
+      "key_stat": "Positive Likelihood Ratio LR+ = Sens/(1−Spec) explodes when specificity hits 99% (LR+ = 80×, vaulting a 10% suspicion to 90%!), whereas Negative LR− = (1−Sens)/Spec plunges to 0.015 when sensitivity hits 99% — crushing a 20% suspicion down to 0.4%!",
+      "blurb": "Clinical Diagnostic Odds Ratio, LR+, LR−, and post-test probability calculator proving the SnNout / SpPin rule quantitatively.",
+      "parent": "TrialWatch",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1145,
+      "slug": "nernst-resting-membrane-potential-potassium",
+      "chunk": 105,
+      "section": "CQ",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+      "title": "The Nernst Membrane Equation: How a 30:1 Potassium Gradient Powers Every Nerve",
+      "question": "How does a microscopic living neuron maintain a −90 millivolt electrical battery across a 5-nanometer fat membrane — and why can high blood potassium stop the heart?",
+      "hook": "At 37°C, E_ion = (61.54 / z)·log₁₀([Out]/[In]) mV: keeping potassium 35× higher inside (140",
+      "key_stat": "At 37°C, E_ion = (61.54 / z)·log₁₀([Out]/[In]) mV: keeping potassium 35× higher inside (140 vs. 4.0 mM) locks E_K at exact −95.0 mV! Double serum potassium to 8.0 mM (severe hyperkalemia) and E_K depolarizes by +18.5 mV to −76.5 mV — paralyzing cardiac sodium channels!",
+      "blurb": "Exact Nernst equilibrium potential calculator for K⁺, Na⁺, Ca²⁺, and Cl⁻ ions at body temperature with hyperkalemia depolarization shift.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1146,
+      "slug": "bmi-vs-trefethen-new-bmi-height-exponent",
+      "chunk": 105,
+      "section": "CQ",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+      "title": "Quetelet BMI vs. Trefethen's H^2.5: Why Standard BMI Penalizes Tall People",
+      "question": "If humans are 3D objects whose volume scales closer to H^2.5 than H², how much does standard BMI exaggerate fatness in a 1.98 m athlete vs. a 1.52 m adult?",
+      "hook": "Oxford mathematician Nick Trefethen showed standard BMI = W/H² drifts systematically with",
+      "key_stat": "Oxford mathematician Nick Trefethen showed standard BMI = W/H² drifts systematically with stature: at identical body shape, his 1.3·W/H^2.5 formula matches at 1.69 m, adds +1.2 BMI points to a 1.52 m adult, and subtracts −2.0 points from a 1.98 m person!",
+      "blurb": "Geometric allometry calculator comparing Quetelet's 1832 BMI (W/H²) against Trefethen's New BMI (1.3·W/H^2.5) across human heights.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1147,
+      "slug": "laplace-law-aneurysm-wall-tension-rupture",
+      "chunk": 105,
+      "section": "CQ",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+      "title": "Law of Laplace & Aneurysms: Why Ballooning Vessels Spiral Toward Rupture",
+      "question": "Why do vascular surgeons operate on an abdominal aortic aneurysm once it hits 5.5 cm — even when the patient's blood pressure hasn't risen a single point?",
+      "hook": "Cylindrical Laplace hoop stress σ = P·r / w creates a deadly positive feedback loop: as an",
+      "key_stat": "Cylindrical Laplace hoop stress σ = P·r / w creates a deadly positive feedback loop: as an aorta dilates from 2.0 cm to 6.0 cm (3× radius) while its stretched wall thins in half (2.0 → 1.0 mm), wall stress explodes 6.0× at the EXACT same 120 mmHg blood pressure!",
+      "blurb": "Cylindrical Law of Laplace vascular wall-stress calculator showing why aneurysm diameter and wall thinning multiply rupture risk.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1148,
+      "slug": "fick-lung-diffusion-membrane-thickness-hypoxia",
+      "chunk": 105,
+      "section": "CQ",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+      "title": "Fick's Law of Lung Diffusion: Why 2 Microns of Fluid Triggers Exercise Hypoxia",
+      "question": "How does a healthy lung transfer oxygen across 70 m² of alveoli in 0.25 seconds — and why does emphysema or fibrosis suddenly collapse endurance?",
+      "hook": "Fick's Law V_gas ∝ (A / T)·D·ΔP relies on an absurdly thin 0.5 μm blood-gas barrier",
+      "key_stat": "Fick's Law V_gas ∝ (A / T)·D·ΔP relies on an absurdly thin 0.5 μm blood-gas barrier spanning a tennis court (70 m²). Thickening that barrier to 2.0 μm (pulmonary edema/fibrosis) cuts diffusing capacity 4× — so fast-flowing red cells during exercise exit the lung only half-loaded!",
+      "blurb": "Fick alveolar-capillary gas diffusion calculator modeling lung surface area, membrane thickness, and capillary transit time.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "IN",
+        "US",
+        "GB"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1149,
+      "slug": "creatinine-anion-gap-winter-compensation",
+      "chunk": 105,
+      "section": "CQ",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+      "title": "Anion Gap & Winters' Formula: Catching Hidden Double Acid-Base Disorders",
+      "question": "How does simple charge conservation (Na⁺ − Cl⁻ − HCO₃⁻) plus Winters' equation unmask two simultaneous acid-base crises hiding in one lab panel?",
+      "hook": "Electroneutrality demands cations equal anions: when Na⁺ − (Cl⁻ + HCO₃⁻) jumps from 10 to",
+      "key_stat": "Electroneutrality demands cations equal anions: when Na⁺ − (Cl⁻ + HCO₃⁻) jumps from 10 to 24 mEq/L, unmeasured acids (lactate/ketones) have flooded the blood! Winters' formula PaCO₂ = 1.5·[HCO₃⁻] + 8 ± 2 predicts exact lung compensation — any PaCO₂ outside that band exposes a hidden second disorder!",
+      "blurb": "Clinical electroneutrality Anion Gap (albumin-corrected) and Winters' respiratory compensation calculator for metabolic acidosis.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1150,
+      "slug": "parkland-burn-fluid-resuscitation-tbsa-ml",
+      "chunk": 105,
+      "section": "CQ",
+      "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+      "title": "Parkland Burn Resuscitation Math: Why Half of 24-Hour Fluid Runs in the First 8 Hours",
+      "question": "Why does a severe 40% body-surface burn demand over 11 liters of IV crystalloid in 24 hours — front-loaded at 700 mL/hr right after injury?",
+      "hook": "Baxter's Parkland formula V_24h = 4 mL × kg × %TBSA estimates massive capillary fluid leak",
+      "key_stat": "Baxter's Parkland formula V_24h = 4 mL × kg × %TBSA estimates massive capillary fluid leak: an 80 kg adult with 40% TBSA burn requires 12.8 L in 24 h — with HALF (6.4 L, or 800 mL/h!) infused in the first 8 hours from burn time, and even faster if arrival is delayed!",
+      "blurb": "Parkland & Modified Brooke burn resuscitation volume and hourly drip-rate calculator illustrating the 8-hour front-loading clock.",
+      "parent": "HospitalSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
       "tab_labels": [
         "Overview",
         "Calculator",

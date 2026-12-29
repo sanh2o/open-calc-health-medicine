@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1144,
+    "slug": "diagnostic-snout-spin-pre-post-odds-shift",
+    "title": "Diagnostic Odds Ratio (SpPin & SnNout): How Tests Rule In vs. Rule Out Disease",
+    "question": "Why does a 99%-sensitive D-dimer blood test excel at ruling OUT a clot (SnNout) while a 99%-specific test excels at ruling IN disease (SpPin)?",
+    "parent": "TrialWatch",
+    "section": "CQ",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "D-dimer rule-out (98/45)",
+      "sensPct": 98,
+      "specPct": 45,
+      "prePct": 15
+    },
+    {
+      "name": "Rapid antigen (70/99)",
+      "sensPct": 70,
+      "specPct": 99,
+      "prePct": 15
+    },
+    {
+      "name": "Gold PCR (95/99)",
+      "sensPct": 95,
+      "specPct": 99,
+      "prePct": 15
+    },
+    {
+      "name": "Modest screen (80/80)",
+      "sensPct": 80,
+      "specPct": 80,
+      "prePct": 15
+    },
+    {
+      "name": "Troponin MI (94/92)",
+      "sensPct": 94,
+      "specPct": 92,
+      "prePct": 25
+    },
+    {
+      "name": "Low-prior antigen (70/99)",
+      "sensPct": 70,
+      "specPct": 99,
+      "prePct": 2
+    }
+  ]
+}

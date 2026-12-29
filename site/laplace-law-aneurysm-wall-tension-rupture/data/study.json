@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1147,
+    "slug": "laplace-law-aneurysm-wall-tension-rupture",
+    "title": "Law of Laplace & Aneurysms: Why Ballooning Vessels Spiral Toward Rupture",
+    "question": "Why do vascular surgeons operate on an abdominal aortic aneurysm once it hits 5.5 cm — even when the patient's blood pressure hasn't risen a single point?",
+    "parent": "MedicineAtlas",
+    "section": "CQ",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Healthy aorta (2.0 cm)",
+      "diamCm": 2.0,
+      "wallMm": 2.0,
+      "bpMmhg": 120
+    },
+    {
+      "name": "Mild ectasia (3.2 cm)",
+      "diamCm": 3.2,
+      "wallMm": 1.6,
+      "bpMmhg": 120
+    },
+    {
+      "name": "Surveillance AAA (4.5 cm)",
+      "diamCm": 4.5,
+      "wallMm": 1.3,
+      "bpMmhg": 120
+    },
+    {
+      "name": "Surgical cutoff (5.5 cm)",
+      "diamCm": 5.5,
+      "wallMm": 1.1,
+      "bpMmhg": 120
+    },
+    {
+      "name": "High-BP 5.5 cm (170 mmHg)",
+      "diamCm": 5.5,
+      "wallMm": 1.1,
+      "bpMmhg": 170
+    },
+    {
+      "name": "Critical 7.0 cm AAA",
+      "diamCm": 7.0,
+      "wallMm": 0.9,
+      "bpMmhg": 140
+    }
+  ]
+}

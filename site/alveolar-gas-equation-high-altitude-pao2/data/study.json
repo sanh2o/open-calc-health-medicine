@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1143,
+    "slug": "alveolar-gas-equation-high-altitude-pao2",
+    "title": "The Alveolar Gas Equation: Why Everest Summit Lungs Starve Even With 21% O₂",
+    "question": "If mountain air still contains the exact same 21% oxygen at 8,848 m, why do your alveoli lose over two-thirds of their oxygen pressure?",
+    "parent": "MedicineAtlas",
+    "section": "CQ",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+    "places": [
+      "GLOBAL",
+      "NP",
+      "IN",
+      "PE"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sea level (0 m, 21%)",
+      "pAtm": 760,
+      "fio2Pct": 21,
+      "paco2": 40,
+      "rq": 0.8
+    },
+    {
+      "name": "Cabin cruise (2,400 m)",
+      "pAtm": 565,
+      "fio2Pct": 21,
+      "paco2": 36,
+      "rq": 0.8
+    },
+    {
+      "name": "Leh / Cusco (3,500 m)",
+      "pAtm": 493,
+      "fio2Pct": 21,
+      "paco2": 32,
+      "rq": 0.8
+    },
+    {
+      "name": "Everest Base (5,360 m)",
+      "pAtm": 389,
+      "fio2Pct": 21,
+      "paco2": 24,
+      "rq": 0.8
+    },
+    {
+      "name": "Everest Summit (acclim.)",
+      "pAtm": 253,
+      "fio2Pct": 21,
+      "paco2": 10,
+      "rq": 0.8
+    },
+    {
+      "name": "Everest Summit + 40% O₂",
+      "pAtm": 253,
+      "fio2Pct": 40,
+      "paco2": 18,
+      "rq": 0.8
+    }
+  ]
+}

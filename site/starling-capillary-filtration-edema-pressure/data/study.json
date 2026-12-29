@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "num": 1142,
+    "slug": "starling-capillary-filtration-edema-pressure",
+    "title": "Starling Capillary Forces: Why Low Albumin or High Venous Pressure Causes Edema",
+    "question": "How do opposing hydrostatic and protein oncotic pressures balance across microscopic capillary walls — and what tips fluid into swollen tissue?",
+    "parent": "MedicineAtlas",
+    "section": "CQ",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "GB"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Normal capillary avg",
+      "pc": 18,
+      "pi": -2,
+      "oncC": 28,
+      "oncI": 8,
+      "sigma": 0.95
+    },
+    {
+      "name": "Arteriolar end (filter)",
+      "pc": 32,
+      "pi": -2,
+      "oncC": 28,
+      "oncI": 8,
+      "sigma": 0.95
+    },
+    {
+      "name": "Venular end (reabsorb)",
+      "pc": 12,
+      "pi": -2,
+      "oncC": 28,
+      "oncI": 8,
+      "sigma": 0.95
+    },
+    {
+      "name": "Heart failure (high Pc)",
+      "pc": 30,
+      "pi": 0,
+      "oncC": 28,
+      "oncI": 8,
+      "sigma": 0.95
+    },
+    {
+      "name": "Low albumin / cirrhosis",
+      "pc": 18,
+      "pi": 0,
+      "oncC": 14,
+      "oncI": 6,
+      "sigma": 0.95
+    },
+    {
+      "name": "Sepsis leaky wall (σ=0.4)",
+      "pc": 20,
+      "pi": 0,
+      "oncC": 24,
+      "oncI": 8,
+      "sigma": 0.4
+    }
+  ]
+}

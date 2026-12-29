@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1145,
+    "slug": "nernst-resting-membrane-potential-potassium",
+    "title": "The Nernst Membrane Equation: How a 30:1 Potassium Gradient Powers Every Nerve",
+    "question": "How does a microscopic living neuron maintain a −90 millivolt electrical battery across a 5-nanometer fat membrane — and why can high blood potassium stop the heart?",
+    "parent": "MedicineAtlas",
+    "section": "CQ",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Normal K⁺ (4 / 140 mM)",
+      "outMm": 4.0,
+      "inMm": 140,
+      "valence": 1,
+      "tempC": 37
+    },
+    {
+      "name": "Hypokalemia (2.5 / 140)",
+      "outMm": 2.5,
+      "inMm": 140,
+      "valence": 1,
+      "tempC": 37
+    },
+    {
+      "name": "Severe Hyper-K⁺ (8 / 140)",
+      "outMm": 8.0,
+      "inMm": 140,
+      "valence": 1,
+      "tempC": 37
+    },
+    {
+      "name": "Sodium Na⁺ (145 / 12)",
+      "outMm": 145,
+      "inMm": 12,
+      "valence": 1,
+      "tempC": 37
+    },
+    {
+      "name": "Chloride Cl⁻ (110 / 10)",
+      "outMm": 110,
+      "inMm": 10,
+      "valence": -1,
+      "tempC": 37
+    },
+    {
+      "name": "Calcium Ca²⁺ (1.5 / 0.0001)",
+      "outMm": 1.5,
+      "inMm": 0.0001,
+      "valence": 2,
+      "tempC": 37
+    }
+  ]
+}

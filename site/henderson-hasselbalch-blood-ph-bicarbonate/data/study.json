@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1141,
+    "slug": "henderson-hasselbalch-blood-ph-bicarbonate",
+    "title": "Henderson–Hasselbalch Blood pH: The Exact 20:1 Ratio Keeping Us Alive",
+    "question": "How do your lungs and kidneys hold arterial blood pH inside a razor-thin 7.35–7.45 window when metabolism dumps acid nonstop?",
+    "parent": "MedicineAtlas",
+    "section": "CQ",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Normal arterial (24 / 40)",
+      "hco3": 24,
+      "paco2": 40
+    },
+    {
+      "name": "Acute COPD retention",
+      "hco3": 26,
+      "paco2": 70
+    },
+    {
+      "name": "DKA metabolic acidosis",
+      "hco3": 10,
+      "paco2": 24
+    },
+    {
+      "name": "Uncompensated DKA",
+      "hco3": 10,
+      "paco2": 40
+    },
+    {
+      "name": "Panic hyperventilation",
+      "hco3": 24,
+      "paco2": 22
+    },
+    {
+      "name": "Severe vomiting alkalosis",
+      "hco3": 36,
+      "paco2": 48
+    }
+  ]
+}

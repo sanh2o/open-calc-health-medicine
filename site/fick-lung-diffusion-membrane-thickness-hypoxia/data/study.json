@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1148,
+    "slug": "fick-lung-diffusion-membrane-thickness-hypoxia",
+    "title": "Fick's Law of Lung Diffusion: Why 2 Microns of Fluid Triggers Exercise Hypoxia",
+    "question": "How does a healthy lung transfer oxygen across 70 m² of alveoli in 0.25 seconds — and why does emphysema or fibrosis suddenly collapse endurance?",
+    "parent": "MedicineAtlas",
+    "section": "CQ",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+    "places": [
+      "GLOBAL",
+      "IN",
+      "US",
+      "GB"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Healthy rest (70m², 0.5μm)",
+      "areaM2": 70,
+      "thickUm": 0.5,
+      "deltaP": 60
+    },
+    {
+      "name": "Emphysema (30m², 0.5μm)",
+      "areaM2": 30,
+      "thickUm": 0.5,
+      "deltaP": 60
+    },
+    {
+      "name": "Mild fibrosis (60m², 1.2μm)",
+      "areaM2": 60,
+      "thickUm": 1.2,
+      "deltaP": 60
+    },
+    {
+      "name": "Severe edema (55m², 2.5μm)",
+      "areaM2": 55,
+      "thickUm": 2.5,
+      "deltaP": 60
+    },
+    {
+      "name": "High altitude (ΔP=25)",
+      "areaM2": 70,
+      "thickUm": 0.5,
+      "deltaP": 25
+    },
+    {
+      "name": "Edema + O₂ (ΔP=200)",
+      "areaM2": 55,
+      "thickUm": 2.5,
+      "deltaP": 200
+    }
+  ]
+}

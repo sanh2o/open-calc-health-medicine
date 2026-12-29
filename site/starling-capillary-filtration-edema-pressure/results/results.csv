@@ -1,0 +1,7 @@
+name,pc,pi,oncC,oncI,sigma,hydroGrad,effOnc,nfp,relLymphLoad
+"Normal capillary avg",18,-2,28,8,0.95,20,19,1,1
+"Arteriolar end (filter)",32,-2,28,8,0.95,34,19,15,15
+"Venular end (reabsorb)",12,-2,28,8,0.95,14,19,-5,0
+"Heart failure (high Pc)",30,0,28,8,0.95,30,19,11,11
+"Low albumin / cirrhosis",18,0,14,6,0.95,18,7.6,10.4,10.4
+"Sepsis leaky wall (σ=0.4)",20,0,24,8,0.4,20,6.4,13.6,13.6

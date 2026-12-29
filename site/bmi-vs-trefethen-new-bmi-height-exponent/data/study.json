@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1146,
+    "slug": "bmi-vs-trefethen-new-bmi-height-exponent",
+    "title": "Quetelet BMI vs. Trefethen's H^2.5: Why Standard BMI Penalizes Tall People",
+    "question": "If humans are 3D objects whose volume scales closer to H^2.5 than H², how much does standard BMI exaggerate fatness in a 1.98 m athlete vs. a 1.52 m adult?",
+    "parent": "MedicineAtlas",
+    "section": "CQ",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Petite adult (1.50 m, 54 kg)",
+      "weightKg": 54,
+      "heightM": 1.5
+    },
+    {
+      "name": "Short adult (1.58 m, 60 kg)",
+      "weightKg": 60,
+      "heightM": 1.58
+    },
+    {
+      "name": "Reference (1.69 m, 70 kg)",
+      "weightKg": 70,
+      "heightM": 1.69
+    },
+    {
+      "name": "Tall adult (1.85 m, 86 kg)",
+      "weightKg": 86,
+      "heightM": 1.85
+    },
+    {
+      "name": "Very tall (1.98 m, 100 kg)",
+      "weightKg": 100,
+      "heightM": 1.98
+    },
+    {
+      "name": "NBA guard (2.06 m, 108 kg)",
+      "weightKg": 108,
+      "heightM": 2.06
+    }
+  ]
+}

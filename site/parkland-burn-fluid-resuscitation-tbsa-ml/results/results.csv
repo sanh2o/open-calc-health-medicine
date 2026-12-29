@@ -1,0 +1,7 @@
+name,weightKg,tbsaPct,delayHrs,mlFactor,totalL,firstHalfL,rateFirstMlHr,rateNextMlHr
+"20% TBSA · 70 kg (on time)",70,20,0,4,5.6,2.8,350,175
+"40% TBSA · 80 kg (on time)",80,40,0,4,12.8,6.4,800,400
+"40% TBSA · 2 h delay",80,40,2,4,12.8,6.4,1066.6666666666667,400
+"40% TBSA · Mod. Brooke (2)",80,40,0,2,6.4,3.2,400,200
+"60% major · 75 kg",75,60,1,4,18,9,1285.7142857142858,562.5
+"Child 25 kg · 30% TBSA",25,30,0,4,3,1.5,187.5,93.75

@@ -1,0 +1,7 @@
+name,na,cl,hco3,alb,rawAg,corrAg,winterMid,winterLow,winterHigh
+"Normal panel (140/104/24)",140,104,24,4,12,12,44,42,46
+"Diarrhea (normal AG)",140,114,14,4,12,12,29,27,31
+"Classic DKA (high AG)",138,100,12,4,26,26,26,24,28
+"Severe lactic sepsis",140,102,8,2,30,35,20,18,22
+"Renal uremia (moderate)",139,103,16,3.2,20,22,32,30,34
+"Hidden low-alb acidosis",140,110,18,1.6,12,18,35,33,37

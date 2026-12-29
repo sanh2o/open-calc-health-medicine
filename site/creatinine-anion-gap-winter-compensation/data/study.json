@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1149,
+    "slug": "creatinine-anion-gap-winter-compensation",
+    "title": "Anion Gap & Winters' Formula: Catching Hidden Double Acid-Base Disorders",
+    "question": "How does simple charge conservation (Na⁺ − Cl⁻ − HCO₃⁻) plus Winters' equation unmask two simultaneous acid-base crises hiding in one lab panel?",
+    "parent": "MedicineAtlas",
+    "section": "CQ",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Normal panel (140/104/24)",
+      "na": 140,
+      "cl": 104,
+      "hco3": 24,
+      "alb": 4.0
+    },
+    {
+      "name": "Diarrhea (normal AG)",
+      "na": 140,
+      "cl": 114,
+      "hco3": 14,
+      "alb": 4.0
+    },
+    {
+      "name": "Classic DKA (high AG)",
+      "na": 138,
+      "cl": 100,
+      "hco3": 12,
+      "alb": 4.0
+    },
+    {
+      "name": "Severe lactic sepsis",
+      "na": 140,
+      "cl": 102,
+      "hco3": 8,
+      "alb": 2.0
+    },
+    {
+      "name": "Renal uremia (moderate)",
+      "na": 139,
+      "cl": 103,
+      "hco3": 16,
+      "alb": 3.2
+    },
+    {
+      "name": "Hidden low-alb acidosis",
+      "na": 140,
+      "cl": 110,
+      "hco3": 18,
+      "alb": 1.6
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1150,
+    "slug": "parkland-burn-fluid-resuscitation-tbsa-ml",
+    "title": "Parkland Burn Resuscitation Math: Why Half of 24-Hour Fluid Runs in the First 8 Hours",
+    "question": "Why does a severe 40% body-surface burn demand over 11 liters of IV crystalloid in 24 hours — front-loaded at 700 mL/hr right after injury?",
+    "parent": "HospitalSim",
+    "section": "CQ",
+    "section_name": "Biostatistics, Physiology, Hospitals & Public Health III",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "20% TBSA · 70 kg (on time)",
+      "weightKg": 70,
+      "tbsaPct": 20,
+      "delayHrs": 0,
+      "mlFactor": 4
+    },
+    {
+      "name": "40% TBSA · 80 kg (on time)",
+      "weightKg": 80,
+      "tbsaPct": 40,
+      "delayHrs": 0,
+      "mlFactor": 4
+    },
+    {
+      "name": "40% TBSA · 2 h delay",
+      "weightKg": 80,
+      "tbsaPct": 40,
+      "delayHrs": 2,
+      "mlFactor": 4
+    },
+    {
+      "name": "40% TBSA · Mod. Brooke (2)",
+      "weightKg": 80,
+      "tbsaPct": 40,
+      "delayHrs": 0,
+      "mlFactor": 2
+    },
+    {
+      "name": "60% major · 75 kg",
+      "weightKg": 75,
+      "tbsaPct": 60,
+      "delayHrs": 1,
+      "mlFactor": 4
+    },
+    {
+      "name": "Child 25 kg · 30% TBSA",
+      "weightKg": 25,
+      "tbsaPct": 30,
+      "delayHrs": 0,
+      "mlFactor": 4
+    }
+  ]
+}

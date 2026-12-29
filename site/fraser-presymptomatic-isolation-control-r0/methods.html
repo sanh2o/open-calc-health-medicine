@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Why SARS Was Eradicated While COVID-19 Spread: Fraser&#x27;s Pre-Symptomatic Criterion</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1250</div>
+  <h1>How Why SARS Was Eradicated While COVID-19 Spread: Fraser&#x27;s Pre-Symptomatic Criterion is computed</h1>
+  <p class="thesis">Applies Fraser, Riley, Anderson &amp; Ferguson&#x27;s (2004) analytical renewal-equation controllability criterion separating pre-symptomatic share θ from post-symptom isolation ε.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">R_eff = R₀ · (1 − ε·(1 − θ))  |  Controllable by isolation alone ⇔ R₀ · θ &lt; 1</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Fraser, C., Riley, S., Anderson, R. M. &amp; Ferguson, N. M. (2004), PNAS 101(16):</strong> Factors that make an infectious disease outbreak controllable.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes instantaneous isolation upon symptom onset; real diagnostic delays effectively add to the unisolatable θ fraction.</li><li>Excludes backward contact tracing and population vaccination, which reduce R_eff further.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "R_0 \u00b7 \u03b8 < 1", "brandSub": "Fraser Criterion", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

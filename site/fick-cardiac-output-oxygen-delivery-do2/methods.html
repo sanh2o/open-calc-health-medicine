@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Fick Oxygen Delivery (DO₂): Why Anemia, Low O₂, &amp; Heart Failure Multiply Into Shock</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1247</div>
+  <h1>How Fick Oxygen Delivery (DO₂): Why Anemia, Low O₂, &amp; Heart Failure Multiply Into Shock is computed</h1>
+  <p class="thesis">Applies Hüfner&#x27;s oxygen-binding constant (1.34 mL O₂/g Hb) and the Fick systemic oxygen transport equation against resting VO₂ = 250 mL/min.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">CaO₂ = 1.34·Hb·SaO₂ + 0.003·PaO₂  |  DO₂ = CO × 10 × CaO₂  |  O₂ER = VO₂ / DO₂</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>West, J. B. (2012) Respiratory Physiology; Guyton &amp; Hall Textbook of Medical Physiology:</strong> Oxygen transport, critical DO₂, and extraction physiology.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes constant resting VO₂ = 250 mL/min; fever, sepsis, or exercise drastically raises tissue oxygen demand.</li><li>Dissolved plasma oxygen fixed at 0.27 mL/dL (PaO₂ ≈ 90 mmHg); hyperbaric oxygen therapy can raise dissolved O₂ substantially.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "DO\u2082 = CO\u00b7CaO\u2082", "brandSub": "Fick Oxygen", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

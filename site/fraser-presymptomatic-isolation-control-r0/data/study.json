@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1250,
+    "slug": "fraser-presymptomatic-isolation-control-r0",
+    "title": "Why SARS Was Eradicated While COVID-19 Spread: Fraser's Pre-Symptomatic Criterion",
+    "question": "If both SARS-1 and ancestral COVID-19 had R₀ ≈ 3.0, why did simple fever screening and hospital isolation wipe out SARS-1 completely while failing against COVID-19?",
+    "parent": "TrialWatch",
+    "section": "DA",
+    "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+    "places": [
+      "GLOBAL",
+      "CN",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "SARS-1 (R₀=3, θ=8%, 80% iso)",
+      "r0": 3.0,
+      "presympPct": 8,
+      "isolationPct": 80
+    },
+    {
+      "name": "Smallpox (R₀=5, θ=5%, 90%)",
+      "r0": 5.0,
+      "presympPct": 5,
+      "isolationPct": 90
+    },
+    {
+      "name": "Ebola (R₀=2, θ=3%, 75%)",
+      "r0": 2.0,
+      "presympPct": 3,
+      "isolationPct": 75
+    },
+    {
+      "name": "Influenza (R₀=1.8, θ=35%, 80%)",
+      "r0": 1.8,
+      "presympPct": 35,
+      "isolationPct": 80
+    },
+    {
+      "name": "COVID-19 (R₀=3, θ=45%, 90%)",
+      "r0": 3.0,
+      "presympPct": 45,
+      "isolationPct": 90
+    },
+    {
+      "name": "Measles (R₀=6, θ=25%, 95%)",
+      "r0": 6.0,
+      "presympPct": 25,
+      "isolationPct": 95
+    }
+  ]
+}

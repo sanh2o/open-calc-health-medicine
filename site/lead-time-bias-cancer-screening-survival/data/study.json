@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1248,
+    "slug": "lead-time-bias-cancer-screening-survival",
+    "title": "Cancer Screening Lead-Time Bias: How '5-Year Survival' Jumps From 25% to 87% With Zero Lives Saved",
+    "question": "If a new early-detection scan spots an untreatable cancer 4 years sooner without postponing death by a single day, what happens to the celebrated '5-year survival rate'?",
+    "parent": "TrialWatch",
+    "section": "DA",
+    "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "EU"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "No screen (L=0, B=0)",
+      "medianYr": 2.5,
+      "leadTimeYr": 0.0,
+      "trueBenefitYr": 0.0
+    },
+    {
+      "name": "Pure mirage (L=2y, B=0)",
+      "medianYr": 2.5,
+      "leadTimeYr": 2.0,
+      "trueBenefitYr": 0.0
+    },
+    {
+      "name": "Pure mirage (L=3.5y, B=0)",
+      "medianYr": 2.5,
+      "leadTimeYr": 3.5,
+      "trueBenefitYr": 0.0
+    },
+    {
+      "name": "Pure mirage (L=4.5y, B=0)",
+      "medianYr": 2.5,
+      "leadTimeYr": 4.5,
+      "trueBenefitYr": 0.0
+    },
+    {
+      "name": "Real benefit (L=2y, B=1.5y)",
+      "medianYr": 2.5,
+      "leadTimeYr": 2.0,
+      "trueBenefitYr": 1.5
+    },
+    {
+      "name": "Fast tumor (M=1y, L=3y)",
+      "medianYr": 1.0,
+      "leadTimeYr": 3.0,
+      "trueBenefitYr": 0.0
+    }
+  ]
+}

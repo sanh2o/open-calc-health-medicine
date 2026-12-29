@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1246,
+    "slug": "wearable-ppg-cadence-lock-aliasing-bpm",
+    "title": "Smartwatch Optical PPG Cadence Lock: Why Your Wrist HR Jumps to 176 BPM Mid-Jog",
+    "question": "Why does an optical sports watch suddenly claim your easy jog spiked from 135 bpm to 176 bpm — matching your exact running step cadence?",
+    "parent": "MedicineAtlas",
+    "section": "DA",
+    "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "EU"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Warm snug wrist (0.3×)",
+      "trueHrBpm": 140,
+      "cadenceSpm": 175,
+      "motionToPpg": 0.3
+    },
+    {
+      "name": "Mild bounce (1.0×)",
+      "trueHrBpm": 140,
+      "cadenceSpm": 175,
+      "motionToPpg": 1.0
+    },
+    {
+      "name": "Loose strap (2.0×)",
+      "trueHrBpm": 140,
+      "cadenceSpm": 175,
+      "motionToPpg": 2.0
+    },
+    {
+      "name": "Cold wrist lock (3.0×)",
+      "trueHrBpm": 135,
+      "cadenceSpm": 175,
+      "motionToPpg": 3.0
+    },
+    {
+      "name": "Severe trail jolt (4.0×)",
+      "trueHrBpm": 130,
+      "cadenceSpm": 180,
+      "motionToPpg": 4.0
+    },
+    {
+      "name": "Tempo run HR≈Cad (172)",
+      "trueHrBpm": 172,
+      "cadenceSpm": 175,
+      "motionToPpg": 3.0
+    }
+  ]
+}

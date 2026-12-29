@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1245,
+    "slug": "ventilator-mechanical-power-gattinoni-jmin",
+    "title": "ICU Ventilator Mechanical Power: Why High Breath Rates Still Injure Protected Lungs",
+    "question": "If an ICU team lowers tidal volume to protect stiff ARDS lungs, why can cranking respiratory rate from 16 to 30 breaths/min quietly push lung energy load into the injury zone?",
+    "parent": "HospitalSim",
+    "section": "DA",
+    "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Gentle ARDSnet (420mL, RR16)",
+      "tidalMl": 420,
+      "respRate": 16,
+      "peepCmh2o": 8
+    },
+    {
+      "name": "Moderate ARDS (420mL, RR22)",
+      "tidalMl": 420,
+      "respRate": 22,
+      "peepCmh2o": 10
+    },
+    {
+      "name": "High-RR trap (420mL, RR30)",
+      "tidalMl": 420,
+      "respRate": 30,
+      "peepCmh2o": 12
+    },
+    {
+      "name": "Ultra-low Vt (320mL, RR24)",
+      "tidalMl": 320,
+      "respRate": 24,
+      "peepCmh2o": 10
+    },
+    {
+      "name": "High PEEP 18 (420mL, RR20)",
+      "tidalMl": 420,
+      "respRate": 20,
+      "peepCmh2o": 18
+    },
+    {
+      "name": "Legacy 700mL (RR18, PEEP10)",
+      "tidalMl": 700,
+      "respRate": 18,
+      "peepCmh2o": 10
+    }
+  ]
+}

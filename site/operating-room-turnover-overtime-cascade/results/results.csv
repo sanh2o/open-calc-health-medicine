@@ -1,0 +1,7 @@
+name,casesPerDay,caseMin,turnoverMin,totalMin,overtimeMin,surgUtilPct,overtimeUsd
+"Lean 20m turnover (5 cases)",5,75,20,455,0,0.8241758241758241,0
+"Typical 35m turn (5 cases)",5,75,35,515,35,0.7281553398058253,1225
+"Slow 45m turn (5 cases)",5,75,45,555,75,0.6756756756756757,2625
+"Cataract 8 cases (15m turn)",8,45,15,465,0,0.7741935483870968,0
+"Cataract 8 cases (30m turn)",8,45,30,570,90,0.631578947368421,3150
+"Long 3-case ortho (35m)",3,140,35,490,10,0.8571428571428571,350

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Non-Inferiority Clinical Trials: The 1/Δ² Sample Explosion &amp; Biocreep Trap</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1242</div>
+  <h1>How Non-Inferiority Clinical Trials: The 1/Δ² Sample Explosion &amp; Biocreep Trap is computed</h1>
+  <p class="thesis">Applies the two-arm normal-approximation binary non-inferiority formula at one-sided α = 0.025 (z_α = 1.96) assuming equal underlying rates p₁ = p₂ = p.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">n_arm = ⌈2·p(1−p)·(z_{0.975} + z_{1−β})² / Δ²⌉  |  N_total = 2 · n_arm</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>FDA (2016) Non-Inferiority Clinical Trials to Establish Effectiveness; Blackwelder, W. C. (1982), Controlled Clinical Trials:</strong> Binary NI sample sizing and biocreep framework.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes equal true rates (p_new = p_ctrl); if the new drug is slightly inferior by even 1%, required N grows far larger.</li><li>Excludes patient dropout inflation (typically +10–15% enrollment buffer).</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "N \u221d 1 / \u0394\u00b2", "brandSub": "NI Margin Wall", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1243,
+    "slug": "hemodialysis-ktv-urea-rebound-daugirdas",
+    "title": "Hemodialysis Urea Rebound (spKt/V vs. eKt/V): Why Fast 2-Hour Sessions Cheat the Lab",
+    "question": "If you crank up blood-pump speed to finish hemodialysis in 2.2 hours instead of 4.0 hours and hit the exact same blood-draw clearance, why did the patient get 17% LESS real dialysis?",
+    "parent": "MedicineAtlas",
+    "section": "DA",
+    "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Standard 4.0h (URR 70%)",
+      "urrPct": 70,
+      "sessionHr": 4.0,
+      "ufRatioPct": 3.0
+    },
+    {
+      "name": "Rushed 2.2h (URR 70%)",
+      "urrPct": 70,
+      "sessionHr": 2.2,
+      "ufRatioPct": 3.0
+    },
+    {
+      "name": "Slow 5.0h gentle (URR 70%)",
+      "urrPct": 70,
+      "sessionHr": 5.0,
+      "ufRatioPct": 3.0
+    },
+    {
+      "name": "High-dose 4.0h (URR 76%)",
+      "urrPct": 76,
+      "sessionHr": 4.0,
+      "ufRatioPct": 3.5
+    },
+    {
+      "name": "Under-dosed 3.0h (URR 58%)",
+      "urrPct": 58,
+      "sessionHr": 3.0,
+      "ufRatioPct": 2.5
+    },
+    {
+      "name": "Nocturnal 6.0h (URR 75%)",
+      "urrPct": 75,
+      "sessionHr": 6.0,
+      "ufRatioPct": 4.0
+    }
+  ]
+}

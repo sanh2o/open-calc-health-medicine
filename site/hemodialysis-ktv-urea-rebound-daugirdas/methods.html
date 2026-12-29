@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Hemodialysis Urea Rebound (spKt/V vs. eKt/V): Why Fast 2-Hour Sessions Cheat the Lab</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1243</div>
+  <h1>How Hemodialysis Urea Rebound (spKt/V vs. eKt/V): Why Fast 2-Hour Sessions Cheat the Lab is computed</h1>
+  <p class="thesis">Applies Daugirdas&#x27;s (1993) second-generation logarithmic spKt/V equation and the Daugirdas–Schneditz (1995) arterial-access two-compartment rebound rate formula.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">spKt/V = −ln(R − 0.008·t) + (4 − 3.5·R)·(UF/W)  |  eKt/V = spKt/V − 0.6·(spKt/V)/t + 0.03</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Daugirdas, J. T. (1993), JASN; Daugirdas, J. T. &amp; Schneditz, D. (1995), ASAIO Journal:</strong> Second-generation Kt/V and rate-equation urea rebound.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Uses arterial-access rebound coefficient (0.60); venous catheter access uses coefficient 0.47 because it lacks cardiopulmonary recirculation.</li><li>Applies to thrice-weekly hemodialysis; excludes residual native kidney clearance.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "eKt/V < spKt/V", "brandSub": "Urea Rebound", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

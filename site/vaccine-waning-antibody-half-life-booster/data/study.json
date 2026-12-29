@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1249,
+    "slug": "vaccine-waning-antibody-half-life-booster",
+    "title": "Vaccine Antibody Waning: Why Infection Protection Fades Fast While Severe Immunity Lasts",
+    "question": "If neutralizing antibodies decay with a ~60–90 day half-life, how can protection against mild infection plunge from 95% to 45% in 6 months while hospitalization protection stays near 90%?",
+    "parent": "MedicineAtlas",
+    "section": "DA",
+    "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Day 14 peak (2.0×, t½ 60d)",
+      "daysPostDose": 14,
+      "halfLifeDays": 60,
+      "peakTiter": 2.0
+    },
+    {
+      "name": "Month 3 (90d, t½ 60d)",
+      "daysPostDose": 90,
+      "halfLifeDays": 60,
+      "peakTiter": 2.0
+    },
+    {
+      "name": "Month 6 (180d, t½ 60d)",
+      "daysPostDose": 180,
+      "halfLifeDays": 60,
+      "peakTiter": 2.0
+    },
+    {
+      "name": "Month 10 (300d, t½ 60d)",
+      "daysPostDose": 300,
+      "halfLifeDays": 60,
+      "peakTiter": 2.0
+    },
+    {
+      "name": "Boosted 5× @ 180d",
+      "daysPostDose": 180,
+      "halfLifeDays": 60,
+      "peakTiter": 5.0
+    },
+    {
+      "name": "Escape variant (0.5× @ 90d)",
+      "daysPostDose": 90,
+      "halfLifeDays": 60,
+      "peakTiter": 0.5
+    }
+  ]
+}

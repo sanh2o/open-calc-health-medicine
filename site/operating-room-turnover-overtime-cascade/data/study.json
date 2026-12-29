@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1244,
+    "slug": "operating-room-turnover-overtime-cascade",
+    "title": "Operating-Room Turnover Cascade: How 15 Extra Minutes Trigger Staff Overtime",
+    "question": "If each surgery runs strictly on schedule, how does adding just 15 minutes of room-cleaning turnover push a 5-case operating room into costly overtime or last-case cancellation?",
+    "parent": "HospitalSim",
+    "section": "DA",
+    "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CA",
+      "GB"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Lean 20m turnover (5 cases)",
+      "casesPerDay": 5,
+      "caseMin": 75,
+      "turnoverMin": 20
+    },
+    {
+      "name": "Typical 35m turn (5 cases)",
+      "casesPerDay": 5,
+      "caseMin": 75,
+      "turnoverMin": 35
+    },
+    {
+      "name": "Slow 45m turn (5 cases)",
+      "casesPerDay": 5,
+      "caseMin": 75,
+      "turnoverMin": 45
+    },
+    {
+      "name": "Cataract 8 cases (15m turn)",
+      "casesPerDay": 8,
+      "caseMin": 45,
+      "turnoverMin": 15
+    },
+    {
+      "name": "Cataract 8 cases (30m turn)",
+      "casesPerDay": 8,
+      "caseMin": 45,
+      "turnoverMin": 30
+    },
+    {
+      "name": "Long 3-case ortho (35m)",
+      "casesPerDay": 3,
+      "caseMin": 140,
+      "turnoverMin": 35
+    }
+  ]
+}

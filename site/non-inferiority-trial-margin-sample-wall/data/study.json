@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1242,
+    "slug": "non-inferiority-trial-margin-sample-wall",
+    "title": "Non-Inferiority Clinical Trials: The 1/Δ² Sample Explosion & Biocreep Trap",
+    "question": "Why does proving a new drug is 'within 2% as good as standard therapy' require 19,600 patients — while loosening that margin to 10% needs just 786 patients?",
+    "parent": "TrialWatch",
+    "section": "DA",
+    "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Loose 10% margin (80% pwr)",
+      "marginPct": 10.0,
+      "eventRatePct": 50,
+      "powerPct": 80
+    },
+    {
+      "name": "Standard 5% margin (80%)",
+      "marginPct": 5.0,
+      "eventRatePct": 50,
+      "powerPct": 80
+    },
+    {
+      "name": "Strict 2% margin (80%)",
+      "marginPct": 2.0,
+      "eventRatePct": 50,
+      "powerPct": 80
+    },
+    {
+      "name": "Ultra-strict 1% (80%)",
+      "marginPct": 1.0,
+      "eventRatePct": 50,
+      "powerPct": 80
+    },
+    {
+      "name": "High-power 5% (90% pwr)",
+      "marginPct": 5.0,
+      "eventRatePct": 50,
+      "powerPct": 90
+    },
+    {
+      "name": "Rare 10% event (Δ=3%)",
+      "marginPct": 3.0,
+      "eventRatePct": 10,
+      "powerPct": 80
+    }
+  ]
+}

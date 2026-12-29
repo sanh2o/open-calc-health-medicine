@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Cancer Screening Lead-Time Bias: How &#x27;5-Year Survival&#x27; Jumps From 25% to 87% With Zero Lives Saved</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1248</div>
+  <h1>How Cancer Screening Lead-Time Bias: How &#x27;5-Year Survival&#x27; Jumps From 25% to 87% With Zero Lives Saved is computed</h1>
+  <p class="thesis">Models clinical post-symptom survival with constant exponential hazard λ = ln(2)/M and shifts diagnosis earlier by lead time L with optional true life extension B.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">S_true(5) = e^{−λ·max(0, 5−B)}  |  S_app(5) = e^{−λ·max(0, 5−L−B)}  |  Mirage = S_app − S_true</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Welch, H. G., Schwartz, L. M. &amp; Woloshin, S. (2000), JAMA; Gigerenzer, G. et al. (2009), JNCI:</strong> Are increasing 5-year survival rates evidence of success against cancer?</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes constant hazard and fixed lead time L; real screening also incurs length-time bias (preferentially catching slower-growing tumors).</li><li>Excludes overdiagnosis of non-progressive cancers.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "S(5\u2212L) \u2260 Cure", "brandSub": "Lead-Time Bias", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1247,
+    "slug": "fick-cardiac-output-oxygen-delivery-do2",
+    "title": "Fick Oxygen Delivery (DO₂): Why Anemia, Low O₂, & Heart Failure Multiply Into Shock",
+    "question": "Why can a healthy person walk around comfortably at 7 g/dL hemoglobin, yet collapse into lethal lactic acidosis if cardiac output drops at the exact same time?",
+    "parent": "MedicineAtlas",
+    "section": "DA",
+    "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Healthy rest (CO 5, Hb 14.5)",
+      "cardiacOutLpm": 5.0,
+      "hbGdl": 14.5,
+      "sao2Pct": 98
+    },
+    {
+      "name": "Compensated anemia (Hb 7)",
+      "cardiacOutLpm": 7.5,
+      "hbGdl": 7.0,
+      "sao2Pct": 98
+    },
+    {
+      "name": "Uncomp. anemia (CO 5, Hb 7)",
+      "cardiacOutLpm": 5.0,
+      "hbGdl": 7.0,
+      "sao2Pct": 98
+    },
+    {
+      "name": "Heart failure (CO 2.4, Hb 13)",
+      "cardiacOutLpm": 2.4,
+      "hbGdl": 13.0,
+      "sao2Pct": 96
+    },
+    {
+      "name": "Triple shock (CO 3, Hb 6, 88%)",
+      "cardiacOutLpm": 3.0,
+      "hbGdl": 6.0,
+      "sao2Pct": 88
+    },
+    {
+      "name": "Endurance athlete (CO 12)",
+      "cardiacOutLpm": 12.0,
+      "hbGdl": 15.5,
+      "sao2Pct": 98
+    }
+  ]
+}

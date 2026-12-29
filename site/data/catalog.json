@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-health-medicine",
   "theme": "Health & medicine",
-  "title": "Health & Medicine Studies (90)",
-  "count": 90,
+  "title": "Health & Medicine Studies (100)",
+  "count": 100,
   "studies": [
     {
       "num": 155,
@@ -2285,6 +2285,276 @@
         "GB"
       ],
       "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1241,
+      "slug": "dorfman-pooled-pcr-optimal-group-size",
+      "chunk": 115,
+      "section": "DA",
+      "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+      "title": "Dorfman Pooled PCR Testing: Why Combining 10 Swabs Saves 80% of Reagents",
+      "question": "During a pandemic or blood-bank screen, how does mixing 10 swabs into ONE PCR tube slash lab workload by 80% — and at what prevalence does pooling fail completely?",
+      "hook": "By Robert Dorfman's 1943 formula (E[T]/N = 1/k + 1 − (1−p)^k), at 1% prevalence a pool of k",
+      "key_stat": "By Robert Dorfman's 1943 formula (E[T]/N = 1/k + 1 − (1−p)^k), at 1% prevalence a pool of k = 10 cuts PCR tests by 80.4% (196 tests per 1,000 people)! Above 30.7% prevalence, EVERY pool size ≥ 2 wastes more tests than testing individually!",
+      "blurb": "Exact Dorfman two-stage group-testing calculator computing expected PCR tests per sample, pool positivity probability, and reagent savings.",
+      "parent": "TrialWatch",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "DE"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1242,
+      "slug": "non-inferiority-trial-margin-sample-wall",
+      "chunk": 115,
+      "section": "DA",
+      "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+      "title": "Non-Inferiority Clinical Trials: The 1/Δ² Sample Explosion & Biocreep Trap",
+      "question": "Why does proving a new drug is 'within 2% as good as standard therapy' require 19,600 patients — while loosening that margin to 10% needs just 786 patients?",
+      "hook": "Two-arm binary non-inferiority sample size explodes inversely with margin SQUARED (N =",
+      "key_stat": "Two-arm binary non-inferiority sample size explodes inversely with margin SQUARED (N = 4·p(1−p)·(z_α+z_β)² / Δ²): tightening margin Δ from 10% to 2% multiplies patient count EXACTLY 25× — explaining why sponsors push loose margins that risk 3-generation 'biocreep'!",
+      "blurb": "Two-arm binary non-inferiority clinical trial power calculator quantifying the 1/Δ² enrollment cliff and multi-generation biocreep erosion.",
+      "parent": "TrialWatch",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1243,
+      "slug": "hemodialysis-ktv-urea-rebound-daugirdas",
+      "chunk": 115,
+      "section": "DA",
+      "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+      "title": "Hemodialysis Urea Rebound (spKt/V vs. eKt/V): Why Fast 2-Hour Sessions Cheat the Lab",
+      "question": "If you crank up blood-pump speed to finish hemodialysis in 2.2 hours instead of 4.0 hours and hit the exact same blood-draw clearance, why did the patient get 17% LESS real dialysis?",
+      "hook": "Fast dialysis strips urea from blood faster than toxins can diffuse out of deep muscle",
+      "key_stat": "Fast dialysis strips urea from blood faster than toxins can diffuse out of deep muscle cells: after the needles come out, tissue urea rebounds back into blood! By Daugirdas–Schneditz (eKt/V = spKt/V − 0.6·K/V + 0.03), rushing a 70%-URR session from 4.0 h to 2.2 h drops true eKt/V from 1.22 (pass) to 1.01 (fail)!",
+      "blurb": "Daugirdas II single-pool (spKt/V) and two-compartment equilibrated (eKt/V) hemodialysis adequacy calculator modeling URR, session hours, and ultrafiltration.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "JP"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1244,
+      "slug": "operating-room-turnover-overtime-cascade",
+      "chunk": 115,
+      "section": "DA",
+      "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+      "title": "Operating-Room Turnover Cascade: How 15 Extra Minutes Trigger Staff Overtime",
+      "question": "If each surgery runs strictly on schedule, how does adding just 15 minutes of room-cleaning turnover push a 5-case operating room into costly overtime or last-case cancellation?",
+      "hook": "Turnovers multiply by (N−1) across the day: on a 5-case 75-minute surgery block (375 min",
+      "key_stat": "Turnovers multiply by (N−1) across the day: on a 5-case 75-minute surgery block (375 min cutting time), 20-minute turnovers finish with 25 minutes to spare (455 min), while sluggish 40-minute turnovers blow past the 8-hour shift by +55 minutes ($1,925/day/OR)!",
+      "blurb": "Hospital operating-room block-schedule calculator modeling surgical volume, case duration, turnover delay accumulation, and daily overtime cost.",
+      "parent": "HospitalSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CA",
+        "GB"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1245,
+      "slug": "ventilator-mechanical-power-gattinoni-jmin",
+      "chunk": 115,
+      "section": "DA",
+      "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+      "title": "ICU Ventilator Mechanical Power: Why High Breath Rates Still Injure Protected Lungs",
+      "question": "If an ICU team lowers tidal volume to protect stiff ARDS lungs, why can cranking respiratory rate from 16 to 30 breaths/min quietly push lung energy load into the injury zone?",
+      "hook": "Gattinoni's mechanical power equation (MP = 0.098·RR·V_T·[PEEP + ½ΔP + P_res]) integrates",
+      "key_stat": "Gattinoni's mechanical power equation (MP = 0.098·RR·V_T·[PEEP + ½ΔP + P_res]) integrates EVERY stress per minute: gentle ARDSnet ventilation (420 mL, RR 16, PEEP 8) delivers a safe 11.5 J/min, whereas cranking RR to 30 and PEEP to 12 surges to 26.5 J/min — well past the 17 J/min lung-injury threshold!",
+      "blurb": "Gattinoni ICU mechanical power calculator unifying tidal volume, respiratory rate, driving pressure, PEEP, and airway resistance into Joules/minute.",
+      "parent": "HospitalSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1246,
+      "slug": "wearable-ppg-cadence-lock-aliasing-bpm",
+      "chunk": 115,
+      "section": "DA",
+      "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+      "title": "Smartwatch Optical PPG Cadence Lock: Why Your Wrist HR Jumps to 176 BPM Mid-Jog",
+      "question": "Why does an optical sports watch suddenly claim your easy jog spiked from 135 bpm to 176 bpm — matching your exact running step cadence?",
+      "hook": "Green-LED wrist photoplethysmography reads a tiny ~1% capillary pulse wave that shrinks 3×",
+      "key_stat": "Green-LED wrist photoplethysmography reads a tiny ~1% capillary pulse wave that shrinks 3× in cold weather! Once arm-swing motion artifact exceeds true pulse amplitude (motion/PPG = 3.0×, SNR = −9.5 dB), spectral tracking locks 83% onto step cadence — injecting a phantom +33 bpm heart-rate spike!",
+      "blurb": "Optical wrist PPG signal-to-motion-artifact calculator modeling running step cadence, cold vasoconstriction, SNR (dB), and cadence-lock BPM error.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "EU"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1247,
+      "slug": "fick-cardiac-output-oxygen-delivery-do2",
+      "chunk": 115,
+      "section": "DA",
+      "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+      "title": "Fick Oxygen Delivery (DO₂): Why Anemia, Low O₂, & Heart Failure Multiply Into Shock",
+      "question": "Why can a healthy person walk around comfortably at 7 g/dL hemoglobin, yet collapse into lethal lactic acidosis if cardiac output drops at the exact same time?",
+      "hook": "Global oxygen delivery multiplies three factors (DO₂ = CO × 10 × [1.34·Hb·SaO₂ + 0.27]): a",
+      "key_stat": "Global oxygen delivery multiplies three factors (DO₂ = CO × 10 × [1.34·Hb·SaO₂ + 0.27]): a healthy adult delivers 966 mL O₂/min (3.9× resting 250 mL/min demand), whereas combined anemia (6 g/dL), low heart output (3 L/min), and 88% saturation plunges to 220 mL/min — crashing straight through the 333 mL/min anaerobic shock cliff!",
+      "blurb": "Exact Fick systemic oxygen delivery (DO₂) and extraction ratio (O₂ER) calculator modeling cardiac output, hemoglobin, and arterial oxygen saturation.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1248,
+      "slug": "lead-time-bias-cancer-screening-survival",
+      "chunk": 115,
+      "section": "DA",
+      "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+      "title": "Cancer Screening Lead-Time Bias: How '5-Year Survival' Jumps From 25% to 87% With Zero Lives Saved",
+      "question": "If a new early-detection scan spots an untreatable cancer 4 years sooner without postponing death by a single day, what happens to the celebrated '5-year survival rate'?",
+      "hook": "Simply moving the diagnosis clock earlier by lead time L shifts apparent 5-year survival",
+      "key_stat": "Simply moving the diagnosis clock earlier by lead time L shifts apparent 5-year survival from e^(−5λ) to e^(−(5−L)λ): for a tumor with 2.5-year median clinical survival (25% 5-yr survival), detecting it 4.0 years earlier rockets apparent 5-year survival to 75.8% (+50.8 percentage points) while saving ZERO lives!",
+      "blurb": "Exact survival-shift calculator exposing how screening lead time artificially inflates 5-year survival rates independently of true mortality reduction.",
+      "parent": "TrialWatch",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "EU"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1249,
+      "slug": "vaccine-waning-antibody-half-life-booster",
+      "chunk": 115,
+      "section": "DA",
+      "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+      "title": "Vaccine Antibody Waning: Why Infection Protection Fades Fast While Severe Immunity Lasts",
+      "question": "If neutralizing antibodies decay with a ~60–90 day half-life, how can protection against mild infection plunge from 95% to 45% in 6 months while hospitalization protection stays near 90%?",
+      "hook": "Khoury's logistic correlate of protection shows severe disease requires 6.7× LESS antibody",
+      "key_stat": "Khoury's logistic correlate of protection shows severe disease requires 6.7× LESS antibody (IC₅₀ = 0.03× convalescent) than blocking mild infection (IC₅₀ = 0.20×): 180 days after a 2.0× peak (t½ = 60 d), infection efficacy fades to 57% while severe protection holds strong at 94%!",
+      "blurb": "Khoury neutralizing-antibody correlate of protection calculator tracking exponential titer decay and divergent waning curves for infection vs. severe disease.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1250,
+      "slug": "fraser-presymptomatic-isolation-control-r0",
+      "chunk": 115,
+      "section": "DA",
+      "section_name": "Health, Physiology, Epidemiology & Diagnostics IV",
+      "title": "Why SARS Was Eradicated While COVID-19 Spread: Fraser's Pre-Symptomatic Criterion",
+      "question": "If both SARS-1 and ancestral COVID-19 had R₀ ≈ 3.0, why did simple fever screening and hospital isolation wipe out SARS-1 completely while failing against COVID-19?",
+      "hook": "Fraser et al.'s (2004) epidemic theorem proves that even PERFECT 100% instant isolation",
+      "key_stat": "Fraser et al.'s (2004) epidemic theorem proves that even PERFECT 100% instant isolation upon symptom onset leaves R_eff ≥ R₀·θ: SARS-1 had just θ ≈ 8% pre-symptomatic spread (R_floor = 0.24 < 1, easily crushed!), whereas COVID-19's θ ≈ 45% left an unstoppable R_floor = 1.35 > 1!",
+      "blurb": "Exact Fraser–Riley–Anderson–Ferguson epidemic controllability calculator linking R₀, pre-symptomatic transmission share θ, and symptomatic isolation coverage.",
+      "parent": "TrialWatch",
+      "places": [
+        "GLOBAL",
+        "CN",
+        "US",
+        "IN"
+      ],
+      "tone": "indigo",
       "status": "published",
       "built_at": "2026-12-29",
       "tab_labels": [

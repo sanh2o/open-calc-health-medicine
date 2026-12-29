@@ -1,0 +1,7 @@
+name,marginPct,eventRatePct,powerPct,perArm,totalN,biocreep3Gen,estCostM
+"Loose 10% margin (80% pwr)",10,50,80,393,786,0.30000000000000004,14.148
+"Standard 5% margin (80%)",5,50,80,1570,3140,0.15000000000000002,56.52
+"Strict 2% margin (80%)",2,50,80,9812,19624,0.06,353.232
+"Ultra-strict 1% (80%)",1,50,80,39245,78490,0.03,1412.82
+"High-power 5% (90% pwr)",5,50,90,2102,4204,0.15000000000000002,75.672
+"Rare 10% event (Δ=3%)",3,10,80,1570,3140,0.09,56.52

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1345,
+    "slug": "cardiac-output-ejection-fraction-shock-cliff",
+    "title": "Cardiac Output & Shock Cliff: Why a 45 bpm Athlete Matches a 75 bpm Heart With 43,000 Fewer Beats",
+    "question": "How does a marathoner's resting heart beat just 45 times per minute without fainting — and at what ejection fraction does a failing heart cross the 2.2 L/min/m² cardiogenic shock cliff?",
+    "parent": "MedicineAtlas",
+    "section": "DK",
+    "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Healthy Adult Rest (75 bpm)",
+      "hrBpm": 75,
+      "edvMl": 110,
+      "efPct": 60,
+      "bsaM2": 1.9
+    },
+    {
+      "name": "Endurance Athlete (45 bpm)",
+      "hrBpm": 45,
+      "edvMl": 170,
+      "efPct": 65,
+      "bsaM2": 1.9
+    },
+    {
+      "name": "Athlete Peak Sprint (185 bpm)",
+      "hrBpm": 185,
+      "edvMl": 175,
+      "efPct": 75,
+      "bsaM2": 1.9
+    },
+    {
+      "name": "Compensated HFrEF (90, 32%)",
+      "hrBpm": 90,
+      "edvMl": 165,
+      "efPct": 32,
+      "bsaM2": 1.9
+    },
+    {
+      "name": "Cardiogenic Shock (105, 20%)",
+      "hrBpm": 105,
+      "edvMl": 160,
+      "efPct": 20,
+      "bsaM2": 1.9
+    },
+    {
+      "name": "HFpEF Stiff Heart (80, 62%)",
+      "hrBpm": 80,
+      "edvMl": 80,
+      "efPct": 62,
+      "bsaM2": 1.9
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1346,
+    "slug": "meld-na-liver-transplant-mortality-score",
+    "title": "MELD-Na Liver Transplant Score: Why Jumping From 15 to 35 Multiplies 90-Day Mortality 16×",
+    "question": "How does a 4-number logarithmic formula decide who receives the next donor liver — and why did adding serum sodium in 2016 save hundreds of lives on the transplant waitlist?",
+    "parent": "TrialWatch",
+    "section": "DK",
+    "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Early Cirrhosis (MELD ~7)",
+      "bilirubinMgDl": 1.2,
+      "inr": 1.0,
+      "creatinineMgDl": 1.0,
+      "sodiumMeq": 138
+    },
+    {
+      "name": "Mild Decomp. (MELD ~15)",
+      "bilirubinMgDl": 3.0,
+      "inr": 1.5,
+      "creatinineMgDl": 1.0,
+      "sodiumMeq": 137
+    },
+    {
+      "name": "Hyponatremic Shift (Na 126)",
+      "bilirubinMgDl": 3.0,
+      "inr": 1.5,
+      "creatinineMgDl": 1.0,
+      "sodiumMeq": 126
+    },
+    {
+      "name": "Moderate Priority (MELD ~25)",
+      "bilirubinMgDl": 6.5,
+      "inr": 2.2,
+      "creatinineMgDl": 1.6,
+      "sodiumMeq": 134
+    },
+    {
+      "name": "Critical Urgent (MELD ~35)",
+      "bilirubinMgDl": 16.0,
+      "inr": 3.2,
+      "creatinineMgDl": 2.8,
+      "sodiumMeq": 130
+    },
+    {
+      "name": "Max Cap 40 (Hepatorenal)",
+      "bilirubinMgDl": 24.0,
+      "inr": 4.5,
+      "creatinineMgDl": 4.0,
+      "sodiumMeq": 126
+    }
+  ]
+}

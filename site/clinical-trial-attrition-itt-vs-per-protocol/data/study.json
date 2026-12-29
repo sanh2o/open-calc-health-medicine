@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1349,
+    "slug": "clinical-trial-attrition-itt-vs-per-protocol",
+    "title": "Clinical Trial Attrition Bias: How 24% Selective Dropout Turns a Useless Placebo Into a '+13% Cure'",
+    "question": "Why does the FDA insist on 'Intention-to-Treat' (counting every patient who dropped out) instead of only scoring patients who 'actually finished taking the pill'?",
+    "parent": "TrialWatch",
+    "section": "DK",
+    "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "GB"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Zero Dropout (Honest 0% pill)",
+      "controlCurePct": 40,
+      "trueLiftPts": 0,
+      "nonRespDropPct": 0
+    },
+    {
+      "name": "Mild Drop (20% NR quit, 0% pill)",
+      "controlCurePct": 40,
+      "trueLiftPts": 0,
+      "nonRespDropPct": 20
+    },
+    {
+      "name": "Moderate Drop (40% NR, 0% pill)",
+      "controlCurePct": 40,
+      "trueLiftPts": 0,
+      "nonRespDropPct": 40
+    },
+    {
+      "name": "Severe Drop (60% NR, 0% pill)",
+      "controlCurePct": 40,
+      "trueLiftPts": 0,
+      "nonRespDropPct": 60
+    },
+    {
+      "name": "Modest Real Drug (+8%, 40% NR)",
+      "controlCurePct": 40,
+      "trueLiftPts": 8,
+      "nonRespDropPct": 40
+    },
+    {
+      "name": "Harmful Pill (−5%, 45% NR)",
+      "controlCurePct": 40,
+      "trueLiftPts": -5,
+      "nonRespDropPct": 45
+    }
+  ]
+}

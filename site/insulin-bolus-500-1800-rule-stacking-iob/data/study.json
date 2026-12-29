@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1350,
+    "slug": "insulin-bolus-500-1800-rule-stacking-iob",
+    "title": "Insulin 500/1800 Rules & Stacking Trap: Why Uncounted Active Insulin Triggers Severe Hypoglycemia",
+    "question": "How do insulin pumps calculate meal and correction doses from Total Daily Dose — and why does taking a second correction shot 90 minutes after lunch crash blood sugar into danger?",
+    "parent": "MedicineAtlas",
+    "section": "DK",
+    "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Clean Meal (50U TDD, 0 IOB)",
+      "totalDailyUnits": 50,
+      "mealCarbsG": 60,
+      "currentBgMgDl": 180,
+      "priorBolusUnits": 0
+    },
+    {
+      "name": "Stacking Trap (4U 90m ago)",
+      "totalDailyUnits": 50,
+      "mealCarbsG": 60,
+      "currentBgMgDl": 220,
+      "priorBolusUnits": 4
+    },
+    {
+      "name": "Rage Bolus (6U 90m ago)",
+      "totalDailyUnits": 50,
+      "mealCarbsG": 0,
+      "currentBgMgDl": 240,
+      "priorBolusUnits": 6
+    },
+    {
+      "name": "Insulin-Sensitive (25U TDD)",
+      "totalDailyUnits": 25,
+      "mealCarbsG": 45,
+      "currentBgMgDl": 200,
+      "priorBolusUnits": 2
+    },
+    {
+      "name": "Insulin-Resistant (90U TDD)",
+      "totalDailyUnits": 90,
+      "mealCarbsG": 60,
+      "currentBgMgDl": 220,
+      "priorBolusUnits": 4
+    },
+    {
+      "name": "Zero-Carb High (50U, 260 BG)",
+      "totalDailyUnits": 50,
+      "mealCarbsG": 0,
+      "currentBgMgDl": 260,
+      "priorBolusUnits": 0
+    }
+  ]
+}

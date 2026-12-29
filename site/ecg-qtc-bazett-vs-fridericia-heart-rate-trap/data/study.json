@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1341,
+    "slug": "ecg-qtc-bazett-vs-fridericia-heart-rate-trap",
+    "title": "ECG QTc Heart-Rate Trap: Why Bazett's 1920 Formula Over-Corrects Fast Pulses by +47 ms",
+    "question": "Almost every hospital ECG machine prints 'Bazett QTc' by default — so why does a harmless 110 bpm pulse trigger false drug-toxicity alarms while a slow 45 bpm pulse hides real danger?",
+    "parent": "MedicineAtlas",
+    "section": "DK",
+    "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Resting 60 bpm (Exact tie)",
+      "qtMs": 420,
+      "hrBpm": 60
+    },
+    {
+      "name": "Mild Tachy (95 bpm, 380ms)",
+      "qtMs": 380,
+      "hrBpm": 95
+    },
+    {
+      "name": "Fever/Stress (110 bpm, 360ms)",
+      "qtMs": 360,
+      "hrBpm": 110
+    },
+    {
+      "name": "ICU Sepsis (130 bpm, 340ms)",
+      "qtMs": 340,
+      "hrBpm": 130
+    },
+    {
+      "name": "Athlete Brady (45 bpm, 460ms)",
+      "qtMs": 460,
+      "hrBpm": 45
+    },
+    {
+      "name": "True Long QT (70 bpm, 490ms)",
+      "qtMs": 490,
+      "hrBpm": 70
+    }
+  ]
+}

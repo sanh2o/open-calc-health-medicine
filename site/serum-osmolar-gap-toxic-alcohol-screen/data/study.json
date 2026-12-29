@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1343,
+    "slug": "serum-osmolar-gap-toxic-alcohol-screen",
+    "title": "Serum Osmolar Gap Screen: Spotting Lethal Methanol & Antifreeze Poisoning Before Lab Results",
+    "question": "Hospital gas-chromatography tests for methanol or ethylene glycol take hours or days — so how do ER doctors detect invisible toxic alcohols in 15 minutes using basic blood chemistry?",
+    "parent": "MedicineAtlas",
+    "section": "DK",
+    "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Healthy Baseline (292 mOsm)",
+      "measuredOsm": 292,
+      "sodiumMeq": 140,
+      "glucoseMgDl": 95,
+      "bunMgDl": 14
+    },
+    {
+      "name": "Diabetic DKA (328, high Glu)",
+      "measuredOsm": 328,
+      "sodiumMeq": 134,
+      "glucoseMgDl": 540,
+      "bunMgDl": 32
+    },
+    {
+      "name": "Moderate Ethanol (320 mOsm)",
+      "measuredOsm": 320,
+      "sodiumMeq": 140,
+      "glucoseMgDl": 100,
+      "bunMgDl": 14
+    },
+    {
+      "name": "Acute Methanol (335 mOsm)",
+      "measuredOsm": 335,
+      "sodiumMeq": 140,
+      "glucoseMgDl": 100,
+      "bunMgDl": 14
+    },
+    {
+      "name": "Severe Antifreeze (360 mOsm)",
+      "measuredOsm": 360,
+      "sodiumMeq": 139,
+      "glucoseMgDl": 110,
+      "bunMgDl": 22
+    },
+    {
+      "name": "Uremic Renal Fail (330, high BUN)",
+      "measuredOsm": 330,
+      "sodiumMeq": 138,
+      "glucoseMgDl": 105,
+      "bunMgDl": 115
+    }
+  ]
+}

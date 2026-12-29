@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1344,
+    "slug": "hba1c-glycation-clock-red-cell-lifespan-bias",
+    "title": "HbA1c Glycation Clock & Red-Cell Bias: Why Anemia Can Falsely Hide Diabetes by −2.4 Points",
+    "question": "HbA1c is billed as a '3-month average blood sugar test' — so why do your last 30 days drive half the score, and how does shortened red-cell lifespan falsely turn a 7.0% diabetic into a 'normal' 4.6%?",
+    "parent": "MedicineAtlas",
+    "section": "DK",
+    "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Healthy Normal (100 mg/dL)",
+      "meanGlucoseMgDl": 100,
+      "rbcLifeDays": 120,
+      "recent30dDeltaMgDl": 0
+    },
+    {
+      "name": "True Diabetic (154 mg/dL)",
+      "meanGlucoseMgDl": 154,
+      "rbcLifeDays": 120,
+      "recent30dDeltaMgDl": 0
+    },
+    {
+      "name": "Hemolysis Trap (154, 60d RBC)",
+      "meanGlucoseMgDl": 154,
+      "rbcLifeDays": 60,
+      "recent30dDeltaMgDl": 0
+    },
+    {
+      "name": "Iron Defic. Bias (110, 145d)",
+      "meanGlucoseMgDl": 110,
+      "rbcLifeDays": 145,
+      "recent30dDeltaMgDl": 0
+    },
+    {
+      "name": "Recent 30d Spike (+60 mg/dL)",
+      "meanGlucoseMgDl": 140,
+      "rbcLifeDays": 120,
+      "recent30dDeltaMgDl": 60
+    },
+    {
+      "name": "Uncontrolled (240 mg/dL)",
+      "meanGlucoseMgDl": 240,
+      "rbcLifeDays": 120,
+      "recent30dDeltaMgDl": 0
+    }
+  ]
+}

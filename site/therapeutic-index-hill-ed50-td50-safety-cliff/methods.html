@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Therapeutic Index &amp; Hill Slope: Why a &#x27;Safe&#x27; TI = 10 Drug Can Still Poison 47% of Patients</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1342</div>
+  <h1>How Therapeutic Index &amp; Hill Slope: Why a &#x27;Safe&#x27; TI = 10 Drug Can Still Poison 47% of Patients is computed</h1>
+  <p class="thesis">Applies symmetric Hill-Langmuir log-logistic dose-response curves for efficacy and toxicity to derive exact overlap toxicity and tail safety ratios.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Tox(ED_p) = [p/(1−p)] / [TI^n + p/(1−p)]  |  CSF = TD_01 / ED_99 = TI / 99^(2/n)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Muller, P. Y. &amp; Milton, M. N. (2012), Nature Reviews Drug Discovery 11:</strong> The determination and interpretation of the therapeutic index in drug development.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Assumes equal Hill slopes for efficacy and toxicity; off-target toxicity often has a different slope than primary receptor efficacy.</li><li>Population pharmacokinetic variance (CYP450 fast vs. slow metabolizers) widens effective curves further in real patients.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "TD\u2085\u2080 / ED\u2085\u2080", "brandSub": "Hill Safety", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

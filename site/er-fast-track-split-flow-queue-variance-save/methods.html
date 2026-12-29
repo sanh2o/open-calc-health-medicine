@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · ER Fast-Track Split-Flow Queueing: How Separating 15-Min Visits Cuts Wait 34% With Zero New Doctors</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1348</div>
+  <h1>How ER Fast-Track Split-Flow Queueing: How Separating 15-Min Visits Cuts Wait 34% With Zero New Doctors is computed</h1>
+  <p class="thesis">Applies Kingman&#x27;s G/G/1 waiting-time law to a two-class mixture distribution (15-min minor vs. complex visits) vs. workload-matched dedicated lanes.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">CV²_pool = E[S²]/E[S]² − 1  |  W_q = [(1 + CV²)/2]·[ρ/(1−ρ)]·E[S]  |  Saved = 1 − 1.25/(1 + CV²_pool)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Saghafian, S., Hopp, W. J., Van Oyen, M. P., Desmond, J. S. &amp; Kronick, S. L. (2012), Management Science 58(12):</strong> Patient streaming as a mechanism for improving responsiveness in emergency departments.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Workload-matched G/G/1 scaling ignores multi-server pooling loss when splitting a very small 2-doctor rural ER into two 1-doctor rooms.</li><li>Assumes triage nurses classify quick vs. complex patients accurately without significant misclassification rework.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "CV\u00b2 Split", "brandSub": "ER Fast-Track", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

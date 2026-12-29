@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · MELD-Na Liver Transplant Score: Why Jumping From 15 to 35 Multiplies 90-Day Mortality 16×</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1346</div>
+  <h1>How MELD-Na Liver Transplant Score: Why Jumping From 15 to 35 Multiplies 90-Day Mortality 16× is computed</h1>
+  <p class="thesis">Implements the exact UNOS/OPTN 2016 MELD-Na logarithmic allocation formula with standard clinical clamping (1.0 floor, 4.0 Cr cap, 125–137 Na bounds) and Wiesner 90-day mortality logistic mapping.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">MELD = 9.57·ln(Cr) + 3.78·ln(Bili) + 11.2·ln(INR) + 6.43  |  MELD-Na = MELD + (1.32 − 0.033·MELD)(137 − Na)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Kim, W. R. et al. (2008), NEJM 359(10) / Wiesner, R. et al. (2003), Gastroenterology 124(1):</strong> Hyponatremia and mortality among patients on the liver-transplant waiting list.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>For educational/policy audit only — clinical transplant listing uses UNOS MELD 3.0 (adding albumin and sex) and exception points for liver cancer (HCC).</li><li>Dialysis patients automatically set creatinine to 4.0 mg/dL under UNOS rules.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "MELD-Na", "brandSub": "Liver Priority", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

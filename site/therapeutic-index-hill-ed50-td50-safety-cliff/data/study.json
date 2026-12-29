@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1342,
+    "slug": "therapeutic-index-hill-ed50-td50-safety-cliff",
+    "title": "Therapeutic Index & Hill Slope: Why a 'Safe' TI = 10 Drug Can Still Poison 47% of Patients",
+    "question": "Textbooks call a drug with Therapeutic Index (TD₅₀ ÷ ED₅₀) = 10 'moderately safe' — so why can dosing it for 90% efficacy still cause severe toxicity in nearly half of patients?",
+    "parent": "MedicineAtlas",
+    "section": "DK",
+    "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Shallow Curve (TI=10, n=1.0)",
+      "tiRatio": 10,
+      "hillSlope": 1.0,
+      "targetEffPct": 90
+    },
+    {
+      "name": "Moderate Curve (TI=10, n=2.0)",
+      "tiRatio": 10,
+      "hillSlope": 2.0,
+      "targetEffPct": 90
+    },
+    {
+      "name": "Steep Curve (TI=10, n=4.0)",
+      "tiRatio": 10,
+      "hillSlope": 4.0,
+      "targetEffPct": 90
+    },
+    {
+      "name": "Narrow TI (TI=2.5, n=2.5)",
+      "tiRatio": 2.5,
+      "hillSlope": 2.5,
+      "targetEffPct": 90
+    },
+    {
+      "name": "Wide Safe TI (TI=40, n=2.0)",
+      "tiRatio": 40,
+      "hillSlope": 2.0,
+      "targetEffPct": 90
+    },
+    {
+      "name": "Lower Target (TI=10, n=1, 70%)",
+      "tiRatio": 10,
+      "hillSlope": 1.0,
+      "targetEffPct": 70
+    }
+  ]
+}

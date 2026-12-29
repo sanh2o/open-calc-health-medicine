@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1347,
+    "slug": "free-water-deficit-hypernatremia-drip-clock",
+    "title": "Free Water Deficit & Brain-Swelling Clock: Why Fixing Severe Hypernatremia Takes 48+ Hours",
+    "question": "If a dehydrated 70 kg patient arrives with dangerously high serum sodium (160 mEq/L), why can't doctors simply infuse the missing 6.0 liters of water tonight without causing fatal brain edema?",
+    "parent": "MedicineAtlas",
+    "section": "DK",
+    "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Mild Dehydr. (148, 70kg)",
+      "weightKg": 70,
+      "serumNa": 148,
+      "tbwPct": 60,
+      "maxDrop24h": 10
+    },
+    {
+      "name": "Moderate (154, 70kg)",
+      "weightKg": 70,
+      "serumNa": 154,
+      "tbwPct": 60,
+      "maxDrop24h": 10
+    },
+    {
+      "name": "Severe Adult (160, 70kg)",
+      "weightKg": 70,
+      "serumNa": 160,
+      "tbwPct": 60,
+      "maxDrop24h": 10
+    },
+    {
+      "name": "Extreme ICU (170, 70kg)",
+      "weightKg": 70,
+      "serumNa": 170,
+      "tbwPct": 60,
+      "maxDrop24h": 10
+    },
+    {
+      "name": "Elderly Frail (160, 55kg, 50%)",
+      "weightKg": 55,
+      "serumNa": 160,
+      "tbwPct": 50,
+      "maxDrop24h": 8
+    },
+    {
+      "name": "Unsafe Fast (160, 18/24h)",
+      "weightKg": 70,
+      "serumNa": 160,
+      "tbwPct": 60,
+      "maxDrop24h": 18
+    }
+  ]
+}

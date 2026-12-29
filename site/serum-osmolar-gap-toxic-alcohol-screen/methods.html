@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Serum Osmolar Gap Screen: Spotting Lethal Methanol &amp; Antifreeze Poisoning Before Lab Results</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1343</div>
+  <h1>How Serum Osmolar Gap Screen: Spotting Lethal Methanol &amp; Antifreeze Poisoning Before Lab Results is computed</h1>
+  <p class="thesis">Applies the standard Smithline–Gardner serum osmolality equation (2·Na + Glu/18 + BUN/2.8) and molecular-weight colligative conversion factors for toxic alcohols.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">Osm_calc = 2·Na + Glu/18 + BUN/2.8  |  Gap = Osm_meas − Osm_calc  |  [MeOH] ≈ 3.2·Gap</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Kraut, J. A. &amp; Kurtz, I. (2008), Clinical Journal of the American Society of Nephrology 3(1):</strong> Toxic alcohol ingestions: clinical features, diagnosis, and management.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Educational diagnostic math only — clinical poisoning requires immediate Poison Control / emergency physician care and freezing-point (not vapor-pressure) osmometry.</li><li>Excludes measured blood ethanol correction, mannitol, propylene glycol (IV lorazepam solvent), and isopropanol.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "Osm Gap", "brandSub": "Toxic Alcohol", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · HbA1c Glycation Clock &amp; Red-Cell Bias: Why Anemia Can Falsely Hide Diabetes by −2.4 Points</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #1344</div>
+  <h1>How HbA1c Glycation Clock &amp; Red-Cell Bias: Why Anemia Can Falsely Hide Diabetes by −2.4 Points is computed</h1>
+  <p class="thesis">Combines the Nathan ADAG regression (eAG = 28.7·A1c − 46.7) with a 50% last-30-day weighting and linear RBC glycation exposure scaling around a 120-day mean erythrocyte survival.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p class="mono" style="font-size:13px;line-height:1.75;background:var(--alt);padding:12px 14px;border-radius:6px;overflow-x:auto;margin:0">A1c_true = (G_eff + 46.7)/28.7  |  A1c_lab = 2.2 + (A1c_true − 2.2)·(L_RBC / 120)</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul style="margin:0;padding-left:18px"><li><strong>Nathan, D. M. et al. (2008), Diabetes Care 31(8) / Cohen, R. M. et al. (2008), Blood 112(10):</strong> Translating the A1C assay into estimated average glucose and RBC survival variance.</li></ul>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Validation &amp; reproducibility</h3>
+  <p style="margin:0">Pure ES-module math engine verified by automated Node unit tests (<code>node --test tests/model.test.mjs</code>), domain invariants (<code>python3 scripts/qa_domain.py</code>), deterministic CSV/Markdown output (<code>node scripts/results.mjs</code>), and headless Chromium checks at desktop and mobile viewports. Zero LLM calls run in this pipeline.</p>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul style="margin:0;padding-left:18px"><li>Uses a simplified linear RBC lifespan scaling; real glycation kinetics show mild curvature at extreme hyperglycemia (&gt;300 mg/dL) and vary slightly across assay methods (HPLC vs. immunoassay).</li><li>Educational physiology tool — not for clinical diabetes diagnosis or medication adjustment.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({"brandMain": "28.7\u00b7A1c", "brandSub": "HbA1c Clock", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "meth", "footerHtml": "<span>Open data &amp; first principles</span><span>MIT License</span>"});
+</script>
+</body></html>

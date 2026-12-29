@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1348,
+    "slug": "er-fast-track-split-flow-queue-variance-save",
+    "title": "ER Fast-Track Split-Flow Queueing: How Separating 15-Min Visits Cuts Wait 34% With Zero New Doctors",
+    "question": "Queueing theory usually teaches that ONE pooled line beats two separate lines — so why does splitting an Emergency Room into a 'Fast-Track' lane and a 'Complex' lane slash waits with the EXACT same staff?",
+    "parent": "HospitalSim",
+    "section": "DK",
+    "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+    "places": [
+      "GLOBAL",
+      "US",
+      "CA",
+      "GB"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Typical ER (82% util, 50% fast)",
+      "utilizationPct": 82,
+      "fastSharePct": 50,
+      "complexMin": 90
+    },
+    {
+      "name": "Busy Surge (90% util, 50% fast)",
+      "utilizationPct": 90,
+      "fastSharePct": 50,
+      "complexMin": 90
+    },
+    {
+      "name": "High Minor Mix (82%, 65% fast)",
+      "utilizationPct": 82,
+      "fastSharePct": 65,
+      "complexMin": 90
+    },
+    {
+      "name": "Heavy Trauma (82%, 50%, 120m)",
+      "utilizationPct": 82,
+      "fastSharePct": 50,
+      "complexMin": 120
+    },
+    {
+      "name": "Mild Mix (82%, 50%, 40m)",
+      "utilizationPct": 82,
+      "fastSharePct": 50,
+      "complexMin": 40
+    },
+    {
+      "name": "Uniform Times (82%, 15m/15m)",
+      "utilizationPct": 82,
+      "fastSharePct": 50,
+      "complexMin": 15
+    }
+  ]
+}

@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-health-medicine",
   "theme": "Health & medicine",
-  "title": "Health & Medicine Studies (100)",
-  "count": 100,
+  "title": "Health & Medicine Studies (110)",
+  "count": 110,
   "studies": [
     {
       "num": 155,
@@ -2555,6 +2555,276 @@
         "IN"
       ],
       "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1341,
+      "slug": "ecg-qtc-bazett-vs-fridericia-heart-rate-trap",
+      "chunk": 125,
+      "section": "DK",
+      "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+      "title": "ECG QTc Heart-Rate Trap: Why Bazett's 1920 Formula Over-Corrects Fast Pulses by +47 ms",
+      "question": "Almost every hospital ECG machine prints 'Bazett QTc' by default — so why does a harmless 110 bpm pulse trigger false drug-toxicity alarms while a slow 45 bpm pulse hides real danger?",
+      "hook": "At 110 bpm with a normal 360 ms QT interval, Bazett's square-root formula inflates QTc to",
+      "key_stat": "At 110 bpm with a normal 360 ms QT interval, Bazett's square-root formula inflates QTc to an alarming 487 ms (+46.8 ms above FDA-standard Fridericia's calm 441 ms) — causing unnecessary stops of life-saving antibiotics, antipsychotics, and oncology drugs!",
+      "blurb": "Clinical electrocardiography calculator comparing Bazett (RR^½), Fridericia (RR^⅓), Hodges, and Framingham QTc corrections across bradycardia and tachycardia.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1342,
+      "slug": "therapeutic-index-hill-ed50-td50-safety-cliff",
+      "chunk": 125,
+      "section": "DK",
+      "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+      "title": "Therapeutic Index & Hill Slope: Why a 'Safe' TI = 10 Drug Can Still Poison 47% of Patients",
+      "question": "Textbooks call a drug with Therapeutic Index (TD₅₀ ÷ ED₅₀) = 10 'moderately safe' — so why can dosing it for 90% efficacy still cause severe toxicity in nearly half of patients?",
+      "hook": "When dose-response follows a shallow Hill slope (n = 1.0), achieving 90% efficacy on a TI =",
+      "key_stat": "When dose-response follows a shallow Hill slope (n = 1.0), achieving 90% efficacy on a TI = 10 drug requires 9× the ED₅₀ — pushing 47.4% of patients into toxicity! Raising cooperativity to a steep Hill slope (n = 4.0) slashes toxicity at that exact same TI = 10 down to 0.09%!",
+      "blurb": "Hill-equation pharmacology calculator comparing classical Therapeutic Index (TD₅₀/ED₅₀) against Certain Safety Factor (TD₀₁/ED₉₉) and toxicity at target clinical efficacy.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1343,
+      "slug": "serum-osmolar-gap-toxic-alcohol-screen",
+      "chunk": 125,
+      "section": "DK",
+      "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+      "title": "Serum Osmolar Gap Screen: Spotting Lethal Methanol & Antifreeze Poisoning Before Lab Results",
+      "question": "Hospital gas-chromatography tests for methanol or ethylene glycol take hours or days — so how do ER doctors detect invisible toxic alcohols in 15 minutes using basic blood chemistry?",
+      "hook": "Subtracting calculated blood osmolarity (2·Na + Glucose/18 + BUN/2.8 = 291 mOsm/kg) from a",
+      "key_stat": "Subtracting calculated blood osmolarity (2·Na + Glucose/18 + BUN/2.8 = 291 mOsm/kg) from a lab freezing-point reading of 335 mOsm/kg exposes a +44.4 mOsm/kg osmolar gap — equivalent to 142 mg/dL of blinding methanol or 276 mg/dL of kidney-destroying ethylene glycol!",
+      "blurb": "Emergency toxicology osmolar-gap calculator computing expected serum osmolality, unmeasured osmole gap, and implied methanol, ethylene glycol, or ethanol levels.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1344,
+      "slug": "hba1c-glycation-clock-red-cell-lifespan-bias",
+      "chunk": 125,
+      "section": "DK",
+      "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+      "title": "HbA1c Glycation Clock & Red-Cell Bias: Why Anemia Can Falsely Hide Diabetes by −2.4 Points",
+      "question": "HbA1c is billed as a '3-month average blood sugar test' — so why do your last 30 days drive half the score, and how does shortened red-cell lifespan falsely turn a 7.0% diabetic into a 'normal' 4.6%?",
+      "hook": "Because glucose binds hemoglobin slowly over a red blood cell's 120-day life, cutting RBC",
+      "key_stat": "Because glucose binds hemoglobin slowly over a red blood cell's 120-day life, cutting RBC lifespan to 60 days (hemolytic anemia, G6PD, or dialysis) slashes measured HbA1c from a true 7.0% (154 mg/dL) down to a falsely 'normal' 4.6% — a dangerous −2.4 percentage-point blind spot!",
+      "blurb": "Hemoglobin glycation kinetics calculator combining Nathan's ADAG eAG conversion, 30-day recency weighting, and red-blood-cell lifespan distortion.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "GB"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1345,
+      "slug": "cardiac-output-ejection-fraction-shock-cliff",
+      "chunk": 125,
+      "section": "DK",
+      "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+      "title": "Cardiac Output & Shock Cliff: Why a 45 bpm Athlete Matches a 75 bpm Heart With 43,000 Fewer Beats",
+      "question": "How does a marathoner's resting heart beat just 45 times per minute without fainting — and at what ejection fraction does a failing heart cross the 2.2 L/min/m² cardiogenic shock cliff?",
+      "hook": "An endurance athlete's remodeled 170 mL ventricle at 65% EF pumps 110.5 mL per beat",
+      "key_stat": "An endurance athlete's remodeled 170 mL ventricle at 65% EF pumps 110.5 mL per beat — delivering 4.97 L/min at just 45 bpm (43,200 fewer beats/day than a 75 bpm desk heart!), while a failing heart at 20% EF drops to a Cardiac Index of 1.77 L/min/m², breaching the 2.2 shock cliff!",
+      "blurb": "Frank–Starling hemodynamic calculator linking heart rate, left-ventricular end-diastolic volume (EDV), ejection fraction (EF), cardiac index, and daily blood pumped.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1346,
+      "slug": "meld-na-liver-transplant-mortality-score",
+      "chunk": 125,
+      "section": "DK",
+      "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+      "title": "MELD-Na Liver Transplant Score: Why Jumping From 15 to 35 Multiplies 90-Day Mortality 16×",
+      "question": "How does a 4-number logarithmic formula decide who receives the next donor liver — and why did adding serum sodium in 2016 save hundreds of lives on the transplant waitlist?",
+      "hook": "Because MELD-Na weights log-bilirubin, log-INR, log-creatinine, and hyponatremia onto a",
+      "key_stat": "Because MELD-Na weights log-bilirubin, log-INR, log-creatinine, and hyponatremia onto a 6–40 scale, 90-day waitlist mortality stays calm at 3.7% at MELD 15, climbs to 19.0% at MELD 25, and explodes to 58.7% at MELD 35 (and 77.7% at MELD 40)!",
+      "blurb": "Exact UNOS/OPTN MELD-Na organ-allocation calculator showing how INR, bilirubin, kidney creatinine, and low sodium drive 90-day liver-failure mortality.",
+      "parent": "TrialWatch",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1347,
+      "slug": "free-water-deficit-hypernatremia-drip-clock",
+      "chunk": 125,
+      "section": "DK",
+      "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+      "title": "Free Water Deficit & Brain-Swelling Clock: Why Fixing Severe Hypernatremia Takes 48+ Hours",
+      "question": "If a dehydrated 70 kg patient arrives with dangerously high serum sodium (160 mEq/L), why can't doctors simply infuse the missing 6.0 liters of water tonight without causing fatal brain edema?",
+      "hook": "A 70 kg adult at 160 mEq/L sodium has an exact 6.00 L free-water deficit, and each liter of",
+      "key_stat": "A 70 kg adult at 160 mEq/L sodium has an exact 6.00 L free-water deficit, and each liter of D5W lowers sodium by 3.72 mEq/L — so respecting the clinical 10 mEq/L per 24-hour brain-safety cap mandates at least 48.0 hours of gentle 125 mL/hr infusion!",
+      "blurb": "Adrogué–Madias electrolyte physiology calculator computing total body water, free-water deficit, per-liter D5W sodium drop, and brain-safe IV drip duration.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1348,
+      "slug": "er-fast-track-split-flow-queue-variance-save",
+      "chunk": 125,
+      "section": "DK",
+      "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+      "title": "ER Fast-Track Split-Flow Queueing: How Separating 15-Min Visits Cuts Wait 34% With Zero New Doctors",
+      "question": "Queueing theory usually teaches that ONE pooled line beats two separate lines — so why does splitting an Emergency Room into a 'Fast-Track' lane and a 'Complex' lane slash waits with the EXACT same staff?",
+      "hook": "Pooling 15-minute ankle sprains behind 90-minute chest-pain workups spikes service-time",
+      "key_stat": "Pooling 15-minute ankle sprains behind 90-minute chest-pain workups spikes service-time variance CV² from 0.25 to 0.89 — so splitting capacity proportionally into a dedicated Fast-Track lane cuts overall average ER wait by 33.8% (and slashes minor-care waits from 225 min down to 43 min) with ZERO extra doctors!",
+      "blurb": "Kingman G/G/1 variance-decomposition model comparing a single pooled Emergency Room queue against workload-matched Fast-Track split-flow streaming.",
+      "parent": "HospitalSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "CA",
+        "GB"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1349,
+      "slug": "clinical-trial-attrition-itt-vs-per-protocol",
+      "chunk": 125,
+      "section": "DK",
+      "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+      "title": "Clinical Trial Attrition Bias: How 24% Selective Dropout Turns a Useless Placebo Into a '+13% Cure'",
+      "question": "Why does the FDA insist on 'Intention-to-Treat' (counting every patient who dropped out) instead of only scoring patients who 'actually finished taking the pill'?",
+      "hook": "When a completely useless drug (0% true lift over a 40% placebo cure rate) causes 40% of",
+      "key_stat": "When a completely useless drug (0% true lift over a 40% placebo cure rate) causes 40% of its non-responders to quit early (24% overall dropout), a Per-Protocol 'completers-only' analysis magically manufactures a +12.6 percentage-point miracle cure (52.6% vs. 40.0%)!",
+      "blurb": "Randomized clinical trial attrition simulator contrasting Intention-to-Treat (ITT) against Per-Protocol completers-only analysis under selective non-responder dropout.",
+      "parent": "TrialWatch",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "GB"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-29",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1350,
+      "slug": "insulin-bolus-500-1800-rule-stacking-iob",
+      "chunk": 125,
+      "section": "DK",
+      "section_name": "Health, Physiology, Pharmacology & Diagnostics V",
+      "title": "Insulin 500/1800 Rules & Stacking Trap: Why Uncounted Active Insulin Triggers Severe Hypoglycemia",
+      "question": "How do insulin pumps calculate meal and correction doses from Total Daily Dose — and why does taking a second correction shot 90 minutes after lunch crash blood sugar into danger?",
+      "hook": "For a 50-unit/day patient (Carb Ratio 10 g/U, Sensitivity 36 mg/dL per U), taking a fresh",
+      "key_stat": "For a 50-unit/day patient (Carb Ratio 10 g/U, Sensitivity 36 mg/dL per U), taking a fresh correction while 4.0 U from 90 minutes ago still has 2.5 U of active Insulin-on-Board (IOB) silently overdoses by 2.5 U — crashing blood glucose from 120 down to a dangerous 30 mg/dL!",
+      "blurb": "Walsh–Davidson physiological insulin dosing calculator modeling 500-rule carb ratio, 1800-rule sensitivity factor, active Insulin-on-Board (IOB), and stacking hypoglycemia.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
       "status": "published",
       "built_at": "2026-12-29",
       "tab_labels": [

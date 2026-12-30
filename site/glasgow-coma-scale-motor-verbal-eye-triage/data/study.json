@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1650,
+    "slug": "glasgow-coma-scale-motor-verbal-eye-triage",
+    "title": "Glasgow Coma Scale (GCS): Why Motor Score Dominates Brain-Injury Triage",
+    "question": "Why does the famous 3–15 Glasgow Coma Scale weight Motor response (1–6) above Verbal (1–5) and Eye opening (1–4)?",
+    "parent": "HospitalSim",
+    "section": "EO",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+    "places": [
+      "GLOBAL",
+      "GB",
+      "US",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Fully Alert (15)",
+      "eye": 4,
+      "verbal": 5,
+      "motor": 6
+    },
+    {
+      "name": "Mild Confused (13)",
+      "eye": 3,
+      "verbal": 4,
+      "motor": 6
+    },
+    {
+      "name": "Moderate (10)",
+      "eye": 2,
+      "verbal": 3,
+      "motor": 5
+    },
+    {
+      "name": "Threshold (8)",
+      "eye": 2,
+      "verbal": 2,
+      "motor": 4
+    },
+    {
+      "name": "Deep Severe (5)",
+      "eye": 1,
+      "verbal": 1,
+      "motor": 3
+    },
+    {
+      "name": "Minimum (3)",
+      "eye": 1,
+      "verbal": 1,
+      "motor": 1
+    }
+  ]
+}

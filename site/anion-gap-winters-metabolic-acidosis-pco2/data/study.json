@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1644,
+    "slug": "anion-gap-winters-metabolic-acidosis-pco2",
+    "title": "Winter's Formula & Anion Gap: Exact Lung Compensation in Metabolic Acidosis",
+    "question": "When blood bicarbonate plunges from 24 to 12 mEq/L, what exact CO₂ level proves your lungs are compensating properly?",
+    "parent": "HospitalSim",
+    "section": "EO",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Normal (24 mEq/L)",
+      "hco3": 24,
+      "na": 140,
+      "cl": 104
+    },
+    {
+      "name": "Mild (18 mEq/L)",
+      "hco3": 18,
+      "na": 140,
+      "cl": 104
+    },
+    {
+      "name": "Moderate (12 mEq/L)",
+      "hco3": 12,
+      "na": 140,
+      "cl": 104
+    },
+    {
+      "name": "Severe DKA (6 mEq/L)",
+      "hco3": 6,
+      "na": 140,
+      "cl": 104
+    },
+    {
+      "name": "Hyper-Cl (Normal AG)",
+      "hco3": 12,
+      "na": 140,
+      "cl": 116
+    },
+    {
+      "name": "Low Sodium (130)",
+      "hco3": 14,
+      "na": 130,
+      "cl": 98
+    }
+  ]
+}

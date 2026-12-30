@@ -1,0 +1,7 @@
+name,pc,piC,sigma,nfp,hydroPush,oncoticPull,reabsorbs
+"Normal Arterial",32,25,0.9,14,32,18,0
+"Normal Venous",12,25,0.9,-6,12,18,1
+"Low Albumin (12)",32,12,0.9,25.7,32,6.3,0
+"Heart Fail (P_c=45)",45,25,0.9,27,45,18,0
+"Sepsis Leak (σ=0.4)",32,25,0.4,24,32,8,0
+"Venous Stasis (28)",28,25,0.9,10,28,18,0

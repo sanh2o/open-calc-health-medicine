@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1647,
+    "slug": "shannon-weaver-gut-microbiome-alpha-diversity",
+    "title": "Microbiome Alpha Diversity: Why Antibiotic Crashes Drop Effective Species 10×",
+    "question": "If a gut microbiome holds 100 species, why does Shannon's effective species count e^H drop straight from 55 to 4 when one bacterium takes over 80%?",
+    "parent": "MedicineAtlas",
+    "section": "EO",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Balanced (1% dom)",
+      "speciesN": 100,
+      "domPct": 1
+    },
+    {
+      "name": "Healthy Gut (20%)",
+      "speciesN": 100,
+      "domPct": 20
+    },
+    {
+      "name": "Mild Shift (50%)",
+      "speciesN": 100,
+      "domPct": 50
+    },
+    {
+      "name": "Post-Antibiotic (80%)",
+      "speciesN": 100,
+      "domPct": 80
+    },
+    {
+      "name": "Monoculture (95%)",
+      "speciesN": 100,
+      "domPct": 95
+    },
+    {
+      "name": "Small Flora (20 spp)",
+      "speciesN": 20,
+      "domPct": 50
+    }
+  ]
+}

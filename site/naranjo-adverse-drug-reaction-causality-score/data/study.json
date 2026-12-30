@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1648,
+    "slug": "naranjo-adverse-drug-reaction-causality-score",
+    "title": "Naranjo Drug-Reaction Algorithm: Scoring Whether a Side Effect Was Truly the Pill",
+    "question": "When a patient develops a rash 2 days after starting a new medication, how do pharmacologists systematically score causality from Doubtful to Definite?",
+    "parent": "MedicineAtlas",
+    "section": "EO",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Doubtful (Score 0)",
+      "timing": 0,
+      "dechallenge": 0,
+      "rechallenge": 0,
+      "altCause": 0
+    },
+    {
+      "name": "Possible (Score 4)",
+      "timing": 2,
+      "dechallenge": 1,
+      "rechallenge": 0,
+      "altCause": 0
+    },
+    {
+      "name": "Probable (Score 6)",
+      "timing": 2,
+      "dechallenge": 1,
+      "rechallenge": 0,
+      "altCause": 2
+    },
+    {
+      "name": "Probable (Score 8)",
+      "timing": 2,
+      "dechallenge": 1,
+      "rechallenge": 2,
+      "altCause": 2
+    },
+    {
+      "name": "Alt Cause (−1)",
+      "timing": 2,
+      "dechallenge": 0,
+      "rechallenge": 0,
+      "altCause": -1
+    },
+    {
+      "name": "Strong Rechal (10)",
+      "timing": 2,
+      "dechallenge": 2,
+      "rechallenge": 2,
+      "altCause": 2
+    }
+  ]
+}

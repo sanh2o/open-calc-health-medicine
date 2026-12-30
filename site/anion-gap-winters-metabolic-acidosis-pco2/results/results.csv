@@ -1,0 +1,7 @@
+name,hco3,na,cl,expPaco2,loBand,hiBand,anionGap,highAg
+"Normal (24 mEq/L)",24,140,104,44,42,46,12,0
+"Mild (18 mEq/L)",18,140,104,35,33,37,18,1
+"Moderate (12 mEq/L)",12,140,104,26,24,28,24,1
+"Severe DKA (6 mEq/L)",6,140,104,17,15,19,30,1
+"Hyper-Cl (Normal AG)",12,140,116,26,24,28,12,0
+"Low Sodium (130)",14,130,98,29,27,31,18,1

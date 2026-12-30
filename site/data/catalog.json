@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-health-medicine",
   "theme": "Health & medicine",
-  "title": "Health & Medicine Studies (130)",
-  "count": 130,
+  "title": "Health & Medicine Studies (140)",
+  "count": 140,
   "studies": [
     {
       "num": 155,
@@ -3365,6 +3365,276 @@
         "IN"
       ],
       "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1641,
+      "slug": "michaelis-menten-phenytoin-saturable-dose-jump",
+      "chunk": 155,
+      "section": "EO",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+      "title": "Phenytoin Saturable Dosing: Why a Tiny +17% Dose Bump Doubles Toxic Blood Levels",
+      "question": "With most drugs, raising the dose +20% raises blood level +20% — why does epilepsy drug phenytoin leap wildly into toxicity from just +50 mg/day?",
+      "hook": "C_ss = (K_m · R) / (V_max − R) hits a vertical pole —",
+      "key_stat": "When liver capacity V_max = 450 mg/day (K_m = 4.0 mg/L), bumping daily dose from 300 → 350 mg/day (+16.7%) rockets blood level from 8.0 straight to 14.0 mg/L (+75%!), and 400 mg/day explodes to 32.0 mg/L (toxic!)",
+      "blurb": "Exact Michaelis–Menten steady-state saturable pharmacokinetics calculator demonstrating phenytoin's dangerous nonlinear toxicity cliff.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1642,
+      "slug": "windkessel-arterial-compliance-pulse-pressure",
+      "chunk": 155,
+      "section": "EO",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+      "title": "Windkessel Arterial Elasticity: Why Stiff Aging Arteries Spike Pulse Pressure",
+      "question": "If the heart pumps the exact same 70 mL beat, why does losing half your aortic elasticity double systolic–diastolic pulse pressure?",
+      "hook": "Pulse pressure equals stroke volume / compliance (ΔP = SV / C) —",
+      "key_stat": "Pumping 70 mL into a youthful elastic aorta (C = 1.75 mL/mmHg) creates a calm 40 mmHg pulse (120/80) — yet arterial stiffening down to C = 0.875 mL/mmHg slams pulse pressure straight to 80 mmHg!",
+      "blurb": "Two-element Windkessel arterial compliance calculator linking aortic elasticity, stroke volume, and systolic pulse pressure.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1643,
+      "slug": "starling-capillary-filtration-oncotic-edema",
+      "chunk": 155,
+      "section": "EO",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+      "title": "Starling Capillary Forces: Why Low Blood Albumin Causes Swollen Ankles & Edema",
+      "question": "Tiny blood capillaries leak fluid continuously — how does protein osmotic pull (π_c = 25 mmHg) balance blood pressure to stop tissues flooding?",
+      "hook": "Net filtration NFP = (P_c − P_i) − σ·(π_c − π_i) —",
+      "key_stat": "At normal arteriolar end (P_c = 32, π_c = 25 mmHg, σ = 0.9), net push is +14.0 mmHg (outward!). Drop blood albumin so π_c falls to 12 mmHg and filtration surges straight to +25.7 mmHg — swamping lymph drainage into edema!",
+      "blurb": "Exact Starling (1896) transcapillary net filtration pressure calculator modeling heart failure, low albumin, and inflammatory leak.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1644,
+      "slug": "anion-gap-winters-metabolic-acidosis-pco2",
+      "chunk": 155,
+      "section": "EO",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+      "title": "Winter's Formula & Anion Gap: Exact Lung Compensation in Metabolic Acidosis",
+      "question": "When blood bicarbonate plunges from 24 to 12 mEq/L, what exact CO₂ level proves your lungs are compensating properly?",
+      "hook": "Expected PaCO₂ = 1.5·[HCO₃⁻] + 8 ± 2 mmHg —",
+      "key_stat": "Under Winter's (1967) clinical rule, dropping [HCO₃⁻] to 12 mEq/L expects PaCO₂ = 26 ± 2 mmHg — blowing off extra CO₂ to protect blood pH from a fatal plunge!",
+      "blurb": "Interactive anion-gap and Winter's respiratory-compensation calculator (educational physiology math, not clinical advice).",
+      "parent": "HospitalSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1645,
+      "slug": "fick-cardiac-output-vo2-av-oxygen-difference",
+      "chunk": 155,
+      "section": "EO",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+      "title": "Fick Cardiac Output Law: Measuring Heart Pumping From Breath Alone",
+      "question": "How did Adolf Fick figure out how to measure liters-per-minute heart output in 1870 without ever putting a sensor inside a heartbeat?",
+      "hook": "CO = VO₂ / (C_aO₂ − C_vO₂) is pure conservation —",
+      "key_stat": "At resting oxygen burn VO₂ = 250 mL/min and 50 mL/L arterial–venous extraction (200 vs 150 mL O₂/L), exact Fick cardiac output is 5.0 L/min — surging 4× to 20.0 L/min during intense exercise!",
+      "blurb": "Exact Fick-principle conservation calculator deriving cardiac output (L/min) from oxygen consumption and A–V extraction difference.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1646,
+      "slug": "alveolar-arterial-aa-gradient-age-shunt-mmhg",
+      "chunk": 155,
+      "section": "EO",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+      "title": "Alveolar–Arterial (A–a) Oxygen Gradient: Spotting Hidden Lung Shunts vs. High Altitude",
+      "question": "If arterial oxygen is low, how do doctors distinguish thin mountain air or shallow breathing from pneumonia or a pulmonary embolism?",
+      "hook": "A–a gradient = PAO₂ − PaO₂ stays flat at altitude —",
+      "key_stat": "At sea level (FiO₂ = 21%, PaCO₂ = 40 mmHg), alveolar PAO₂ = 99.7 mmHg. Subtract PaO₂ = 92 mmHg → normal A–a = 7.7 mmHg! If PaO₂ drops to 65 mmHg with normal CO₂, A–a leaps past 34 mmHg — exposing real lung shunt!",
+      "blurb": "Exact alveolar gas equation & A–a oxygen gradient calculator separating hypoventilation/altitude from intrinsic lung shunt.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "NP",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1647,
+      "slug": "shannon-weaver-gut-microbiome-alpha-diversity",
+      "chunk": 155,
+      "section": "EO",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+      "title": "Microbiome Alpha Diversity: Why Antibiotic Crashes Drop Effective Species 10×",
+      "question": "If a gut microbiome holds 100 species, why does Shannon's effective species count e^H drop straight from 55 to 4 when one bacterium takes over 80%?",
+      "hook": "Effective diversity Hill_1 = exp(−Σ p_i ln p_i) —",
+      "key_stat": "If one dominant bacterium takes 80% of reads while 99 rare species split the remaining 20%, Shannon entropy plunges from 4.61 nats (100 effective species!) down to 1.42 nats — just 4.1 effective species!",
+      "blurb": "Exact Shannon–Weaver entropy and Hill effective-species diversity calculator for gut microbiomes and ecosystems.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1648,
+      "slug": "naranjo-adverse-drug-reaction-causality-score",
+      "chunk": 155,
+      "section": "EO",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+      "title": "Naranjo Drug-Reaction Algorithm: Scoring Whether a Side Effect Was Truly the Pill",
+      "question": "When a patient develops a rash 2 days after starting a new medication, how do pharmacologists systematically score causality from Doubtful to Definite?",
+      "hook": "Additive +1/+2/−1 evidence rubric across 10 checks —",
+      "key_stat": "Under Naranjo's (1981) exact 10-question rubric (range −4 to +13), scoring ≥9 marks Definite causality, 5–8 Probable, 1–4 Possible, and ≤0 Doubtful!",
+      "blurb": "Interactive Naranjo (1981) adverse-drug-reaction causality rubric score calculator (educational pharmacovigilance tool).",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1649,
+      "slug": "homa-ir-fasting-insulin-glucose-resistance",
+      "chunk": 155,
+      "section": "EO",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+      "title": "HOMA-IR Index: Exact Product Mapping Fasting Insulin & Glucose to Resistance",
+      "question": "If two people both show a 'normal' fasting glucose of 90 mg/dL, why does one have normal sensitivity (1.0) while another sits deep in resistance (4.0)?",
+      "hook": "HOMA-IR = (Glucose × Insulin) / 405 —",
+      "key_stat": "Holding fasting glucose at 90 mg/dL, fasting insulin of 4.5 μU/mL yields optimal HOMA-IR = 1.00 — yet 18 μU/mL multiplies straight to 4.00 (4× more insulin just to hold the exact same sugar!)",
+      "blurb": "Exact Matthews (1985) HOMA-IR insulin-resistance calculator using standard US units (glucose mg/dL × insulin μU/mL / 405).",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1650,
+      "slug": "glasgow-coma-scale-motor-verbal-eye-triage",
+      "chunk": 155,
+      "section": "EO",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+      "title": "Glasgow Coma Scale (GCS): Why Motor Score Dominates Brain-Injury Triage",
+      "question": "Why does the famous 3–15 Glasgow Coma Scale weight Motor response (1–6) above Verbal (1–5) and Eye opening (1–4)?",
+      "hook": "Exact additive sum E + V + M ∈ [3, 15] —",
+      "key_stat": "GCS splits head injuries cleanly into Mild (13–15), Moderate (9–12), and Severe (≤8, classic airway-protection rule 'GCS 8, intubate!') — with Motor carrying 40% of total points!",
+      "blurb": "Interactive Glasgow Coma Scale (1974) scoring breakdown illustrating Eye, Verbal, and Motor weights and severity cutoffs (educational only).",
+      "parent": "HospitalSim",
+      "places": [
+        "GLOBAL",
+        "GB",
+        "US",
+        "IN"
+      ],
+      "tone": "terra",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

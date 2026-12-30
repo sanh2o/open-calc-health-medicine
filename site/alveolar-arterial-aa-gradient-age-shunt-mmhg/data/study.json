@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "num": 1646,
+    "slug": "alveolar-arterial-aa-gradient-age-shunt-mmhg",
+    "title": "Alveolar–Arterial (A–a) Oxygen Gradient: Spotting Hidden Lung Shunts vs. High Altitude",
+    "question": "If arterial oxygen is low, how do doctors distinguish thin mountain air or shallow breathing from pneumonia or a pulmonary embolism?",
+    "parent": "MedicineAtlas",
+    "section": "EO",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "NP",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Healthy (30 yr)",
+      "ageYr": 30,
+      "pao2": 92,
+      "paco2": 40,
+      "patm": 760
+    },
+    {
+      "name": "Healthy (70 yr)",
+      "ageYr": 70,
+      "pao2": 82,
+      "paco2": 40,
+      "patm": 760
+    },
+    {
+      "name": "Hypovent (CO₂=60)",
+      "ageYr": 30,
+      "pao2": 66,
+      "paco2": 60,
+      "patm": 760
+    },
+    {
+      "name": "Lung Shunt (65)",
+      "ageYr": 30,
+      "pao2": 65,
+      "paco2": 40,
+      "patm": 760
+    },
+    {
+      "name": "Ladakh (500 mmHg)",
+      "ageYr": 30,
+      "pao2": 42,
+      "paco2": 32,
+      "patm": 500
+    },
+    {
+      "name": "Severe PE (52)",
+      "ageYr": 50,
+      "pao2": 52,
+      "paco2": 35,
+      "patm": 760
+    }
+  ]
+}

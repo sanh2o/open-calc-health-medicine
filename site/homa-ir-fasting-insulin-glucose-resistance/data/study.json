@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1649,
+    "slug": "homa-ir-fasting-insulin-glucose-resistance",
+    "title": "HOMA-IR Index: Exact Product Mapping Fasting Insulin & Glucose to Resistance",
+    "question": "If two people both show a 'normal' fasting glucose of 90 mg/dL, why does one have normal sensitivity (1.0) while another sits deep in resistance (4.0)?",
+    "parent": "MedicineAtlas",
+    "section": "EO",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sensitive (85, 4)",
+      "glucoseMgDl": 85,
+      "insulinUuMl": 4
+    },
+    {
+      "name": "Baseline (90, 4.5)",
+      "glucoseMgDl": 90,
+      "insulinUuMl": 4.5
+    },
+    {
+      "name": "Early Rise (90, 10)",
+      "glucoseMgDl": 90,
+      "insulinUuMl": 10
+    },
+    {
+      "name": "Resistant (90, 18)",
+      "glucoseMgDl": 90,
+      "insulinUuMl": 18
+    },
+    {
+      "name": "Pre-DM (110, 16)",
+      "glucoseMgDl": 110,
+      "insulinUuMl": 16
+    },
+    {
+      "name": "Severe (140, 25)",
+      "glucoseMgDl": 140,
+      "insulinUuMl": 25
+    }
+  ]
+}

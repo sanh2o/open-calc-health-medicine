@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1641,
+    "slug": "michaelis-menten-phenytoin-saturable-dose-jump",
+    "title": "Phenytoin Saturable Dosing: Why a Tiny +17% Dose Bump Doubles Toxic Blood Levels",
+    "question": "With most drugs, raising the dose +20% raises blood level +20% — why does epilepsy drug phenytoin leap wildly into toxicity from just +50 mg/day?",
+    "parent": "MedicineAtlas",
+    "section": "EO",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low (200 mg/d)",
+      "doseMg": 200,
+      "vMax": 450,
+      "km": 4.0
+    },
+    {
+      "name": "Mild (250 mg/d)",
+      "doseMg": 250,
+      "vMax": 450,
+      "km": 4.0
+    },
+    {
+      "name": "Sub-Ther (300 mg)",
+      "doseMg": 300,
+      "vMax": 450,
+      "km": 4.0
+    },
+    {
+      "name": "Target (350 mg/d)",
+      "doseMg": 350,
+      "vMax": 450,
+      "km": 4.0
+    },
+    {
+      "name": "Toxic (400 mg/d)",
+      "doseMg": 400,
+      "vMax": 450,
+      "km": 4.0
+    },
+    {
+      "name": "Slow Metab (V=420)",
+      "doseMg": 350,
+      "vMax": 420,
+      "km": 4.0
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+name,timing,dechallenge,rechallenge,altCause,total,classCode,maxPossible,pctOfMax
+"Doubtful (Score 0)",0,0,0,0,0,1,13,23.52941176470588
+"Possible (Score 4)",2,1,0,0,4,2,13,47.05882352941176
+"Probable (Score 6)",2,1,0,2,6,3,13,58.82352941176471
+"Probable (Score 8)",2,1,2,2,8,3,13,70.58823529411765
+"Alt Cause (−1)",2,0,0,-1,2,2,13,35.294117647058826
+"Strong Rechal (10)",2,2,2,2,10,4,13,82.35294117647058

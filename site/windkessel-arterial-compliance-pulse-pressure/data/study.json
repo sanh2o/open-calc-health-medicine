@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1642,
+    "slug": "windkessel-arterial-compliance-pulse-pressure",
+    "title": "Windkessel Arterial Elasticity: Why Stiff Aging Arteries Spike Pulse Pressure",
+    "question": "If the heart pumps the exact same 70 mL beat, why does losing half your aortic elasticity double systolic–diastolic pulse pressure?",
+    "parent": "MedicineAtlas",
+    "section": "EO",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Young Athlete (C=2.0)",
+      "strokeMl": 70,
+      "comp": 2.0,
+      "diastolic": 75
+    },
+    {
+      "name": "Healthy Adult (1.75)",
+      "strokeMl": 70,
+      "comp": 1.75,
+      "diastolic": 80
+    },
+    {
+      "name": "Mid-Age (C=1.25)",
+      "strokeMl": 70,
+      "comp": 1.25,
+      "diastolic": 80
+    },
+    {
+      "name": "Stiff Aorta (C=0.875)",
+      "strokeMl": 70,
+      "comp": 0.875,
+      "diastolic": 75
+    },
+    {
+      "name": "Rigid Elderly (0.70)",
+      "strokeMl": 70,
+      "comp": 0.7,
+      "diastolic": 70
+    },
+    {
+      "name": "Sprint Beat (95 mL)",
+      "strokeMl": 95,
+      "comp": 1.75,
+      "diastolic": 80
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1645,
+    "slug": "fick-cardiac-output-vo2-av-oxygen-difference",
+    "title": "Fick Cardiac Output Law: Measuring Heart Pumping From Breath Alone",
+    "question": "How did Adolf Fick figure out how to measure liters-per-minute heart output in 1870 without ever putting a sensor inside a heartbeat?",
+    "parent": "MedicineAtlas",
+    "section": "EO",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VIII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Rest (250 mL/min)",
+      "vo2MlMin": 250,
+      "caO2": 200,
+      "cvO2": 150
+    },
+    {
+      "name": "Brisk Walk (900)",
+      "vo2MlMin": 900,
+      "caO2": 200,
+      "cvO2": 110
+    },
+    {
+      "name": "Hard Run (2,400)",
+      "vo2MlMin": 2400,
+      "caO2": 200,
+      "cvO2": 80
+    },
+    {
+      "name": "Elite Sprint (3,600)",
+      "vo2MlMin": 3600,
+      "caO2": 200,
+      "cvO2": 50
+    },
+    {
+      "name": "Anemia (C_a=130)",
+      "vo2MlMin": 250,
+      "caO2": 130,
+      "cvO2": 95
+    },
+    {
+      "name": "Low Flow Shock",
+      "vo2MlMin": 250,
+      "caO2": 200,
+      "cvO2": 100
+    }
+  ]
+}

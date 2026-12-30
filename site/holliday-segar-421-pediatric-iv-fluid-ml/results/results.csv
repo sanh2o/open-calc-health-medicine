@@ -1,0 +1,7 @@
+name,weightKg,rateMlHr,dailyLiters,dailyMl,mlPerKgHr
+"Infant (5 kg)",5,20,0.48,480,4
+"Toddler (10 kg)",10,40,0.96,960,4
+"Preschool (15 kg)",15,50,1.2,1200,3.3333333333333335
+"Child (20 kg)",20,60,1.44,1440,3
+"Pre-Teen (40 kg)",40,80,1.92,1920,2
+"Adult (70 kg)",70,110,2.64,2640,1.5714285714285714

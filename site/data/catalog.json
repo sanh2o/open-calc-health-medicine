@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-health-medicine",
   "theme": "Health & medicine",
-  "title": "Health & Medicine Studies (120)",
-  "count": 120,
+  "title": "Health & Medicine Studies (130)",
+  "count": 130,
   "studies": [
     {
       "num": 155,
@@ -3095,6 +3095,276 @@
         "IN"
       ],
       "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1541,
+      "slug": "hill-muscle-force-velocity-power-peak-30pct",
+      "chunk": 145,
+      "section": "EE",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+      "title": "Hill's Muscle Hyperbola: Why Peak Cycling & Sprint Power Always Lands Near 30% Max Speed",
+      "question": "If you pedal as fast as possible you produce zero force; push your hardest and you barely move — at what exact speed does human muscle maximize watts?",
+      "hook": "A. V. Hill's 1938 hyperbola (F + a)·(v + b) = (F₀ + a)·b —",
+      "key_stat": "With classic muscle constant a/F₀ = 0.25, peak mechanical power P = F·v hits EXACTLY 30.9% of maximum velocity (v_opt = 0.309·v_max) and 30.9% of peak isometric force!",
+      "blurb": "Exact A. V. Hill (1938) skeletal-muscle force–velocity and mechanical power curve optimizer.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "AU"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1542,
+      "slug": "gompertz-makeham-human-mortality-doubling",
+      "chunk": 145,
+      "section": "EE",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+      "title": "Gompertz–Makeham Law: Why Human Mortality Risk Doubles Roughly Every 8 Years Past Age 30",
+      "question": "If a healthy 35-year-old faces tiny annual mortality risk, how fast does exponential aging turn it into double digits by 85?",
+      "hook": "Benjamin Gompertz noticed in 1825 that hazard doubles every ~8 years —",
+      "key_stat": "With baseline accident risk A = 0.0004/yr and doubling time 8.0 yr (α = 0.00004, β = 0.0866/yr), annual mortality jumps from 0.17% at age 40 to 1.75% at age 70 — and 20.7% at age 100!",
+      "blurb": "Classic Gompertz–Makeham (1825/1860) actuarial hazard calculator showing age-independent accident risk vs. exponential aging mortality.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "JP",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1543,
+      "slug": "bohr-effect-hemoglobin-p50-acidosis-o2-drop",
+      "chunk": 145,
+      "section": "EE",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+      "title": "Bohr Effect on Hemoglobin: How Working-Muscle Acid Shifts P₅₀ to Unload Extra Oxygen",
+      "question": "Why does dropping blood pH from 7.40 to 7.15 right inside a sprinting leg automatically dump extra oxygen off hemoglobin?",
+      "hook": "Every −0.10 drop in pH shifts P₅₀ rightward — weakening hemoglobin's grip —",
+      "key_stat": "Using the Hill equation (n = 2.8) and Bohr slope Δlog₁₀P₅₀ / ΔpH = −0.48, acidosis (pH 7.15) pushes P₅₀ from 26.8 mmHg to 35.3 mmHg — unloading an extra +15.4 percentage points of O₂ in active tissue (29.3% → 44.8% at PO₂ = 35 mmHg)!",
+      "blurb": "Exact Hill-equation hemoglobin saturation calculator modeling the pH-driven Bohr shift between lungs and active muscle.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1544,
+      "slug": "hounsfield-ct-xray-attenuation-hu-tissue",
+      "chunk": 145,
+      "section": "EE",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+      "title": "Hounsfield CT Units: Exact Linear X-Ray Scale From −1,000 Air to +3,000 Dense Bone",
+      "question": "How does a hospital CT scanner turn raw X-ray dimming numbers μ into crisp black lungs, grey brain, and bright white bone?",
+      "hook": "Water anchors exact 0 HU, air anchors exact −1,000 HU —",
+      "key_stat": "Under HU = 1,000·(μ − μ_water) / (μ_water − μ_air), adipose fat (μ = 0.172 cm⁻¹) lands at −95 HU, soft muscle (+45 HU), acute blood clot (+65 HU), and dense cortical bone shoots past +1,200 HU!",
+      "blurb": "Exact CT Hounsfield Unit (HU) calculator mapping linear X-ray attenuation coefficients μ to radiodensity and Beer–Lambert transmission.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1545,
+      "slug": "goldblatt-renovascular-hypertension-drop-mmhg",
+      "chunk": 145,
+      "section": "EE",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+      "title": "Renal Artery Stenosis: Why a 70% Narrowing Crushes Kidney Pressure to Trigger Hypertension",
+      "question": "How tightly can plaque squeeze a kidney artery before Poiseuille R⁴ resistance drops downstream pressure past the renin-angiotensin trigger?",
+      "hook": "Resistance explodes as 1 / (1 − d)⁴ —",
+      "key_stat": "Holding baseline 100 mmHg pressure, a 50% diameter renal artery narrowing multiplies resistance 16× — yet because the healthy main artery holds only 2% of total kidney resistance initially, distal pressure holds at 98 → 75 mmHg through 50% narrowing before plunging to 56 mmHg at 60% and 28 mmHg at 70% stenosis!",
+      "blurb": "Series-resistance vascular model showing how Poiseuille r⁴ renal artery stenosis triggers distal pressure drop and renovascular hypertension.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1546,
+      "slug": "frank-starling-preload-stroke-volume-plateau",
+      "chunk": 145,
+      "section": "EE",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+      "title": "Frank–Starling Heart Curve: Why More Blood Filling Stops Boosting Stroke Volume",
+      "question": "If stretching heart muscle pumps more blood per beat, why does overfilling a failing ventricle flatten out instead of pumping harder?",
+      "hook": "Optimal sarcomere overlap peaks near 2.2 μm —",
+      "key_stat": "Using a Hill-saturating Frank–Starling curve (SV_max = 95 mL, K_50 = 6 mmHg), raising filling pressure from 4 → 12 mmHg lifts stroke volume 38 → 63 mL (+66%) — yet doubling 12 → 24 mmHg adds just +13 mL (+21%) while risking lung edema!",
+      "blurb": "Interactive Frank–Starling left-ventricular preload vs. stroke-volume calculator comparing healthy vs. failing contractility.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "slate",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1547,
+      "slug": "holliday-segar-421-pediatric-iv-fluid-ml",
+      "chunk": 145,
+      "section": "EE",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+      "title": "Holliday–Segar 4-2-1 Rule: Exact Pediatric Maintenance IV Fluid Rate From 3 to 70 kg",
+      "question": "Why does a 10 kg toddler need 4× MORE maintenance water per kilogram per hour than a 70 kg adult?",
+      "hook": "Small bodies burn far more calories per kilogram (Kleiber scaling) —",
+      "key_stat": "Under the exact Holliday–Segar (1957) 4-2-1 rule, a 10 kg child gets 40 mL/hr (4.0 mL/kg/hr), a 20 kg child gets 60 mL/hr (3.0 mL/kg/hr), and a 70 kg adult gets 110 mL/hr (just 1.57 mL/kg/hr!)",
+      "blurb": "Exact Holliday–Segar (1957) 4-2-1 maintenance fluid calculator showing hourly mL/hr, daily liters, and declining per-kg intensity.",
+      "parent": "HospitalSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "GB",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1548,
+      "slug": "child-pugh-cirrhosis-bilirubin-albumin-class",
+      "chunk": 145,
+      "section": "EE",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+      "title": "Child–Pugh Cirrhosis Score: How 5 Routine Labs Map to 1-Year Liver Survival",
+      "question": "How do 5 simple bedside markers (bilirubin, albumin, INR, ascites, encephalopathy) compress liver failure into Classes A, B, and C?",
+      "hook": "Each lab contributes 1, 2, or 3 points — sum ranges from 5 to 15 —",
+      "key_stat": "Child–Pugh Class A (5–6 pts) corresponds historically to ~100% 1-year survival, Class B (7–9 pts) drops to ~81%, and Class C (10–15 pts) plunges sharply to ~45%!",
+      "blurb": "Educational Child–Pugh (5–15 point) cirrhosis staging calculator mapping five clinical thresholds to Class A/B/C.",
+      "parent": "TrialWatch",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1549,
+      "slug": "davenport-diagram-buffer-line-acid-base-meq",
+      "chunk": 145,
+      "section": "EE",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+      "title": "Davenport Acid–Base Buffer Line: How Non-Bicarbonate Blood Buffers Resist Sudden CO₂ Spikes",
+      "question": "If you hold your breath and double blood CO₂, why doesn't blood pH crash cleanly — how much extra HCO₃⁻ do red-cell proteins manufacture on the fly?",
+      "hook": "Slope ≈ −25 mEq/L per pH unit acts like a chemical shock absorber —",
+      "key_stat": "Starting at pH 7.40 and [HCO₃⁻] = 24 mEq/L, acute CO₂ retention dropping pH to 7.20 generates +5.0 mEq/L of instant buffer bicarbonate (→ 29.0 mEq/L!) along the Davenport blood buffer line!",
+      "blurb": "Classic Davenport (1958) acid–base blood buffer line calculator tracking acute HCO₃⁻ generation and PaCO₂ changes via Henderson–Hasselbalch.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1550,
+      "slug": "nyquist-ecg-sampling-qrs-notch-fidelity-hz",
+      "chunk": 145,
+      "section": "EE",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+      "title": "ECG Sampling Rate & QRS Fidelity: Why 100 Hz Watches Miss Sharp Heartbeat Spikes",
+      "question": "A smart watch samples an ECG slowly to save battery — how high must sampling rate f_s climb to capture sharp QRS spikes cleanly without aliasing?",
+      "hook": "Nyquist demands f_s > 2 × f_max, and clinical diagnostic ECG needs 500 Hz+ —",
+      "key_stat": "If a sharp QRS heartbeat spike carries diagnostic content up to 150 Hz, Nyquist demands >300 Hz minimum — a 100 Hz wearable aliases 120 Hz energy right down onto 20 Hz, warping ST/QRS shape!",
+      "blurb": "Nyquist folding and alias-frequency calculator for diagnostic ECG vs. low-power wearable heart-rate sampling.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "plum",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

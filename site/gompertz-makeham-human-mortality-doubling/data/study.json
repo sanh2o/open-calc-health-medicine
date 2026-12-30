@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1542,
+    "slug": "gompertz-makeham-human-mortality-doubling",
+    "title": "Gompertz–Makeham Law: Why Human Mortality Risk Doubles Roughly Every 8 Years Past Age 30",
+    "question": "If a healthy 35-year-old faces tiny annual mortality risk, how fast does exponential aging turn it into double digits by 85?",
+    "parent": "MedicineAtlas",
+    "section": "EE",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "JP",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Age 30",
+      "age": 30,
+      "doubleYr": 8.0
+    },
+    {
+      "name": "Age 40",
+      "age": 40,
+      "doubleYr": 8.0
+    },
+    {
+      "name": "Age 55",
+      "age": 55,
+      "doubleYr": 8.0
+    },
+    {
+      "name": "Age 70",
+      "age": 70,
+      "doubleYr": 8.0
+    },
+    {
+      "name": "Age 85",
+      "age": 85,
+      "doubleYr": 8.0
+    },
+    {
+      "name": "Age 100",
+      "age": 100,
+      "doubleYr": 8.0
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1550,
+    "slug": "nyquist-ecg-sampling-qrs-notch-fidelity-hz",
+    "title": "ECG Sampling Rate & QRS Fidelity: Why 100 Hz Watches Miss Sharp Heartbeat Spikes",
+    "question": "A smart watch samples an ECG slowly to save battery — how high must sampling rate f_s climb to capture sharp QRS spikes cleanly without aliasing?",
+    "parent": "MedicineAtlas",
+    "section": "EE",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow Strap (100 Hz)",
+      "fsHz": 100,
+      "sigHz": 120
+    },
+    {
+      "name": "Wearable (128 Hz)",
+      "fsHz": 128,
+      "sigHz": 120
+    },
+    {
+      "name": "Holter (250 Hz)",
+      "fsHz": 250,
+      "sigHz": 120
+    },
+    {
+      "name": "AHA Diag (500 Hz)",
+      "fsHz": 500,
+      "sigHz": 150
+    },
+    {
+      "name": "Pace Pulse (1000 Hz)",
+      "fsHz": 1000,
+      "sigHz": 400
+    },
+    {
+      "name": "Undersamp (150 Hz)",
+      "fsHz": 150,
+      "sigHz": 120
+    }
+  ]
+}

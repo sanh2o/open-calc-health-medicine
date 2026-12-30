@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1545,
+    "slug": "goldblatt-renovascular-hypertension-drop-mmhg",
+    "title": "Renal Artery Stenosis: Why a 70% Narrowing Crushes Kidney Pressure to Trigger Hypertension",
+    "question": "How tightly can plaque squeeze a kidney artery before Poiseuille R⁴ resistance drops downstream pressure past the renin-angiotensin trigger?",
+    "parent": "MedicineAtlas",
+    "section": "EE",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Healthy (0%)",
+      "stenosisPct": 0,
+      "mapMmHg": 100
+    },
+    {
+      "name": "Mild (30%)",
+      "stenosisPct": 30,
+      "mapMmHg": 100
+    },
+    {
+      "name": "Moderate (50%)",
+      "stenosisPct": 50,
+      "mapMmHg": 100
+    },
+    {
+      "name": "Significant (60%)",
+      "stenosisPct": 60,
+      "mapMmHg": 100
+    },
+    {
+      "name": "Severe (70%)",
+      "stenosisPct": 70,
+      "mapMmHg": 100
+    },
+    {
+      "name": "Critical (80%)",
+      "stenosisPct": 80,
+      "mapMmHg": 100
+    }
+  ]
+}

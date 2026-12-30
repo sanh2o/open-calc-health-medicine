@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1543,
+    "slug": "bohr-effect-hemoglobin-p50-acidosis-o2-drop",
+    "title": "Bohr Effect on Hemoglobin: How Working-Muscle Acid Shifts P₅₀ to Unload Extra Oxygen",
+    "question": "Why does dropping blood pH from 7.40 to 7.15 right inside a sprinting leg automatically dump extra oxygen off hemoglobin?",
+    "parent": "MedicineAtlas",
+    "section": "EE",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Alkalosis (pH 7.60)",
+      "bloodPh": 7.6,
+      "tissuePo2": 35
+    },
+    {
+      "name": "Normal Rest (7.40)",
+      "bloodPh": 7.4,
+      "tissuePo2": 35
+    },
+    {
+      "name": "Moderate Acid (7.25)",
+      "bloodPh": 7.25,
+      "tissuePo2": 35
+    },
+    {
+      "name": "Sprint Acid (7.15)",
+      "bloodPh": 7.15,
+      "tissuePo2": 35
+    },
+    {
+      "name": "Severe Acid (7.00)",
+      "bloodPh": 7.0,
+      "tissuePo2": 35
+    },
+    {
+      "name": "Deep Tissue (25 mmHg)",
+      "bloodPh": 7.15,
+      "tissuePo2": 25
+    }
+  ]
+}

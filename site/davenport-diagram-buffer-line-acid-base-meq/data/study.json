@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1549,
+    "slug": "davenport-diagram-buffer-line-acid-base-meq",
+    "title": "Davenport Acid–Base Buffer Line: How Non-Bicarbonate Blood Buffers Resist Sudden CO₂ Spikes",
+    "question": "If you hold your breath and double blood CO₂, why doesn't blood pH crash cleanly — how much extra HCO₃⁻ do red-cell proteins manufacture on the fly?",
+    "parent": "MedicineAtlas",
+    "section": "EE",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Hypervent (pH 7.60)",
+      "bloodPh": 7.6,
+      "bufferSlope": 25
+    },
+    {
+      "name": "Normal (pH 7.40)",
+      "bloodPh": 7.4,
+      "bufferSlope": 25
+    },
+    {
+      "name": "Mild CO₂ (7.30)",
+      "bloodPh": 7.3,
+      "bufferSlope": 25
+    },
+    {
+      "name": "Acute Acid (7.20)",
+      "bloodPh": 7.2,
+      "bufferSlope": 25
+    },
+    {
+      "name": "Severe CO₂ (7.10)",
+      "bloodPh": 7.1,
+      "bufferSlope": 25
+    },
+    {
+      "name": "Anemic (Slope 18)",
+      "bloodPh": 7.2,
+      "bufferSlope": 18
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1547,
+    "slug": "holliday-segar-421-pediatric-iv-fluid-ml",
+    "title": "Holliday–Segar 4-2-1 Rule: Exact Pediatric Maintenance IV Fluid Rate From 3 to 70 kg",
+    "question": "Why does a 10 kg toddler need 4× MORE maintenance water per kilogram per hour than a 70 kg adult?",
+    "parent": "HospitalSim",
+    "section": "EE",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Infant (5 kg)",
+      "weightKg": 5
+    },
+    {
+      "name": "Toddler (10 kg)",
+      "weightKg": 10
+    },
+    {
+      "name": "Preschool (15 kg)",
+      "weightKg": 15
+    },
+    {
+      "name": "Child (20 kg)",
+      "weightKg": 20
+    },
+    {
+      "name": "Pre-Teen (40 kg)",
+      "weightKg": 40
+    },
+    {
+      "name": "Adult (70 kg)",
+      "weightKg": 70
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1546,
+    "slug": "frank-starling-preload-stroke-volume-plateau",
+    "title": "Frank–Starling Heart Curve: Why More Blood Filling Stops Boosting Stroke Volume",
+    "question": "If stretching heart muscle pumps more blood per beat, why does overfilling a failing ventricle flatten out instead of pumping harder?",
+    "parent": "MedicineAtlas",
+    "section": "EE",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Dehydrated (4 mmHg)",
+      "edpMmHg": 4,
+      "contractility": 1.0
+    },
+    {
+      "name": "Normal Rest (8 mmHg)",
+      "edpMmHg": 8,
+      "contractility": 1.0
+    },
+    {
+      "name": "Optimal Fill (12)",
+      "edpMmHg": 12,
+      "contractility": 1.0
+    },
+    {
+      "name": "Fluid Overload (24)",
+      "edpMmHg": 24,
+      "contractility": 1.0
+    },
+    {
+      "name": "Heart Failure (0.55)",
+      "edpMmHg": 18,
+      "contractility": 0.55
+    },
+    {
+      "name": "Exercise Surge (1.35)",
+      "edpMmHg": 14,
+      "contractility": 1.35
+    }
+  ]
+}

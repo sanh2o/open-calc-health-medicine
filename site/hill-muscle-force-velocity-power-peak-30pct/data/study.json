@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1541,
+    "slug": "hill-muscle-force-velocity-power-peak-30pct",
+    "title": "Hill's Muscle Hyperbola: Why Peak Cycling & Sprint Power Always Lands Near 30% Max Speed",
+    "question": "If you pedal as fast as possible you produce zero force; push your hardest and you barely move — at what exact speed does human muscle maximize watts?",
+    "parent": "MedicineAtlas",
+    "section": "EE",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "AU"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow Grind (10%)",
+      "velFrac": 0.1,
+      "aRatio": 0.25
+    },
+    {
+      "name": "Heavy Push (20%)",
+      "velFrac": 0.2,
+      "aRatio": 0.25
+    },
+    {
+      "name": "Sweet Spot (31%)",
+      "velFrac": 0.31,
+      "aRatio": 0.25
+    },
+    {
+      "name": "Fast Spin (50%)",
+      "velFrac": 0.5,
+      "aRatio": 0.25
+    },
+    {
+      "name": "Spin-Out (80%)",
+      "velFrac": 0.8,
+      "aRatio": 0.25
+    },
+    {
+      "name": "Fast-Twitch (a=0.40)",
+      "velFrac": 0.34,
+      "aRatio": 0.4
+    }
+  ]
+}

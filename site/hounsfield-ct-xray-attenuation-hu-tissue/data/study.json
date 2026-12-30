@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1544,
+    "slug": "hounsfield-ct-xray-attenuation-hu-tissue",
+    "title": "Hounsfield CT Units: Exact Linear X-Ray Scale From −1,000 Air to +3,000 Dense Bone",
+    "question": "How does a hospital CT scanner turn raw X-ray dimming numbers μ into crisp black lungs, grey brain, and bright white bone?",
+    "parent": "MedicineAtlas",
+    "section": "EE",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VII",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Air (0.0002)",
+      "mu": 0.0002,
+      "thickCm": 10
+    },
+    {
+      "name": "Lung (−700 HU)",
+      "mu": 0.057,
+      "thickCm": 10
+    },
+    {
+      "name": "Fat (−95 HU)",
+      "mu": 0.172,
+      "thickCm": 10
+    },
+    {
+      "name": "Water (0 HU)",
+      "mu": 0.19,
+      "thickCm": 10
+    },
+    {
+      "name": "Blood Clot (+65)",
+      "mu": 0.2023,
+      "thickCm": 10
+    },
+    {
+      "name": "Cortical Bone",
+      "mu": 0.42,
+      "thickCm": 10
+    }
+  ]
+}

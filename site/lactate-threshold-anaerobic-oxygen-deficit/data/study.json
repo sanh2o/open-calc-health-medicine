@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1446,
+    "slug": "lactate-threshold-anaerobic-oxygen-deficit",
+    "title": "Critical-Power Exhaustion Clock: Why 10% Above Threshold Halves Your Time to Blow Up",
+    "question": "If an athlete's Critical Power (CP) is 250 W and anaerobic battery W' is 20 kJ, why does pushing from 275 W to 300 W cut time-to-exhaustion cleanly in half?",
+    "parent": "MedicineAtlas",
+    "section": "DU",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "KE"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Just Over (+10 W)",
+      "cpW": 250,
+      "wPrimeKj": 20,
+      "powerW": 260
+    },
+    {
+      "name": "+10% Surge (275 W)",
+      "cpW": 250,
+      "wPrimeKj": 20,
+      "powerW": 275
+    },
+    {
+      "name": "+20% Surge (300 W)",
+      "cpW": 250,
+      "wPrimeKj": 20,
+      "powerW": 300
+    },
+    {
+      "name": "VO2max Push (350 W)",
+      "cpW": 250,
+      "wPrimeKj": 20,
+      "powerW": 350
+    },
+    {
+      "name": "Sprint Attack (450 W)",
+      "cpW": 250,
+      "wPrimeKj": 20,
+      "powerW": 450
+    },
+    {
+      "name": "Pro Climber (380 W)",
+      "cpW": 380,
+      "wPrimeKj": 24,
+      "powerW": 430
+    }
+  ]
+}

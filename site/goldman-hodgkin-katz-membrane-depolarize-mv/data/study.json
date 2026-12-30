@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1443,
+    "slug": "goldman-hodgkin-katz-membrane-depolarize-mv",
+    "title": "Goldman–Hodgkin–Katz Neuron Voltage: Flipping From −70 mV to +45 mV in 1 Millisecond",
+    "question": "Without changing ion concentrations inside or outside a neuron, how much membrane voltage swings purely by opening sodium (Na⁺) permeability channels 20×?",
+    "parent": "MedicineAtlas",
+    "section": "DU",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Resting Neuron",
+      "pNa": 0.04,
+      "kOutMm": 4.0,
+      "tempC": 37
+    },
+    {
+      "name": "Hyperkalemia (7 mM)",
+      "pNa": 0.04,
+      "kOutMm": 7.0,
+      "tempC": 37
+    },
+    {
+      "name": "Hypokalemia (2 mM)",
+      "pNa": 0.04,
+      "kOutMm": 2.0,
+      "tempC": 37
+    },
+    {
+      "name": "Threshold Leak (0.2)",
+      "pNa": 0.2,
+      "kOutMm": 4.0,
+      "tempC": 37
+    },
+    {
+      "name": "Early Spike (2.0)",
+      "pNa": 2.0,
+      "kOutMm": 4.0,
+      "tempC": 37
+    },
+    {
+      "name": "Peak Spike (20.0)",
+      "pNa": 20.0,
+      "kOutMm": 4.0,
+      "tempC": 37
+    }
+  ]
+}

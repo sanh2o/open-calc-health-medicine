@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1447,
+    "slug": "cochlea-bekesy-place-theory-frequency-map",
+    "title": "Greenwood Cochlea Map: Why Loud Concerts Wreck 4 kHz Inside the First 12 Millimeters",
+    "question": "Your coiled inner-ear cochlea is only 35 mm long — where along that tiny spiral do bass (100 Hz), speech (1 kHz), and mosquito buzz (16 kHz) actually vibrate?",
+    "parent": "MedicineAtlas",
+    "section": "DU",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "JP"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sub-Bass (100 Hz)",
+      "freqHz": 100,
+      "lengthMm": 35
+    },
+    {
+      "name": "Low Speech (250 Hz)",
+      "freqHz": 250,
+      "lengthMm": 35
+    },
+    {
+      "name": "Mid Vowel (1 kHz)",
+      "freqHz": 1000,
+      "lengthMm": 35
+    },
+    {
+      "name": "Noise Notch (4 kHz)",
+      "freqHz": 4000,
+      "lengthMm": 35
+    },
+    {
+      "name": "Sibilance (8 kHz)",
+      "freqHz": 8000,
+      "lengthMm": 35
+    },
+    {
+      "name": "Teen Limit (16 kHz)",
+      "freqHz": 16000,
+      "lengthMm": 35
+    }
+  ]
+}

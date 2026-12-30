@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1450,
+    "slug": "capillary-krogh-cylinder-tissue-oxygen-drop",
+    "title": "Krogh Tissue Oxygen Cylinder: Why Doubling Capillary Spacing Triggers Instant Anoxia",
+    "question": "If edema or tumor growth doubles the spacing between microscopic capillaries, why does tissue oxygen drop 4× harder — killing cells silently in the middle?",
+    "parent": "MedicineAtlas",
+    "section": "DU",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Heart Muscle (20 μm)",
+      "tissueRadiusUm": 20,
+      "metabRate": 1.0,
+      "capPo2MmHg": 40
+    },
+    {
+      "name": "Healthy Muscle (30 μm)",
+      "tissueRadiusUm": 30,
+      "metabRate": 1.0,
+      "capPo2MmHg": 40
+    },
+    {
+      "name": "Mild Edema (45 μm)",
+      "tissueRadiusUm": 45,
+      "metabRate": 1.0,
+      "capPo2MmHg": 40
+    },
+    {
+      "name": "Tumor Margin (60 μm)",
+      "tissueRadiusUm": 60,
+      "metabRate": 1.0,
+      "capPo2MmHg": 40
+    },
+    {
+      "name": "Exercise (30 μm, 2×)",
+      "tissueRadiusUm": 30,
+      "metabRate": 2.0,
+      "capPo2MmHg": 40
+    },
+    {
+      "name": "O₂ Therapy (60 μm)",
+      "tissueRadiusUm": 60,
+      "metabRate": 1.0,
+      "capPo2MmHg": 80
+    }
+  ]
+}

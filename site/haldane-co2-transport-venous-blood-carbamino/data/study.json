@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1442,
+    "slug": "haldane-co2-transport-venous-blood-carbamino",
+    "title": "How Blood Carries CO₂: Why Only 7% Dissolves While 70% Rides as Bicarbonate",
+    "question": "As blood leaves your muscles loaded with CO₂, what exact fraction rides dissolved in plasma, bound to hemoglobin, or converted into bicarbonate buffer?",
+    "parent": "MedicineAtlas",
+    "section": "DU",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Resting Venous",
+      "cardiacOutputLpm": 5.0,
+      "avDiffMlPerL": 40,
+      "haldaneBoostPct": 100
+    },
+    {
+      "name": "Moderate Exercise",
+      "cardiacOutputLpm": 12.0,
+      "avDiffMlPerL": 70,
+      "haldaneBoostPct": 100
+    },
+    {
+      "name": "Peak Sprint",
+      "cardiacOutputLpm": 20.0,
+      "avDiffMlPerL": 100,
+      "haldaneBoostPct": 100
+    },
+    {
+      "name": "No Haldane (Anemia)",
+      "cardiacOutputLpm": 5.0,
+      "avDiffMlPerL": 40,
+      "haldaneBoostPct": 50
+    },
+    {
+      "name": "High O₂ Unload",
+      "cardiacOutputLpm": 5.0,
+      "avDiffMlPerL": 55,
+      "haldaneBoostPct": 120
+    },
+    {
+      "name": "Rest (Low CO)",
+      "cardiacOutputLpm": 3.5,
+      "avDiffMlPerL": 55,
+      "haldaneBoostPct": 100
+    }
+  ]
+}

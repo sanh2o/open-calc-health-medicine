@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1444,
+    "slug": "fick-principle-dialysis-clearance-blood-flow",
+    "title": "Dialyzer Clearance Ceiling: Why Doubling Blood Flow Above 400 mL/min Barely Helps",
+    "question": "If a kidney dialysis machine runs blood faster through the artificial filter, why does urea clearance plateau sharply well below blood pump speed?",
+    "parent": "HospitalSim",
+    "section": "DU",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "JP"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow Pump (200 mL)",
+      "qb": 200,
+      "qd": 500,
+      "k0a": 700
+    },
+    {
+      "name": "Standard (300 mL)",
+      "qb": 300,
+      "qd": 500,
+      "k0a": 700
+    },
+    {
+      "name": "Fast Pump (400 mL)",
+      "qb": 400,
+      "qd": 500,
+      "k0a": 700
+    },
+    {
+      "name": "Max Pump (600 mL)",
+      "qb": 600,
+      "qd": 500,
+      "k0a": 700
+    },
+    {
+      "name": "High-Flux (K0A=1200)",
+      "qb": 400,
+      "qd": 800,
+      "k0a": 1200
+    },
+    {
+      "name": "Low QD (300 mL)",
+      "qb": 400,
+      "qd": 300,
+      "k0a": 700
+    }
+  ]
+}

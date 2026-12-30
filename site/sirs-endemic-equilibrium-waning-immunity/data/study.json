@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1448,
+    "slug": "sirs-endemic-equilibrium-waning-immunity",
+    "title": "SIRS Waning-Immunity Equilibrium: Why a 6-Month Immunity Clock Keeps Viruses Forever",
+    "question": "If an infection has R₀ = 3.0 and lasts 7 days, what steady share of a population stays actively sick at ANY moment if immunity fades in 6 months vs. 5 years?",
+    "parent": "TrialWatch",
+    "section": "DU",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "GB"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Cold (6 mo, R₀=3)",
+      "r0": 3.0,
+      "infDays": 7,
+      "immuneMonths": 6
+    },
+    {
+      "name": "Annual (12 mo, R₀=3)",
+      "r0": 3.0,
+      "infDays": 7,
+      "immuneMonths": 12
+    },
+    {
+      "name": "2-Yr Immune (R₀=3)",
+      "r0": 3.0,
+      "infDays": 7,
+      "immuneMonths": 24
+    },
+    {
+      "name": "5-Yr Immune (R₀=3)",
+      "r0": 3.0,
+      "infDays": 7,
+      "immuneMonths": 60
+    },
+    {
+      "name": "High R₀=6 (12 mo)",
+      "r0": 6.0,
+      "infDays": 7,
+      "immuneMonths": 12
+    },
+    {
+      "name": "Subcritical (R₀=0.9)",
+      "r0": 0.9,
+      "infDays": 7,
+      "immuneMonths": 6
+    }
+  ]
+}

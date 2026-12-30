@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1441,
+    "slug": "mendelian-hardy-weinberg-carrier-frequency",
+    "title": "Hardy–Weinberg Silent Carriers: Why a 1-in-10,000 Disease Hides 1-in-50 Carriers",
+    "question": "If a recessive genetic condition affects only 1 in 10,000 newborns, why is roughly 1 in every 50 healthy people walking around silently carrying the gene?",
+    "parent": "MedicineAtlas",
+    "section": "DU",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Common (1 in 400)",
+      "incidencePerM": 2500,
+      "popK": 1000
+    },
+    {
+      "name": "CF-like (1 in 2,500)",
+      "incidencePerM": 400,
+      "popK": 1000
+    },
+    {
+      "name": "PKU-like (1 in 10,000)",
+      "incidencePerM": 100,
+      "popK": 1000
+    },
+    {
+      "name": "Rare (1 in 40,000)",
+      "incidencePerM": 25,
+      "popK": 1000
+    },
+    {
+      "name": "Very Rare (1 in 100k)",
+      "incidencePerM": 10,
+      "popK": 1000
+    },
+    {
+      "name": "Ultra-Rare (1 in 1M)",
+      "incidencePerM": 1,
+      "popK": 1000
+    }
+  ]
+}

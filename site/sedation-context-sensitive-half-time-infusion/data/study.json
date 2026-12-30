@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1449,
+    "slug": "sedation-context-sensitive-half-time-infusion",
+    "title": "Why Fentanyl Lingers 4 Hours While Remifentanil Wakes Patients in 4 Minutes",
+    "question": "If you run an IV sedative drip for 6 hours instead of 30 minutes, why does awakening time jump 10× for fat-soluble drugs yet stay flat for ultra-short agents?",
+    "parent": "HospitalSim",
+    "section": "DU",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "GB",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Remifentanil (6h)",
+      "infusionHr": 6,
+      "baseHalfMin": 3.5,
+      "tissueAccum": 0.05
+    },
+    {
+      "name": "Propofol (2h)",
+      "infusionHr": 2,
+      "baseHalfMin": 12,
+      "tissueAccum": 0.8
+    },
+    {
+      "name": "Propofol (8h)",
+      "infusionHr": 8,
+      "baseHalfMin": 12,
+      "tissueAccum": 0.8
+    },
+    {
+      "name": "Fentanyl (1h)",
+      "infusionHr": 1,
+      "baseHalfMin": 20,
+      "tissueAccum": 2.4
+    },
+    {
+      "name": "Fentanyl (6h)",
+      "infusionHr": 6,
+      "baseHalfMin": 20,
+      "tissueAccum": 2.4
+    },
+    {
+      "name": "Midazolam (12h)",
+      "infusionHr": 12,
+      "baseHalfMin": 35,
+      "tissueAccum": 1.6
+    }
+  ]
+}

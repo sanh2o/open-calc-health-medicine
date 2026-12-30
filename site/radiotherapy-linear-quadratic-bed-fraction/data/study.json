@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1445,
+    "slug": "radiotherapy-linear-quadratic-bed-fraction",
+    "title": "Radiotherapy BED & EQD2: Why Fewer Bigger Doses Burn Normal Tissue Faster",
+    "question": "If two radiation schedules deliver the exact same 60 Gy total dose, why does giving 12×5 Gy hurt late-responding healthy tissue WAY harder than 30×2 Gy?",
+    "parent": "MedicineAtlas",
+    "section": "DU",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math VI",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "30×2 Gy (Late α/β=3)",
+      "fractions": 30,
+      "dosePerFrac": 2.0,
+      "alphaBeta": 3
+    },
+    {
+      "name": "12×5 Gy (Late α/β=3)",
+      "fractions": 12,
+      "dosePerFrac": 5.0,
+      "alphaBeta": 3
+    },
+    {
+      "name": "5×12 Gy SBRT (α/β=3)",
+      "fractions": 5,
+      "dosePerFrac": 12.0,
+      "alphaBeta": 3
+    },
+    {
+      "name": "30×2 Gy (Tumor α/β=10)",
+      "fractions": 30,
+      "dosePerFrac": 2.0,
+      "alphaBeta": 10
+    },
+    {
+      "name": "12×5 Gy (Tumor α/β=10)",
+      "fractions": 12,
+      "dosePerFrac": 5.0,
+      "alphaBeta": 10
+    },
+    {
+      "name": "20×3 Gy Moderate",
+      "fractions": 20,
+      "dosePerFrac": 3.0,
+      "alphaBeta": 3
+    }
+  ]
+}

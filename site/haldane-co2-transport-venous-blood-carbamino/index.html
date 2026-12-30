@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>How Blood Carries CO₂: Why Only 7% Dissolves While 70% Rides as Bicarbonate</title>
+<meta name="description" content="As blood leaves your muscles loaded with CO₂, what exact fraction rides dissolved in plasma, bound to hemoglobin, or converted into bicarbonate buffer?">
+<meta property="og:title" content="How Blood Carries CO₂: Why Only 7% Dissolves While 70% Rides as Bicarbonate">
+<meta property="og:description" content="As blood leaves your muscles loaded with CO₂, what exact fraction rides dissolved in plasma, bound to hemoglobin, or converted into bicarbonate buffer?">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #1442 · Health, Physiology, Pharmacology &amp; Clinical Math VI · MedicineAtlas · GLOBAL · US · GB · IN</div>
+  <h1>As blood leaves your muscles loaded with CO₂, what exact fraction rides dissolved in plasma, bound to hemoglobin, or converted into bicarbonate buffer?</h1>
+  <p class="thesis" id="thesis">Across typical resting arterial-to-venous transport (Δ40 mL CO₂ per L blood), only 7% dissolves directly in plasma, ~23% latches onto hemoglobin as carbamino-Hb (boosted by the Haldane effect when O₂ unloads!), and ~70% travels safely disguised as bicarbonate (HCO₃⁻) buffer!</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Total CO₂ cleared per minute (mL/min) from tissues to lungs</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">Deoxygenated hemoglobin binds CO₂ far more eagerly than oxygenated Hb — the Haldane effect doubles unloading efficiency in the lungs.</p>
+</div>
+<div class="card panel" style="margin:16px 0">
+  <div class="sec-h"><h3 style="margin:0">Cardiac output, A–V CO₂ diff, dissolved, carbamino, and bicarbonate fluxes</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+<div class="grid g2" style="margin:16px 0">
+  <div class="callout teal" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px">Ponder &amp; Commentate</div>
+    <p>Inside red blood cells, carbonic anhydrase is one of the fastest enzymes in nature (~10⁶ reactions/sec), turning waste CO₂ into bicarbonate so blood pH barely budges 0.04 units between arteries and veins. In the lungs, O₂ rushing back onto hemoglobin kicks CO₂ straight off via the Haldane effect.</p>
+  </div>
+  <div class="callout" style="margin:0;max-width:none">
+    <div class="kicker" style="margin-bottom:8px;color:#8a6115">Make It Useful · Rule of Thumb</div>
+    <ul style="margin:0;padding-left:18px"><li><strong>7% / 23% / 70% classic split:</strong> dissolved plasma, carbamino-Hb, and bicarbonate buffer carry the entire resting load.</li><li><strong>Haldane reciprocity:</strong> O₂ unloading in muscle helps load CO₂; O₂ loading in lungs helps dump CO₂.</li></ul>
+  </div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { compute } from './js/model.js';
+renderChrome({"brandMain": "CO\u2082 Transport", "brandSub": "Haldane Blood Split", "repo": "https://github.com/sanh2o/open-calc-health-medicine", "tabs": [["home", "index.html", "Overview"], ["calc", "calculator.html", "Calculator"], ["meth", "methods.html", "Methods"]], "active": "home", "footerHtml": "<span>Open-data &amp; first-principles audit</span><span>MIT License</span>"});
+const data = await (await fetch('./data/study.json')).json();
+const rows = data.scenarios.map((sc) => ({ ...sc, ...compute(sc) }));
+function fmtVal(v, kind) {
+  if (typeof v === 'string') return v;
+  if (v == null || !isFinite(v)) return '—';
+  if (kind === 'pct0') return (v * 100).toFixed(0) + '%';
+  if (kind === 'pct1') return (v * 100).toFixed(1) + '%';
+  if (kind === 'pct2') return (v * 100).toFixed(2) + '%';
+  if (kind === 'pct3') return (v * 100).toFixed(3) + '%';
+  if (kind === 'n0') return fmt.n(v, 0);
+  if (kind === 'n1') return fmt.n(v, 1);
+  if (kind === 'n2') return fmt.n(v, 2);
+  if (kind === 'n3') return fmt.n(v, 3);
+  if (kind === 'n4') return fmt.n(v, 4);
+  if (kind === 'usd') return fmt.usd(v, 0);
+  return String(v);
+}
+const kpiCfg = [{"idx": 0, "key": "totalMlMin", "label": "Rest CO\u2082 Flux", "fmt": "n0", "suffix": " mL/m", "cls": "good"}, {"idx": 0, "key": "bicarbPct", "label": "Bicarbonate Share", "fmt": "n0", "suffix": "%", "cls": "good"}, {"idx": 2, "key": "totalMlMin", "label": "Sprint CO\u2082 Flux", "fmt": "n0", "suffix": " mL/m", "cls": "bad"}, {"idx": 0, "key": "dissolvedMlMin", "label": "Dissolved (Rest)", "fmt": "n0", "suffix": " mL/m", "cls": "warn"}];
+document.getElementById('kpis').innerHTML = kpiCfg.map((k) => {
+  const r = rows[k.idx];
+  const val = fmtVal(r[k.key], k.fmt) + (k.suffix || '');
+  return `<div class="kpi ${k.cls || ''}"><b>${val}</b><span>${k.label}</span></div>`;
+}).join('');
+const chartKey = "totalMlMin";
+const chartFmt = "n0";
+const chartSuffix = " mL/m";
+const vals = rows.map((r) => Number(r[chartKey]) || 0);
+const loV = Math.min(0, ...vals);
+const hiV = Math.max(1e-6, ...vals) * 1.15;
+const W = 680, H = 230, sy = scale(loV, hiV, 184, 26), y0 = sy(0);
+const g = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'chart' }, document.getElementById('chart'));
+svg('line', { x1: 42, y1: y0, x2: W - 18, y2: y0, stroke: COL.line2 }, g);
+const stepX = (W - 76) / rows.length;
+const barW = Math.min(54, stepX * 0.56);
+rows.forEach((r, i) => {
+  const v = Number(r[chartKey]) || 0;
+  const x = 48 + i * stepX + (stepX - barW) / 2;
+  const top = v >= 0 ? sy(v) : y0;
+  const h = Math.max(3, Math.abs(sy(v) - y0));
+  const fill = v < 0 ? COL.terra : (i === rows.length - 1 ? COL.ochre : COL.teal);
+  svg('rect', { x, y: top, width: barW, height: h, rx: 3, fill }, g);
+  const shortLbl = r.name.length > 14 ? r.name.slice(0, 13) + '…' : r.name;
+  text(g, x + barW / 2, 206, shortLbl, { 'text-anchor': 'middle', 'font-size': 9.5 });
+  text(g, x + barW / 2, v >= 0 ? top - 5 : top + h + 12, fmtVal(v, chartFmt) + chartSuffix, { 'text-anchor': 'middle', 'font-size': 9.5 });
+});
+const cols = [["State", "name", "str", false, ""], ["CO L/m", "cardiacOutputLpm", "n1", true, ""], ["Total", "totalMlMin", "n0", true, " mL/m"], ["Dissolv.", "dissolvedMlMin", "n0", true, ""], ["Carb-Hb", "carbaminoMlMin", "n0", true, ""], ["HCO\u2083\u207b", "bicarbMlMin", "n0", true, ""]];
+document.getElementById('tbl').innerHTML = '<thead><tr>' + cols.map(([h, , , isN]) => `<th${isN ? ' class="n"' : ''}>${h}</th>`).join('') + '</tr></thead><tbody>' + rows.map((r) => '<tr>' + cols.map(([, key, kind, isN, suf]) => `<td${isN ? ' class="n"' : ''}>${fmtVal(r[key], kind)}${suf || ''}</td>`).join('') + '</tr>').join('') + '</tbody>';
+</script>
+</body></html>

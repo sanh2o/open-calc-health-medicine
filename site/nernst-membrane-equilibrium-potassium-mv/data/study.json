@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1743,
+    "slug": "nernst-membrane-equilibrium-potassium-mv",
+    "title": "Nernst Cell Potential: Exact Millivolts Across a Living Neuron Membrane",
+    "question": "If potassium ions sit 28× denser inside a human neuron than outside (140 vs 5 mM), what exact voltage holds them in equilibrium?",
+    "parent": "MedicineAtlas",
+    "section": "EY",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Normal K⁺ (5 / 140)",
+      "outMm": 5,
+      "inMm": 140,
+      "valence": 1
+    },
+    {
+      "name": "Low K⁺ (2.5 / 140)",
+      "outMm": 2.5,
+      "inMm": 140,
+      "valence": 1
+    },
+    {
+      "name": "High K⁺ (8 / 140)",
+      "outMm": 8,
+      "inMm": 140,
+      "valence": 1
+    },
+    {
+      "name": "Severe K⁺ (10 / 140)",
+      "outMm": 10,
+      "inMm": 140,
+      "valence": 1
+    },
+    {
+      "name": "Normal Na⁺ (145/12)",
+      "outMm": 145,
+      "inMm": 12,
+      "valence": 1
+    },
+    {
+      "name": "Normal Ca²⁺ (1.2/1e-4)",
+      "outMm": 1.2,
+      "inMm": 0.001,
+      "valence": 2
+    }
+  ]
+}

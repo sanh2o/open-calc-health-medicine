@@ -2,8 +2,8 @@
   "schema": "open-calc-theme-v1",
   "repo": "open-calc-health-medicine",
   "theme": "Health & medicine",
-  "title": "Health & Medicine Studies (140)",
-  "count": 140,
+  "title": "Health & Medicine Studies (150)",
+  "count": 150,
   "studies": [
     {
       "num": 155,
@@ -3635,6 +3635,276 @@
         "IN"
       ],
       "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1741,
+      "slug": "laplace-law-heart-wall-stress-dilated-cm",
+      "chunk": 165,
+      "section": "EY",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+      "title": "Laplace Heart Wall Stress: Why an Enlarged Heart Works Twice as Hard",
+      "question": "At the exact same 120 mmHg blood pressure, how brutally does dilating a failing heart chamber from 2.5 → 4.0 cm amplify muscle wall stress?",
+      "hook": "σ = (P · r) / (2 · h) punishes big thin chambers —",
+      "key_stat": "Under Laplace's law at 120 mmHg, a normal left ventricle (r = 2.5 cm, wall h = 1.0 cm) feels stress index 150 — dilating to r = 4.0 cm with thinned h = 0.7 cm rockets wall stress 2.3× straight to 343!",
+      "blurb": "Exact Laplace spherical wall-stress calculator illustrating cardiac hypertrophy, dilation, and heart-failure mechanics (educational only).",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1742,
+      "slug": "laplace-alveoli-surfactant-collapse-pressure",
+      "chunk": 165,
+      "section": "EY",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+      "title": "Alveolar Collapse (Laplace): Why Tiny Lung Bubbles Need Surfactant",
+      "question": "If two connected lung alveoli share the same surface tension, why does the tiny one collapse straight into the big one without soap-like surfactant?",
+      "hook": "P = 2 · T / r shoots sky-high inside tiny radii —",
+      "key_stat": "In pure water (T = 72 mN/m), a tiny 50 μm alveolus fights 29.4 cmH₂O collapsing pressure vs. 14.7 cmH₂O at 100 μm! Lung surfactant cuts tension down to ~10 mN/m — plunging pressure 7× down to just 4.1 cmH₂O!",
+      "blurb": "Exact Young–Laplace alveolar collapse-pressure calculator demonstrating how pulmonary surfactant prevents lung collapse (educational).",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1743,
+      "slug": "nernst-membrane-equilibrium-potassium-mv",
+      "chunk": 165,
+      "section": "EY",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+      "title": "Nernst Cell Potential: Exact Millivolts Across a Living Neuron Membrane",
+      "question": "If potassium ions sit 28× denser inside a human neuron than outside (140 vs 5 mM), what exact voltage holds them in equilibrium?",
+      "hook": "E = −61.5 · log₁₀([K⁺]_in / [K⁺]_out) mV at 37 °C —",
+      "key_stat": "At body temperature 37 °C, a 28:1 potassium gradient (140 vs 5 mM) creates exact E_K = −89.0 mV! Double extracellular K⁺ to 10 mM (hyperkalemia!) and resting potential jumps sharply toward −70.5 mV!",
+      "blurb": "Exact Nernst (1889) transmembrane equilibrium-potential calculator for K⁺, Na⁺, and Cl⁻ at 37 °C (educational physiology).",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1744,
+      "slug": "fridericia-vs-bazett-qtc-heart-rate-bias-ms",
+      "chunk": 165,
+      "section": "EY",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+      "title": "QTc Heart-Rate Formulas: Why Bazett Over-Flags Fast Pulses vs. Fridericia",
+      "question": "If a feverish patient's ECG shows raw QT = 330 ms at 110 bpm, why does Bazett scream 'prolonged' while Fridericia stays normal?",
+      "hook": "RR^(−1/2) vs. RR^(−1/3) diverges steeply with pulse —",
+      "key_stat": "At 60 bpm (RR = 1.0 s), Bazett and Fridericia match identically! Yet at 110 bpm with raw QT = 330 ms, Bazett leaps to 447 ms vs. Fridericia 404 ms (+43 ms artificial overcorrection!)",
+      "blurb": "Exact Bazett (1920) vs. Fridericia (1920) QTc heart-rate correction calculator illustrating fast-pulse over-flagging bias (educational).",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "plum",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1745,
+      "slug": "ckd-epi-2021-race-free-egfr-creatinine-ml",
+      "chunk": 165,
+      "section": "EY",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+      "title": "CKD-EPI 2021 eGFR: Why Tiny Creatinine Jumps Drop Kidney Function Steeply",
+      "question": "If serum creatinine creeps from 1.0 → 2.0 mg/dL, does estimated kidney filtration drop in half or much steeper?",
+      "hook": "Power exponent −1.200 accelerates past the knot —",
+      "key_stat": "Under the exact race-free CKD-EPI 2021 formula (45-yr male), creeping creatinine from 0.9 → 1.8 mg/dL slashes eGFR straight from 107 down to 46.6 mL/min/1.73m² (−56.4% loss!)",
+      "blurb": "Exact CKD-EPI 2021 race-free creatinine eGFR formula calculator illustrating nonlinear renal-function decay (educational only).",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "sage",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1746,
+      "slug": "meld-score-liver-transplant-90day-mortality",
+      "chunk": 165,
+      "section": "EY",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+      "title": "MELD Liver Score: Logarithmic Weighting Behind Transplant Triage",
+      "question": "Why does doubling bilirubin from 1 → 2 mg/dL add the exact same +2.6 points as doubling from 10 → 20 mg/dL?",
+      "hook": "MELD = 3.78·ln(Bili) + 11.2·ln(INR) + 9.57·ln(Cr) + 6.43 —",
+      "key_stat": "Classic UNOS MELD gives INR the steepest slope (11.2× vs 3.78× bilirubin!): normal labs (1, 1, 1) score exact 6 — jumping INR 1.0 → 2.0 adds +7.8 points, while doubling bilirubin only adds +2.6!",
+      "blurb": "Exact classic MELD (2002) logarithmic severity-score calculator revealing each lab's log sensitivity (educational only).",
+      "parent": "HospitalSim",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "ochre",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1747,
+      "slug": "pk-loading-dose-vs-5-halflives-steady-state",
+      "chunk": 165,
+      "section": "EY",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+      "title": "The 5-Half-Life Rule: Why Reaching Steady Drug Levels Takes Exact 96.9%",
+      "question": "If you take a pill once every half-life with zero loading dose, what exact percentage of steady state do you hit after 1, 3, and 5 half-lives?",
+      "hook": "Fraction reached = 1 − (1/2)^n —",
+      "key_stat": "Without a loading dose, 1 half-life reaches just 50.0% of steady state, 3 reaches 87.5%, 4 reaches 93.8%, and 5 reaches exact 96.9% — leaving only 3.1% gap left!",
+      "blurb": "Exact exponential drug-accumulation calculator demonstrating the universal 5-half-life steady-state law (educational only).",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "terra",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1748,
+      "slug": "first-pass-hepatic-extraction-oral-bioavail",
+      "chunk": 165,
+      "section": "EY",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+      "title": "First-Pass Liver Effect: Why Swallowing 100 mg Sometimes Delivers Just 15 mg",
+      "question": "If a tablet absorbs 100% through the gut wall, why can high liver extraction destroy 85% before the blood ever hits your heart?",
+      "hook": "Oral bioavailability F = f_a · (1 − E_H) —",
+      "key_stat": "When gut absorption is 90% and liver extraction ratio E_H is 0.80, oral bioavailability plunges straight down to 18.0% — requiring 5.6× higher oral dose than IV to deliver identical blood exposure!",
+      "blurb": "Exact hepatic first-pass extraction and oral-vs-IV dose-multiplier calculator (educational pharmacokinetics).",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "teal",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1749,
+      "slug": "bayes-rare-disease-screening-ppv-false-pos",
+      "chunk": 165,
+      "section": "EY",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+      "title": "Bayes Screening Paradox: Why a 99%-Accurate Test Is Wrong 90% of the Time!",
+      "question": "If a screening test is 99% sensitive and 99% specific, what are the odds a positive result is TRUE when disease prevalence is 1 in 1,000?",
+      "hook": "Base rate destroys naive accuracy —",
+      "key_stat": "At 1-in-1,000 prevalence (0.1%) with 99% sensitivity and 99% specificity, a positive result has only a 9.0% chance of being true (91% false alarm!) — jump prevalence to 5% and precision leaps straight to 83.9%!",
+      "blurb": "Exact Bayes' theorem positive predictive value (PPV) calculator illustrating rare-disease false-positive dominance.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "EU",
+        "IN"
+      ],
+      "tone": "indigo",
+      "status": "published",
+      "built_at": "2026-12-30",
+      "tab_labels": [
+        "Overview",
+        "Calculator",
+        "Methods"
+      ]
+    },
+    {
+      "num": 1750,
+      "slug": "sir-epidemic-final-size-r0-transcendental",
+      "chunk": 165,
+      "section": "EY",
+      "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+      "title": "SIR Final Epidemic Size: Exact Share Infected From Just R₀ Alone",
+      "question": "With zero vaccines or lockdowns, what exact fraction of a population catches a virus with R₀ = 1.5, 2.5, or 5.0?",
+      "hook": "Exact root of z = 1 − exp(−R₀ · z) —",
+      "key_stat": "Solving Kermack–McKendrick's exact transcendental equation: R₀ = 1.2 infects 31.4%, R₀ = 1.5 hits 58.3%, R₀ = 2.5 hits 89.3%, and R₀ = 5.0 sweeps 99.3% — racing way past naive herd immunity 1 − 1/R₀!",
+      "blurb": "Exact Kermack–McKendrick (1927) SIR epidemic final-size solver comparing overshoot against theoretical herd-immunity threshold.",
+      "parent": "MedicineAtlas",
+      "places": [
+        "GLOBAL",
+        "US",
+        "IN",
+        "EU"
+      ],
+      "tone": "plum",
       "status": "published",
       "built_at": "2026-12-30",
       "tab_labels": [

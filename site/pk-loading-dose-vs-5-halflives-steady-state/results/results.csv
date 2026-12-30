@@ -1,0 +1,7 @@
+name,nHalf,halfLifeHr,ssPct,gapPct,daysElapsed
+"1 Half-Life (50%)",1,24,50,50,1
+"2 Half-Lives (75%)",2,24,75,25,2
+"3 Half-Lives (87.5%)",3,24,87.5,12.5,3
+"4 Half-Lives (93.8%)",4,24,93.75,6.25,4
+"5 Half-Lives (96.9%)",5,24,96.875,3.125,5
+"Long Drug (t½=120h)",5,120,96.875,3.125,25

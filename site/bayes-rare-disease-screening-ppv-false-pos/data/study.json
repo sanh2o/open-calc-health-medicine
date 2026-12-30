@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1749,
+    "slug": "bayes-rare-disease-screening-ppv-false-pos",
+    "title": "Bayes Screening Paradox: Why a 99%-Accurate Test Is Wrong 90% of the Time!",
+    "question": "If a screening test is 99% sensitive and 99% specific, what are the odds a positive result is TRUE when disease prevalence is 1 in 1,000?",
+    "parent": "MedicineAtlas",
+    "section": "EY",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Ultra-Rare (0.01%)",
+      "prevPct": 0.01,
+      "sensPct": 99,
+      "specPct": 99
+    },
+    {
+      "name": "Rare (0.1%)",
+      "prevPct": 0.1,
+      "sensPct": 99,
+      "specPct": 99
+    },
+    {
+      "name": "Uncommon (1.0%)",
+      "prevPct": 1.0,
+      "sensPct": 99,
+      "specPct": 99
+    },
+    {
+      "name": "Moderate (5.0%)",
+      "prevPct": 5.0,
+      "sensPct": 99,
+      "specPct": 99
+    },
+    {
+      "name": "High-Risk (20%)",
+      "prevPct": 20.0,
+      "sensPct": 99,
+      "specPct": 99
+    },
+    {
+      "name": "Better Spec (99.9%)",
+      "prevPct": 0.1,
+      "sensPct": 99,
+      "specPct": 99.9
+    }
+  ]
+}

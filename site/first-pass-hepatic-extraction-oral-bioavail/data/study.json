@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1748,
+    "slug": "first-pass-hepatic-extraction-oral-bioavail",
+    "title": "First-Pass Liver Effect: Why Swallowing 100 mg Sometimes Delivers Just 15 mg",
+    "question": "If a tablet absorbs 100% through the gut wall, why can high liver extraction destroy 85% before the blood ever hits your heart?",
+    "parent": "MedicineAtlas",
+    "section": "EY",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Low Extract (E=0.10)",
+      "absPct": 95,
+      "extractFrac": 0.1
+    },
+    {
+      "name": "Moderate (E=0.40)",
+      "absPct": 90,
+      "extractFrac": 0.4
+    },
+    {
+      "name": "High Liver (E=0.80)",
+      "absPct": 90,
+      "extractFrac": 0.8
+    },
+    {
+      "name": "Extreme (E=0.95)",
+      "absPct": 90,
+      "extractFrac": 0.95
+    },
+    {
+      "name": "Poor Gut (f_a=50%)",
+      "absPct": 50,
+      "extractFrac": 0.4
+    },
+    {
+      "name": "Liver Cirrhosis (0.2)",
+      "absPct": 90,
+      "extractFrac": 0.2
+    }
+  ]
+}

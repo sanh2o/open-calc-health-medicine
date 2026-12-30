@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1745,
+    "slug": "ckd-epi-2021-race-free-egfr-creatinine-ml",
+    "title": "CKD-EPI 2021 eGFR: Why Tiny Creatinine Jumps Drop Kidney Function Steeply",
+    "question": "If serum creatinine creeps from 1.0 → 2.0 mg/dL, does estimated kidney filtration drop in half or much steeper?",
+    "parent": "MedicineAtlas",
+    "section": "EY",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Healthy (0.9, 45y M)",
+      "scr": 0.9,
+      "ageYr": 45,
+      "female": 0
+    },
+    {
+      "name": "Borderline (1.2, 45y)",
+      "scr": 1.2,
+      "ageYr": 45,
+      "female": 0
+    },
+    {
+      "name": "Doubled (1.8, 45y M)",
+      "scr": 1.8,
+      "ageYr": 45,
+      "female": 0
+    },
+    {
+      "name": "Severe (3.0, 45y M)",
+      "scr": 3.0,
+      "ageYr": 45,
+      "female": 0
+    },
+    {
+      "name": "Healthy (0.7, 45y F)",
+      "scr": 0.7,
+      "ageYr": 45,
+      "female": 1
+    },
+    {
+      "name": "Elder (0.9, 80y M)",
+      "scr": 0.9,
+      "ageYr": 80,
+      "female": 0
+    }
+  ]
+}

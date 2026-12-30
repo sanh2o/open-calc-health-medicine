@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "num": 1741,
+    "slug": "laplace-law-heart-wall-stress-dilated-cm",
+    "title": "Laplace Heart Wall Stress: Why an Enlarged Heart Works Twice as Hard",
+    "question": "At the exact same 120 mmHg blood pressure, how brutally does dilating a failing heart chamber from 2.5 → 4.0 cm amplify muscle wall stress?",
+    "parent": "MedicineAtlas",
+    "section": "EY",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Normal LV (2.5, 1.0)",
+      "pressMmHg": 120,
+      "radiusCm": 2.5,
+      "wallCm": 1.0
+    },
+    {
+      "name": "Thick Hypertrophy",
+      "pressMmHg": 160,
+      "radiusCm": 2.5,
+      "wallCm": 1.5
+    },
+    {
+      "name": "Mild Dilated (3.2)",
+      "pressMmHg": 120,
+      "radiusCm": 3.2,
+      "wallCm": 0.9
+    },
+    {
+      "name": "Dilated Fail (4.0, 0.7)",
+      "pressMmHg": 120,
+      "radiusCm": 4.0,
+      "wallCm": 0.7
+    },
+    {
+      "name": "Severe HTN (180)",
+      "pressMmHg": 180,
+      "radiusCm": 2.5,
+      "wallCm": 1.0
+    },
+    {
+      "name": "Athletic LV (3.0, 1.2)",
+      "pressMmHg": 120,
+      "radiusCm": 3.0,
+      "wallCm": 1.2
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1744,
+    "slug": "fridericia-vs-bazett-qtc-heart-rate-bias-ms",
+    "title": "QTc Heart-Rate Formulas: Why Bazett Over-Flags Fast Pulses vs. Fridericia",
+    "question": "If a feverish patient's ECG shows raw QT = 330 ms at 110 bpm, why does Bazett scream 'prolonged' while Fridericia stays normal?",
+    "parent": "MedicineAtlas",
+    "section": "EY",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Slow 45 bpm (460 ms)",
+      "qtMs": 460,
+      "hrBpm": 45
+    },
+    {
+      "name": "Anchor 60 bpm (400)",
+      "qtMs": 400,
+      "hrBpm": 60
+    },
+    {
+      "name": "Rest 75 bpm (380)",
+      "qtMs": 380,
+      "hrBpm": 75
+    },
+    {
+      "name": "Brisk 95 bpm (350)",
+      "qtMs": 350,
+      "hrBpm": 95
+    },
+    {
+      "name": "Fever 110 bpm (330)",
+      "qtMs": 330,
+      "hrBpm": 110
+    },
+    {
+      "name": "Tachy 130 bpm (310)",
+      "qtMs": 310,
+      "hrBpm": 130
+    }
+  ]
+}

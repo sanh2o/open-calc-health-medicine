@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "num": 1742,
+    "slug": "laplace-alveoli-surfactant-collapse-pressure",
+    "title": "Alveolar Collapse (Laplace): Why Tiny Lung Bubbles Need Surfactant",
+    "question": "If two connected lung alveoli share the same surface tension, why does the tiny one collapse straight into the big one without soap-like surfactant?",
+    "parent": "MedicineAtlas",
+    "section": "EY",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "EU",
+      "IN"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Normal Tiny (50 μm)",
+      "tensionMn": 10,
+      "radiusUm": 50
+    },
+    {
+      "name": "Normal Wide (100 μm)",
+      "tensionMn": 10,
+      "radiusUm": 100
+    },
+    {
+      "name": "Low Surfact (30 mN)",
+      "tensionMn": 30,
+      "radiusUm": 50
+    },
+    {
+      "name": "Pure Water (72 mN)",
+      "tensionMn": 72,
+      "radiusUm": 50
+    },
+    {
+      "name": "Preterm Tiny (25 μm)",
+      "tensionMn": 72,
+      "radiusUm": 25
+    },
+    {
+      "name": "Wide No-Surf (100 μm)",
+      "tensionMn": 72,
+      "radiusUm": 100
+    }
+  ]
+}

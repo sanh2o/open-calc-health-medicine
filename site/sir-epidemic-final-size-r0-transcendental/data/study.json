@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "num": 1750,
+    "slug": "sir-epidemic-final-size-r0-transcendental",
+    "title": "SIR Final Epidemic Size: Exact Share Infected From Just R₀ Alone",
+    "question": "With zero vaccines or lockdowns, what exact fraction of a population catches a virus with R₀ = 1.5, 2.5, or 5.0?",
+    "parent": "MedicineAtlas",
+    "section": "EY",
+    "section_name": "Health, Physiology, Pharmacology & Clinical Math IX",
+    "places": [
+      "GLOBAL",
+      "US",
+      "IN",
+      "EU"
+    ],
+    "hub": "open-calc-health-medicine",
+    "note": "Parameters from published literature, engineering standards, or exact math; scenario presets are illustrative."
+  },
+  "scenarios": [
+    {
+      "name": "Sub-Crit (R₀=0.8)",
+      "r0": 0.8
+    },
+    {
+      "name": "Mild Flu (R₀=1.2)",
+      "r0": 1.2
+    },
+    {
+      "name": "Seasonal (R₀=1.5)",
+      "r0": 1.5
+    },
+    {
+      "name": "Classic (R₀=2.5)",
+      "r0": 2.5
+    },
+    {
+      "name": "Strong (R₀=4.0)",
+      "r0": 4.0
+    },
+    {
+      "name": "Measles-Lite (5.0)",
+      "r0": 5.0
+    }
+  ]
+}
